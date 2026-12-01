@@ -6,17 +6,20 @@ use Illuminate\Support\Facades\Http;
 it('shows both Laravel search forms and the implementation steps', function () {
     $this->get('/demo')
         ->assertOk()
-        ->assertSeeText('Laravel on PHP')
-        ->assertSeeText('Laravel for Rust')
-        ->assertSee('/demo/search/php')
-        ->assertSee('/demo/search/rust')
+        ->assertSeeText('Laravel PHP')
+        ->assertSeeText('Laravel Rust')
+        ->assertSee('/php-logo.svg')
+        ->assertSee('/rust-logo.svg')
+        ->assertSee('action="/demo/search/php"', false)
+        ->assertSee('action="/demo/search/rust"', false)
         ->assertSeeText('Higher is better')
         ->assertSeeText('Lower is better')
         ->assertSeeText('Install Oxidize in both apps');
 
     $this->get('/')
         ->assertOk()
-        ->assertSee('/demo#benchmark')
+        ->assertSee('href="/demo"', false)
+        ->assertDontSee('/demo#benchmark')
         ->assertSeeText('6.3×');
 });
 

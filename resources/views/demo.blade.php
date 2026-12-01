@@ -43,14 +43,16 @@
             </div>
 
             <div class="demo-panels">
-                @foreach (['php' => 'Laravel on PHP', 'rust' => 'Laravel for Rust'] as $runtime => $label)
+                @foreach (['php' => 'Laravel PHP', 'rust' => 'Laravel Rust'] as $runtime => $label)
                     <article data-demo-panel="{{ $runtime }}" class="demo-panel" aria-labelledby="demo-{{ $runtime }}">
                         <header>
-                            <span class="demo-runtime-mark" aria-hidden="true"></span>
+                            <span class="demo-runtime-mark" aria-hidden="true">
+                                <img src="{{ asset($runtime.'-logo.svg') }}" width="36" height="24" alt="">
+                            </span>
                             <h2 id="demo-{{ $runtime }}">{{ $label }}</h2>
                         </header>
 
-                        <form class="demo-form" action="{{ route('demo.search', $runtime) }}" method="get" role="search" aria-label="Search with {{ $label }}">
+                        <form class="demo-form" action="{{ route('demo.search', $runtime, absolute: false) }}" method="get" role="search" aria-label="Search with {{ $label }}">
                             <label for="demo-{{ $runtime }}-query" class="sr-only">Product name on {{ $label }}</label>
                             <input type="search" id="demo-{{ $runtime }}-query" name="q" value="Bolt" maxlength="100" placeholder="Try Bolt…" autocomplete="off" spellcheck="false">
                             <button type="submit">Search</button>

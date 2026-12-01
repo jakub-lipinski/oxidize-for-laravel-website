@@ -36,3 +36,8 @@ White on oxide has a contrast ratio of 5.6:1.
 - The mark is stroke-based like its siblings; keep it as an SVG master rather than redrawing it.
 
 Not an official Laravel project. Trademark clearance has not been checked.
+
+## Demo runtime logos
+
+- [PHP logo](https://www.php.net/download-logos.php) by Colin Viebrock, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The original SVG is stored as `public/php-logo.svg`.
+- [Rust language logo](https://rust-lang.org/logos/rust-logo-blk.svg) by the Rust Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original SVG is stored as `public/rust-logo.svg`.

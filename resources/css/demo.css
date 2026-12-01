@@ -59,14 +59,12 @@
     }
 
     .demo-runtime-mark {
-        @apply grid size-6 shrink-0 place-items-center rounded-[3px];
+        @apply grid h-8 w-11 shrink-0 place-items-center rounded-[3px];
         background: var(--demo-tint);
-        color: var(--demo-accent);
     }
 
-    .demo-runtime-mark::after {
-        content: '';
-        @apply size-[7px] rounded-[1px] bg-current;
+    .demo-runtime-mark img {
+        @apply h-6 w-9 object-contain;
     }
 
     .demo-form {
