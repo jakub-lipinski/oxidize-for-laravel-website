@@ -1,9 +1,9 @@
 <section aria-labelledby="cta-title" class="rule bg-surface">
     <div class="grid grid-cols-12 items-center gap-x-6 gap-y-12 px-4 py-16 sm:px-8 sm:py-24 lg:px-12">
         <div class="col-span-12 lg:col-span-7">
-            <h2 id="cta-title" class="headline-2">Your app doesn't need a rewrite. <span class="tone">It needs a first route.</span></h2>
+            <h2 id="cta-title" class="headline-2">Connect PHP and Rust <span class="tone">on your first route.</span></h2>
             <div class="mt-9 flex flex-col items-start gap-5">
-                <x-landing.button :href="config('oxidize.repo')">Star on GitHub</x-landing.button>
+                <x-landing.button :href="route('docs.show', 'quick-start', absolute: false)">Read the quick start</x-landing.button>
                 <x-landing.install-chip />
             </div>
         </div>

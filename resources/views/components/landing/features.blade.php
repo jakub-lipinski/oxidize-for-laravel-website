@@ -1,11 +1,11 @@
 @php
     $features = [
         ['Shared sessions', 'Log in on PHP. Rust already knows who you are.'],
-        ['Auth guard', '<code>Authenticate::via::&lt;PhpAuth&lt;User&gt;&gt;()</code>, with remember-me and logout on password change included.'],
-        ['CSRF', 'Rust endpoints accept forms rendered by your PHP app.'],
+        ['Auth guard', '<code>Authenticate::via::&lt;PhpAuth&lt;User&gt;&gt;()</code>, can resolve remember-me cookies and check stored password fingerprints.'],
+        ['CSRF', 'Use <code>PhpCsrf</code> to verify form tokens issued by your PHP app.'],
         ['Queue bridge', 'Dispatch from Rust and handle in PHP, or the other way around.'],
         ['Model import', 'Generate typed <code>#[model]</code> structs from your existing schema.'],
-        ['Doctor', 'One command finds the misconfiguration before production does.'],
+        ['Doctor', '<code>oxidize:doctor</code> checks the PHP key, session store, and queue configuration.'],
     ];
 @endphp
 

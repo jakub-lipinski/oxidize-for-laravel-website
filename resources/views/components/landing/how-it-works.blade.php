@@ -8,11 +8,11 @@
     $details = [
         'browser' => ['Browser', 'Your users visit one domain. URLs, cookies and bookmarks stay exactly as they are.'],
         'proxy' => ['Proxy', 'The reverse proxy you already run sends each path to one of the two apps. The route table decides which one.'],
-        'php' => ['Laravel PHP', 'Your existing app, unchanged. It keeps serving every route you have not moved yet.'],
+        'php' => ['Laravel PHP', 'Your existing app keeps serving login, cart, and every route outside the Rust matcher.'],
         'bridge' => ['Oxidize', 'Lets Rust read PHP sessions and auth, accept CSRF tokens issued by PHP, and pass queue jobs in both directions.'],
         'rust' => ['Laravel for Rust', 'A Laravel for Rust app that serves only the routes you have ported to it.'],
-        'database' => ['MySQL / Postgres', 'Both apps use the same tables. Oxidize handles the ones whose formats differ, like session payloads and failed jobs.'],
-        'redis' => ['Redis', 'Cache, sessions and queues stay in the same Redis for both apps.'],
+        'database' => ['MySQL / Postgres', 'PHP owns the shared schema. Rust can query application tables and read PHP session records through Oxidize. Keep failed-job and migration tables separate.'],
+        'redis' => ['Redis', 'Both apps can use the same Redis instance. Oxidize can read PHP sessions and bridge queue messages with the configured prefixes.'],
     ];
 @endphp
 
@@ -21,9 +21,9 @@
         <x-landing.label class="col-span-12 mb-5 lg:col-span-3 lg:mb-0 lg:pt-3">How it works</x-landing.label>
 
         <div class="col-span-12 lg:col-span-8">
-            <h2 id="how-title" class="headline-2">One domain. Two runtimes. <span class="tone">No rewrite.</span></h2>
+            <h2 id="how-title" class="headline-2">One domain. <span class="tone">Two Laravel runtimes.</span></h2>
             <p class="mt-5 max-w-[38rem] text-base leading-7 text-grey-600">
-                A proxy in front of both apps sends the routes you have ported to Rust and everything else to PHP. Both apps read the same database and the same Redis, and Oxidize keeps sessions, auth and queues compatible between them.
+                A proxy in front of both apps sends the routes you have ported to Rust and everything else to PHP. Both apps can read the same application data. Oxidize connects their sessions, authentication, and queues.
             </p>
         </div>
 
@@ -83,7 +83,7 @@
 
                     <div class="grid grid-cols-2 gap-(--gap)">
                         <x-landing.flow-tile node="database" title="MySQL / Postgres" meta="same tables" on="rust php" />
-                        <x-landing.flow-tile node="redis" title="Redis" meta="same keys" on="rust php" />
+                        <x-landing.flow-tile node="redis" title="Redis" meta="shared instance" on="rust php" />
                     </div>
                 </div>
             </div>
@@ -94,17 +94,17 @@
                 <p class="mt-1 text-sm leading-6 text-grey-600">Pick a rule to trace a request.</p>
 
                 <div role="group" aria-labelledby="route-table-label" class="mt-4 border-t border-ink font-mono text-[13px]">
-                    <div class="grid grid-cols-2 border-b border-ink py-2 text-[11px] text-grey-500" aria-hidden="true">
+                    <div class="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] border-b border-ink py-2 text-[11px] text-grey-500" aria-hidden="true">
                         <span class="pl-3">Path</span><span>Runtime</span>
                     </div>
-                    @foreach ([['/search*', 'rust'], ['/*', 'php']] as [$path, $runtime])
+                    @foreach ([['/search, /search/*', 'rust'], ['/*', 'php']] as [$path, $runtime])
                         <button
                             type="button"
                             data-flow-request="{{ $runtime }}"
                             aria-pressed="{{ $runtime === 'rust' ? 'true' : 'false' }}"
-                            class="grid w-full grid-cols-2 items-center border-b border-hairline py-3 text-left transition-colors hover:bg-grey-50 aria-pressed:bg-surface"
+                            class="grid w-full grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-center border-b border-hairline py-3 text-left transition-colors hover:bg-grey-50 aria-pressed:bg-surface"
                         >
-                            <span class="flex items-center gap-2 pl-3 text-ink">
+                            <span class="flex items-center gap-2 pl-3 pr-2 text-ink">
                                 <span aria-hidden="true" class="flow-radio size-2.5 rounded-full border border-grey-400"></span>{{ $path }}
                             </span>
                             <span @class(['flex items-center gap-2', 'text-oxide-deep' => $runtime === 'rust', 'text-grey-600' => $runtime === 'php'])>

@@ -1,12 +1,7 @@
 <section aria-labelledby="hero-title" class="rule">
     <div class="grid grid-cols-12">
         <div class="col-span-12 px-4 pt-12 pb-12 sm:px-8 sm:pt-16 lg:col-span-6 lg:py-14 lg:pr-8 lg:pl-12">
-            <p class="micro inline-flex items-center gap-2 rounded-[2px] border border-hairline bg-surface px-2 py-1 text-grey-600">
-                <span aria-hidden="true" class="size-1.5 rounded-full bg-oxide"></span>
-                Early preview <span aria-hidden="true" class="text-grey-300">/</span> v0.1 in development
-            </p>
-
-            <h1 id="hero-title" class="headline mt-6">
+            <h1 id="hero-title" class="headline">
                 Oxidize for Laravel.
                 <span class="tone">Run Laravel on PHP and Rust side by side.</span>
             </h1>
@@ -17,7 +12,10 @@
 
             <div class="mt-8 flex flex-col items-start gap-4">
                 <x-landing.install-chip />
-                <x-landing.button :href="config('oxidize.repo')">Star on GitHub</x-landing.button>
+                <div class="flex flex-wrap gap-2">
+                    <x-landing.button :href="route('docs.show', 'quick-start', absolute: false)">Quick start</x-landing.button>
+                    <x-landing.button :href="route('docs.show', 'shop-demo', absolute: false)" variant="secondary">Explore the demo</x-landing.button>
+                </div>
             </div>
         </div>
 

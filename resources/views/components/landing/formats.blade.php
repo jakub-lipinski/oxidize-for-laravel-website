@@ -1,6 +1,6 @@
 @php
     $rows = [
-        ['sessions.payload', '<code>serialize()</code>', 'JSON'],
+        ['sessions.payload', 'PHP serialization or JSON', 'JSON'],
         ['failed_jobs', '<code>exception</code> column', '<code>error</code> column'],
         ['migrations', 'writes to a table named <code>migrations</code>', 'also writes to a table named <code>migrations</code>'],
     ];
@@ -35,7 +35,7 @@
             </div>
 
             <p class="mt-6 max-w-[36rem] text-base leading-7 text-ink">
-                Pointing both apps at the same database looks like it works. It doesn't. <span class="text-grey-600">That's what Oxidize is for.</span>
+                Oxidize reads PHP’s session format. Keep migration history and native failed-job tables separate.
             </p>
         </div>
     </div>

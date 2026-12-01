@@ -1,47 +1,48 @@
 @php
+    $csrfDirective = '@'.'csrf';
+
     // Each example pairs the code on both sides of the bridge.
     $examples = [
         'routing' => [
             'tab' => 'Routing',
-            'summary' => 'Point the paths you have moved at the Rust app. Every other request keeps going to PHP.',
+            'summary' => 'Send the search page and its subpaths to Rust. PHP serves the rest of the site.',
             'panes' => [
                 ['label' => 'Proxy', 'file' => 'nginx.conf', 'code' => <<<'CODE'
-                    location ~ ^/(search|api/products) {
-                        proxy_pass http://127.0.0.1:8080;  # Laravel for Rust
+                    location = /search {
+                        proxy_pass http://shop-rust:8000;
+                    }
+
+                    location ^~ /search/ {
+                        proxy_pass http://shop-rust:8000;
                     }
 
                     location / {
-                        try_files $uri $uri/ /index.php?$query_string;  # Laravel PHP
+                        proxy_pass http://shop-php:80;
                     }
                     CODE],
                 ['label' => 'Rust', 'file' => 'Laravel for Rust', 'code' => <<<'CODE'
-                    // Only the routes you have moved live here
                     route.get("/search", search::index);
-                    route.get("/search/suggest", search::suggest);
-                    route.get("/api/products", products::index);
-                    route.get("/api/products/{id}", products::show);
+                    route.get("/search/api", search::api);
                     CODE],
             ],
         ],
         'auth' => [
             'tab' => 'Sessions & auth',
-            'summary' => 'Users keep logging in on PHP. The Rust guard reads the same session cookie.',
+            'summary' => 'Users sign in on PHP. The Rust guard resolves the same user on protected routes.',
             'panes' => [
                 ['label' => 'PHP', 'file' => 'LoginController.php', 'code' => <<<'CODE'
                     // Your existing login, unchanged
                     if (Auth::attempt($credentials, remember: true)) {
                         $request->session()->regenerate();
 
-                        return redirect()->intended('/search');
+                        return redirect()->intended('/account');
                     }
                     CODE],
                 ['label' => 'Rust', 'file' => 'Laravel for Rust', 'code' => <<<'CODE'
-                    // Rust routes behind the PHP session guard
+                    // Register PhpAuthServiceProvider::<User> first.
                     route
-                        .middleware(Authenticate::via::<PhpAuth<User>>())
-                        .group(|route| {
-                            route.get("/search", search::index);
-                        });
+                        .get("/account", account::show)
+                        .middleware(Authenticate::via::<PhpAuth<User>>());
                     CODE],
             ],
         ],
@@ -49,36 +50,39 @@
             'tab' => 'CSRF',
             'summary' => 'A form rendered by PHP can post straight to a Rust endpoint.',
             'panes' => [
-                ['label' => 'PHP', 'file' => 'search.blade.php', 'code' => <<<'CODE'
-                    <form method="POST" action="/search/saved">
-                        @csrf
-                        <input name="query" value="{{ $query }}">
-                        <button>Save search</button>
+                ['label' => 'PHP', 'file' => 'search.blade.php', 'code' => <<<CODE
+                    <form method="POST" action="/search/42/quote">
+                        {$csrfDirective}
+                        <button type="submit">Ask for a quote</button>
                     </form>
                     CODE],
                 ['label' => 'Rust', 'file' => 'Laravel for Rust', 'code' => <<<'CODE'
-                    // The @csrf token is checked against the PHP session
                     route
-                        .middleware(Authenticate::via::<PhpAuth<User>>())
-                        .group(|route| {
-                            route.post("/search/saved", search::save);
-                        });
+                        .post("/search/{id}/quote", search::quote)
+                        .without_middleware::<PreventRequestForgery>()
+                        .middleware(PhpCsrf)
+                        .middleware(Authenticate::via::<PhpAuth<User>>());
                     CODE],
             ],
         ],
         'queues' => [
             'tab' => 'Queues',
-            'summary' => 'Dispatch a job from Rust and handle it with a PHP class you already have.',
+            'summary' => 'Dispatch a named message from Rust. The PHP worker passes the payload to its registered handler.',
             'panes' => [
                 ['label' => 'Rust', 'file' => 'Laravel for Rust', 'code' => <<<'CODE'
                     // Queue a job for the PHP app to handle
-                    oxidize::to_php("orders.quote", json!({ "product_id": id }))
+                    oxidize_laravel::to_php("catalog.quote", json!({
+                        "user_id": buyer.id,
+                        "product_id": product.id,
+                    }))
                         .dispatch()
                         .await?;
                     CODE],
                 ['label' => 'PHP', 'file' => 'AppServiceProvider.php', 'code' => <<<'CODE'
-                    // Map the job name to an existing PHP job
-                    Oxidize::handle('orders.quote', SendQuoteRequest::class);
+                    use Oxidize\Facades\Oxidize;
+
+                    // In AppServiceProvider::boot():
+                    Oxidize::handle('catalog.quote', SendQuote::class);
                     CODE],
             ],
         ],
@@ -86,24 +90,22 @@
             'tab' => 'Models',
             'summary' => 'Generate typed Rust structs from the tables your migrations already created.',
             'panes' => [
-                ['label' => 'PHP', 'file' => 'create_users_table.php', 'code' => <<<'CODE'
-                    Schema::create('users', function (Blueprint $table) {
-                        $table->id();
-                        $table->string('name');
-                        $table->string('email')->unique();
-                        $table->timestamp('email_verified_at')->nullable();
-                        $table->timestamps();
-                    });
+                ['label' => 'Shell', 'file' => 'Laravel for Rust app', 'code' => <<<'CODE'
+                    laravel oxidize:import categories products
+                    laravel oxidize:import categories products --check
                     CODE],
-                ['label' => 'Rust', 'file' => 'generated', 'code' => <<<'CODE'
-                    #[model]
-                    pub struct User {
+                ['label' => 'Rust', 'file' => 'models/product.rs excerpt', 'code' => <<<'CODE'
+
+                    #[model(table = "products")]
+                    pub struct Product {
                         pub id: u64,
+                        pub category_id: u64,
+                        pub sku: String,
                         pub name: String,
-                        pub email: String,
-                        pub email_verified_at: Option<DateTime>,
-                        pub created_at: Option<DateTime>,
-                        pub updated_at: Option<DateTime>,
+                        pub net_cents: u32,
+
+                        #[belongs_to(foreign_key = "category_id", owner_key = "id")]
+                        pub category: BelongsTo<super::category::Category>,
                     }
                     CODE],
             ],
@@ -142,7 +144,7 @@
         <x-landing.label class="col-span-12 mb-5 lg:col-span-3 lg:mb-0 lg:pt-3">Examples</x-landing.label>
 
         <div class="col-span-12 lg:col-span-9">
-            <h2 id="code-title" class="headline-2">Both sides of the bridge. <span class="tone">The Rust you add next to the PHP you keep.</span></h2>
+            <h2 id="code-title" class="headline-2">How the bridge looks in code.</h2>
         </div>
 
         <div class="col-span-12 mt-12 overflow-hidden rounded-[4px] border border-hairline bg-surface lg:mt-16">
@@ -160,7 +162,6 @@
                         >{{ $example['tab'] }}</button>
                     @endforeach
                 </div>
-                <p class="hidden shrink-0 items-center px-5 font-mono text-xs text-grey-500 md:flex">Preview API, names may change before v0.1</p>
             </div>
 
             @foreach ($examples as $key => $example)
@@ -180,14 +181,16 @@
                                         <span class="text-ink">{{ $pane['label'] }}</span>
                                         <span class="truncate">{{ $pane['file'] }}</span>
                                     </p>
-                                    <button type="button" data-copy-code aria-label="Copy {{ $pane['label'] }} code" class="shrink-0 rounded-[2px] px-1.5 py-0.5 font-mono text-xs text-grey-500 transition-colors hover:bg-grey-100 hover:text-ink">Copy</button>
+                                    <button type="button" data-copy-code aria-live="polite" aria-label="Copy {{ $pane['label'] }} code" class="shrink-0 min-h-11 cursor-pointer rounded-[2px] px-2 font-mono text-xs text-grey-500 transition-colors hover:bg-grey-100 hover:text-ink">Copy</button>
                                 </div>
-<pre class="overflow-x-auto px-4 pt-3 pb-6 font-mono text-[12.5px] leading-[1.7] text-grey-700 sm:px-6 sm:text-[13px] [&_.c]:text-grey-500 [&_.k]:text-oxide-deep [&_.s]:text-oxide [&_.t]:font-medium [&_.t]:text-ink [&_.v]:text-grey-800"><code>{!! $highlight($pane['code']) !!}</code></pre>
+<pre tabindex="0" aria-label="{{ $pane['file'] }}" class="overflow-x-auto px-4 pt-3 pb-6 font-mono text-[12.5px] leading-[1.7] text-grey-700 sm:px-6 sm:text-[13px] [&_.c]:text-grey-500 [&_.k]:text-oxide-deep [&_.s]:text-oxide [&_.t]:font-medium [&_.t]:text-ink [&_.v]:text-grey-800"><code>{!! $highlight($pane['code']) !!}</code></pre>
                             </div>
                         @endforeach
                     </div>
                 </div>
             @endforeach
         </div>
+
+        <a href="{{ route('docs.show', 'shop-demo') }}" class="col-span-12 mt-5 w-fit text-sm font-medium text-oxide-deep underline underline-offset-4 hover:text-ink">See the complete shop example</a>
     </div>
 </section>
