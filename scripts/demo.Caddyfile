@@ -1,0 +1,21 @@
+:8080 {
+    @php {
+        method GET
+        path /catalog/api
+    }
+    handle @php {
+        reverse_proxy nginx:80
+    }
+
+    @rust {
+        method GET
+        path /search/api
+    }
+    handle @rust {
+        reverse_proxy rust:8000
+    }
+
+    handle {
+        respond 404
+    }
+}

@@ -1,0 +1,26 @@
+services:
+  mysql:
+    restart: unless-stopped
+
+  redis:
+    ports: !reset []
+    restart: unless-stopped
+
+  migrate:
+    image: oxidize-public-search-php:0.1.0
+
+  php:
+    image: oxidize-public-search-php:0.1.0
+    restart: unless-stopped
+
+  nginx:
+    restart: unless-stopped
+
+  rust:
+    image: oxidize-public-search-rust:0.1.0
+    restart: unless-stopped
+
+  caddy:
+    volumes:
+      - ${OXIDIZE_DEMO_CADDYFILE:?Set OXIDIZE_DEMO_CADDYFILE to scripts/demo.Caddyfile}:/etc/caddy/Caddyfile:ro
+    restart: unless-stopped

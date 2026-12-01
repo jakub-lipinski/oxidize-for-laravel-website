@@ -1,0 +1,64 @@
+<?php
+
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Http;
+
+it('shows both Laravel search forms and the implementation steps', function () {
+    $this->get('/demo')
+        ->assertOk()
+        ->assertSeeText('Laravel on PHP')
+        ->assertSeeText('Laravel for Rust')
+        ->assertSee('/demo/search/php')
+        ->assertSee('/demo/search/rust')
+        ->assertSeeText('Higher is better')
+        ->assertSeeText('Lower is better')
+        ->assertSeeText('Install Oxidize in both apps');
+});
+
+it('calls the selected runtime, forwards the search query, and reports a measured response time', function (string $runtime, string $endpoint) {
+    $origin = config('oxidize.demo_origin');
+    $products = [['name' => 'Drill bit 0001', 'net_cents' => 1137]];
+
+    Http::preventStrayRequests();
+    Http::fake(["{$origin}{$endpoint}*" => Http::response(['products' => $products])]);
+
+    $response = $this->getJson("/demo/search/{$runtime}?q=Drill%20bit")
+        ->assertOk()
+        ->assertJsonPath('products', $products)
+        ->assertHeaderContains('Cache-Control', 'no-store');
+
+    expect($response->json('response_ms'))->toBeGreaterThanOrEqual(0);
+
+    Http::assertSent(fn (Request $request) => $request->method() === 'GET'
+        && str_starts_with($request->url(), "{$origin}{$endpoint}?")
+        && $request['q'] === 'Drill bit');
+})->with([
+    ['php', '/catalog/api'],
+    ['rust', '/search/api'],
+]);
+
+it('rejects unknown runtimes or invalid queries without calling the demo origin', function () {
+    Http::fake();
+
+    $this->getJson('/demo/search/unknown?q=Bolt')->assertNotFound();
+    $this->getJson('/demo/search/php?q[]=Bolt')->assertUnprocessable();
+    $this->getJson('/demo/search/rust?q='.str_repeat('a', 101))->assertUnprocessable();
+
+    Http::assertNothingSent();
+});
+
+it('returns a retryable error when the search backend is unavailable', function () {
+    Http::fake(['*' => Http::failedConnection()]);
+
+    $this->getJson('/demo/search/rust?q=Bolt')
+        ->assertServiceUnavailable()
+        ->assertJsonPath('message', 'The search backend is unavailable. Try again in a moment.');
+});
+
+it('rejects non-search responses from the demo origin', function () {
+    Http::fake(['*' => Http::response(['message' => 'Internal backend error'], 500)]);
+
+    $this->getJson('/demo/search/php?q=Bolt')
+        ->assertServiceUnavailable()
+        ->assertJsonMissing(['message' => 'Internal backend error']);
+});

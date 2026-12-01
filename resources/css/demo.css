@@ -1,0 +1,255 @@
+@layer components {
+    .demo-intro,
+    .demo-live,
+    .demo-section {
+        @apply px-4 sm:px-8 lg:px-12;
+    }
+
+    .demo-intro {
+        @apply pt-10 pb-6 sm:pt-14 sm:pb-8;
+    }
+
+    .demo-intro h1 {
+        @apply max-w-[44rem];
+    }
+
+    .demo-intro p,
+    .demo-section-head p {
+        @apply mt-4 max-w-[37rem] text-base leading-7 text-grey-600;
+    }
+
+    .demo-live {
+        @apply pb-10 sm:pb-14;
+    }
+
+    .demo-toolbar {
+        @apply mb-4 flex flex-wrap items-center gap-x-2 gap-y-1.5;
+    }
+
+    .demo-toolbar > span {
+        @apply mr-2 font-mono text-xs text-grey-600;
+    }
+
+    .demo-preset {
+        @apply min-h-11 cursor-pointer rounded-[3px] border border-grey-300 bg-surface px-3 text-sm text-grey-700 hover:border-oxide hover:text-oxide-deep;
+    }
+
+    .demo-panels,
+    .demo-benchmarks {
+        @apply grid gap-3 md:grid-cols-2 md:gap-5;
+    }
+
+    .demo-panel {
+        --demo-accent: var(--color-php-deep);
+        --demo-tint: var(--color-php-light);
+        @apply relative min-w-0 overflow-hidden rounded-[5px] border border-hairline bg-surface;
+    }
+
+    .demo-panel[data-demo-panel='rust'] {
+        --demo-accent: var(--color-oxide-deep);
+        --demo-tint: var(--color-oxide-light);
+    }
+
+    .demo-panel > header {
+        @apply flex items-center gap-2.5 border-b border-hairline bg-grey-50 px-4 py-3.5 sm:px-5;
+    }
+
+    .demo-panel h2 {
+        @apply text-[17px] font-medium tracking-[-0.02em];
+    }
+
+    .demo-runtime-mark {
+        @apply grid size-6 shrink-0 place-items-center rounded-[3px];
+        background: var(--demo-tint);
+        color: var(--demo-accent);
+    }
+
+    .demo-runtime-mark::after {
+        content: '';
+        @apply size-[7px] rounded-[1px] bg-current;
+    }
+
+    .demo-form {
+        @apply flex items-stretch gap-2 px-4 pt-4 sm:px-5;
+    }
+
+    .demo-form input {
+        @apply min-h-11 min-w-0 flex-1 rounded-[3px] border border-grey-300 bg-paper px-3 text-base hover:border-grey-500;
+    }
+
+    .demo-form button {
+        @apply min-h-11 cursor-pointer rounded-[3px] bg-ink px-3 text-sm font-medium text-paper hover:bg-grey-700 sm:px-4;
+    }
+
+    .demo-readout {
+        @apply mx-4 mt-4 grid grid-cols-2 border-y border-hairline sm:mx-5;
+    }
+
+    .demo-readout > div {
+        @apply py-3;
+    }
+
+    .demo-readout > div + div {
+        @apply border-l border-hairline pl-4;
+    }
+
+    .demo-readout dt {
+        @apply text-xs text-grey-600;
+    }
+
+    .demo-readout dd {
+        @apply mt-1.5 font-mono text-[1.65rem] leading-none font-medium tracking-[-0.04em] tabular-nums;
+        color: var(--demo-accent);
+    }
+
+    .demo-readout small {
+        @apply text-xs font-normal text-grey-600;
+    }
+
+    .demo-results {
+        @apply relative min-h-[16.25rem] px-4 pt-2 pb-3.5 sm:px-5;
+    }
+
+    .demo-results > p {
+        @apply py-2 text-sm text-grey-600;
+    }
+
+    .demo-results[aria-busy='true']::before {
+        content: '';
+        @apply absolute top-0 left-0 h-px w-full origin-left;
+        background: var(--demo-accent);
+    }
+
+    .demo-products {
+        @apply divide-y divide-hairline;
+    }
+
+    .demo-products li {
+        @apply flex min-h-10 items-center justify-between gap-3 py-1.5 text-sm;
+    }
+
+    .demo-products li > span:first-child {
+        @apply min-w-0 wrap-anywhere;
+    }
+
+    .demo-products li > span:last-child {
+        @apply shrink-0 font-mono text-xs tabular-nums text-grey-600;
+    }
+
+    .demo-caption {
+        @apply mt-3 max-w-[52rem] text-sm leading-6 text-grey-600;
+    }
+
+    .demo-caption a {
+        @apply text-oxide-deep underline decoration-oxide/35 underline-offset-4 hover:decoration-oxide-deep;
+    }
+
+    .demo-section {
+        @apply py-10 sm:py-14;
+    }
+
+    .demo-section-head {
+        @apply mb-6;
+    }
+
+    .demo-benchmark {
+        @apply rounded-[5px] border border-hairline bg-surface p-4 sm:p-5;
+    }
+
+    .demo-benchmark h3 {
+        @apply text-lg font-medium tracking-[-0.02em];
+    }
+
+    .demo-benchmark p {
+        @apply mt-1 text-sm text-grey-600;
+    }
+
+    .demo-benchmark dl {
+        @apply mt-4 grid gap-3;
+    }
+
+    .demo-benchmark dl > div {
+        @apply grid grid-cols-[2.4rem_minmax(0,1fr)] items-center gap-2 text-sm;
+    }
+
+    .demo-benchmark dd {
+        @apply grid grid-cols-[minmax(0,1fr)_6.6rem] items-center gap-2 text-right font-mono text-xs tabular-nums sm:gap-3 sm:text-sm;
+    }
+
+    .demo-benchmark small {
+        @apply text-[0.8em] text-grey-600;
+    }
+
+    .demo-meter {
+        @apply h-2.5 overflow-hidden rounded-[2px] bg-grey-100;
+    }
+
+    .demo-meter > span {
+        @apply block h-full origin-left rounded-[2px] bg-grey-500;
+        width: var(--demo-fill);
+    }
+
+    [data-benchmark-runtime='rust'] .demo-meter > span {
+        @apply bg-oxide;
+    }
+
+    .demo-steps {
+        @apply grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-5;
+        counter-reset: demo-step;
+    }
+
+    .demo-steps li {
+        @apply min-w-0 space-y-3 rounded-[5px] border border-hairline bg-surface p-4 sm:p-5;
+        counter-increment: demo-step;
+    }
+
+    .demo-steps h3 {
+        @apply flex items-start gap-2 text-lg leading-6 font-medium tracking-[-0.02em] text-ink;
+    }
+
+    .demo-steps h3::before {
+        content: counter(demo-step) '.';
+        @apply font-mono text-sm leading-6 text-oxide-deep;
+    }
+
+    .demo-steps p {
+        @apply text-sm leading-6;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .demo-panel {
+        animation: demo-in 420ms var(--ease-out-quart) both;
+    }
+
+    .demo-panel[data-demo-panel='rust'] {
+        animation-delay: 80ms;
+    }
+
+    .demo-products li {
+        animation: demo-in 220ms var(--ease-out-quart) both;
+    }
+
+    .demo-results[aria-busy='true']::before {
+        animation: demo-progress 2.8s var(--ease-out-quart) both;
+    }
+
+    .demo-benchmarks.is-visible .demo-meter > span {
+        animation: demo-bar 650ms var(--ease-out-quart) both;
+    }
+}
+
+@keyframes demo-in {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes demo-progress {
+    from { transform: scaleX(0.06); }
+    to { transform: scaleX(0.95); }
+}
+
+@keyframes demo-bar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}

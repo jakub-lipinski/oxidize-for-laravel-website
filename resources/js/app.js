@@ -1,4 +1,5 @@
 import './docs-search.js';
+import './search-demo.js';
 
 // Install chips: copy a command and confirm.
 document.querySelectorAll('[data-install]').forEach((chip) => {

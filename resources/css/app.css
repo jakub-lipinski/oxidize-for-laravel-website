@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './docs.css';
+@import './demo.css';
 
 @source '../../storage/framework/views/*.php';
 
