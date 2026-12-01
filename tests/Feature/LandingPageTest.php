@@ -14,7 +14,7 @@ it('has exactly one h1', function () {
     expect(substr_count($this->get('/')->getContent(), '<h1'))->toBe(1);
 });
 
-it('links to documentation in the same tab and shows released API examples', function () {
+it('opens documentation in the same tab and release notes in a new tab', function () {
     $response = $this->get('/');
 
     $response->assertOk()
@@ -30,8 +30,14 @@ it('links to documentation in the same tab and shows released API examples', fun
 
     $document = new DOMDocument;
     $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
-    $links = (new DOMXPath($document))->query('//a[@href="/docs"]');
+    $xpath = new DOMXPath($document);
+    $links = $xpath->query('//a[@href="/docs"]');
 
     expect($links->length)->toBe(1);
     expect($links->item(0)->hasAttribute('target'))->toBeFalse();
+
+    $releaseNotes = $xpath->query('//a[starts-with(normalize-space(.), "Release notes")]')->item(0);
+
+    expect($releaseNotes->getAttribute('target'))->toBe('_blank');
+    expect($releaseNotes->getAttribute('rel'))->toBe('noopener');
 });
