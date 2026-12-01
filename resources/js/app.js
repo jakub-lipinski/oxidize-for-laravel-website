@@ -3,7 +3,7 @@ document.querySelectorAll('[data-install]').forEach((chip) => {
     const status = chip.querySelector('[data-copy-status]');
 
     chip.querySelectorAll('[data-copy]').forEach((button) => {
-        const label = button.querySelector('[data-copy-label]');
+        const row = button.closest('[data-copy-row]');
         let resetTimer;
 
         button.addEventListener('click', async () => {
@@ -13,13 +13,11 @@ document.querySelectorAll('[data-install]').forEach((chip) => {
                 return;
             }
 
-            button.dataset.copied = '';
-            label.textContent = 'Copied';
+            row.dataset.copied = '';
             status.textContent = 'Install command copied to clipboard';
             clearTimeout(resetTimer);
             resetTimer = setTimeout(() => {
-                delete button.dataset.copied;
-                label.textContent = 'Copy';
+                delete row.dataset.copied;
                 status.textContent = '';
             }, 2000);
         });
