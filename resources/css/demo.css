@@ -192,26 +192,34 @@
     }
 
     .demo-steps {
-        @apply grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-5;
+        @apply grid border-b border-hairline;
         counter-reset: demo-step;
     }
 
-    .demo-steps li {
-        @apply min-w-0 space-y-3 rounded-[5px] border border-hairline bg-surface p-4 sm:p-5;
+    .demo-steps > li {
+        @apply grid min-w-0 items-start gap-5 border-t border-hairline py-7 sm:gap-6 sm:py-9 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-10;
         counter-increment: demo-step;
     }
 
+    .demo-step-copy {
+        @apply min-w-0 max-w-prose space-y-3;
+    }
+
     .demo-steps h3 {
-        @apply flex items-start gap-2 text-lg leading-6 font-medium tracking-[-0.02em] text-ink;
+        @apply flex items-start gap-2 text-xl leading-7 font-medium tracking-[-0.02em] text-balance text-ink;
     }
 
     .demo-steps h3::before {
         content: counter(demo-step) '.';
-        @apply font-mono text-sm leading-6 text-oxide-deep;
+        @apply shrink-0 font-mono text-sm leading-7 whitespace-nowrap text-oxide-deep;
     }
 
-    .demo-steps p {
-        @apply text-sm leading-6;
+    .demo-step-code {
+        @apply grid min-w-0 gap-3;
+    }
+
+    .demo-step-code pre {
+        @apply wrap-anywhere whitespace-pre-wrap sm:text-sm;
     }
 }
 

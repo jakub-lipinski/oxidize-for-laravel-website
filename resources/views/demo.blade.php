@@ -7,7 +7,8 @@
         ['p95 latency', 'Lower is better', 'p95_ms', 2, 'ms'],
     ];
     $providers = <<<'RUST'
-        use oxidize_laravel::{OxidizeServiceProvider, PhpAuthServiceProvider};
+        use oxidize_laravel::OxidizeServiceProvider;
+        use oxidize_laravel::PhpAuthServiceProvider;
 
         // Inside Application::configure():
         .with_providers(|providers| {
@@ -116,22 +117,36 @@
             </div>
             <ol class="demo-steps">
                 <li class="docs-prose">
-                    <h3>Install Oxidize in both apps</h3>
-                    <p>Add the Composer package to your PHP app and the crate to your Laravel for Rust app.</p>
-                    <x-docs.code label="PHP · Shell" :code="'composer require jakub-lipinski/oxidize-for-laravel:^0.1.0'.PHP_EOL.'php artisan oxidize:install'" />
-                    <x-docs.code label="Rust · Shell" code="cargo add oxidize-laravel@0.1.0 --features database-mysql" />
+                    <div class="demo-step-copy">
+                        <h3>Install Oxidize in both apps</h3>
+                        <p>Add the Composer package to your PHP app and the crate to your Laravel for Rust app.</p>
+                    </div>
+                    <div class="demo-step-code">
+                        <x-docs.code label="PHP · Shell" :code="'composer require jakub-lipinski/oxidize-for-laravel:^0.1.0'.PHP_EOL.'php artisan oxidize:install'" />
+                        <x-docs.code label="Rust · Shell" code="cargo add oxidize-laravel@0.1.0 --features database-mysql" />
+                    </div>
                 </li>
                 <li class="docs-prose">
-                    <h3>Connect the catalog and session</h3>
-                    <p>Point Rust at the PHP app’s database. Register the bridge and pass your <code>User</code> model to the auth provider if search needs the signed-in user.</p>
-                    <x-docs.code label="Rust · Application builder excerpt" :code="$providers" />
-                    <p>Match PHP’s session cookie and encryption settings as shown in the <a href="{{ route('docs.show', 'quick-start') }}#configure-the-bridge">quick start</a>. Import <code>categories</code> and <code>products</code> with <code>laravel oxidize:import categories products</code>.</p>
+                    <div class="demo-step-copy">
+                        <h3>Connect the catalog and session</h3>
+                        <p>Point Rust at the PHP app’s database. Register the bridge, then import the catalog models.</p>
+                        <p>If search needs the signed-in user, pass your <code>User</code> model to the auth provider. Follow the <a href="{{ route('docs.show', 'quick-start') }}#configure-the-bridge">quick start</a> to match PHP’s session cookie and encryption settings.</p>
+                    </div>
+                    <div class="demo-step-code">
+                        <x-docs.code label="Rust · Application builder" :code="$providers" />
+                        <x-docs.code label="Rust · Import catalog models" code="laravel oxidize:import categories products" />
+                    </div>
                 </li>
                 <li class="docs-prose">
-                    <h3>Route search to Rust</h3>
-                    <p>Register <code>route.get("/search", search::index)</code> in Rust. Route <code>/search</code> and its subpaths to Rust and leave other paths with PHP.</p>
-                    <x-docs.code label="Caddy · Site block excerpt" :code="$routing" />
-                    <p><a href="{{ $repository }}/blob/{{ $version }}/examples/shop-rust/src/http/handlers/search.rs">See the demo search handler</a> or <a href="{{ route('docs.show', 'shop-demo') }}">run the full workshop shop locally</a>.</p>
+                    <div class="demo-step-copy">
+                        <h3>Route search to Rust</h3>
+                        <p>Register the search handler in Rust. In Caddy, forward <code>/search</code> and its subpaths to Rust and send the other paths to PHP.</p>
+                        <p><a href="{{ $repository }}/blob/{{ $version }}/examples/shop-rust/src/http/handlers/search.rs">See the demo search handler</a> or <a href="{{ route('docs.show', 'shop-demo') }}">run the full workshop shop locally</a>.</p>
+                    </div>
+                    <div class="demo-step-code">
+                        <x-docs.code label="Rust · Web routes" code='route.get("/search", search::index);' />
+                        <x-docs.code label="Caddy · Reverse proxy" :code="$routing" />
+                    </div>
                 </li>
             </ol>
         </section>
