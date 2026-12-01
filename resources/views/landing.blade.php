@@ -1,6 +1,6 @@
 @php
-    $title = 'Oxidize for Laravel: move your Laravel app to Rust, one route at a time';
-    $description = 'Run Laravel PHP and Laravel for Rust side by side on the same domain, database, Redis and logged-in users. Port the slow route and keep everything else. Open source, early preview.';
+    $title = 'Oxidize for Laravel | Run Laravel on PHP and Rust side by side';
+    $description = 'Serve selected routes with Laravel for Rust alongside your PHP Laravel app. Both apps share a domain, database and user sessions.';
     // Built from APP_URL so links stay correct behind Cloudflare and the reverse proxy.
     $canonical = rtrim(config('app.url'), '/').'/';
     $ogImage = $canonical.'og.png';
@@ -25,7 +25,7 @@
     <meta property="og:image" content="{{ $ogImage }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Oxidize for Laravel. Move your Laravel app to Rust, one route at a time.">
+    <meta property="og:image:alt" content="Oxidize for Laravel. Run Laravel on PHP and Rust side by side.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $description }}">

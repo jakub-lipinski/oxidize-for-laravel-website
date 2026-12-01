@@ -5,7 +5,7 @@ it('renders the landing page', function () {
         ->assertOk()
         ->assertSee('<h1 id="hero-title"', false)
         ->assertSeeText('Oxidize for Laravel.')
-        ->assertSeeText('Move your Laravel app to Rust, one route at a time.')
+        ->assertSeeText('Run Laravel on PHP and Rust side by side.')
         ->assertSee('composer require jakub-lipinski/oxidize-for-laravel')
         ->assertSee('cargo add oxidize-for-laravel');
 });

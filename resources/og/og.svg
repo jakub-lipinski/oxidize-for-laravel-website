@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <!-- Source for public/og.png. Rebuild with: npm run og -->
+  <!-- Source for public/og.png. Rebuild with: npm run assets -->
   <rect width="1200" height="630" fill="#FBFAF7"/>
   <g fill="none" stroke="#D6D3CC">
     <path d="M40.5 0v630M1159.5 0v630M0 136.5h1200M0 520.5h1200"/>
@@ -13,10 +13,9 @@
   <text x="144" y="91" font-family="Geist" font-weight="600" font-size="28" letter-spacing="-0.6" fill="#0E0E10">Oxidize <tspan font-weight="500" fill="#6F6B64">for Laravel</tspan></text>
   <text x="1120" y="90" text-anchor="end" font-family="Geist Mono" font-size="15" fill="#57534D">Early preview / v0.1 in development</text>
   <g font-family="Geist" font-weight="500" font-size="54" letter-spacing="-1.9">
-    <text x="80" y="236" fill="#0E0E10">Oxidize for Laravel.</text>
-    <text x="80" y="300" fill="#6F6B64">Move your Laravel app</text>
-    <text x="80" y="364" fill="#6F6B64">to Rust, one route</text>
-    <text x="80" y="428" fill="#6F6B64">at a time.</text>
+    <text x="80" y="268" fill="#0E0E10">Oxidize for Laravel.</text>
+    <text x="80" y="332" fill="#6F6B64">Run Laravel on PHP</text>
+    <text x="80" y="396" fill="#6F6B64">and Rust side by side.</text>
   </g>
   <svg x="645" y="178.3" width="500" height="303.5" viewBox="-251.7 -40 588.2 357">
  <defs>

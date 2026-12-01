@@ -8,11 +8,11 @@
 
             <h1 id="hero-title" class="headline mt-6">
                 Oxidize for Laravel.
-                <span class="tone">Move your Laravel app to Rust, one route at a time.</span>
+                <span class="tone">Run Laravel on PHP and Rust side by side.</span>
             </h1>
 
             <p class="mt-5 max-w-[34rem] text-base leading-7 text-grey-600">
-                Run Laravel PHP and Laravel for Rust side by side on the same domain, with the same database and the same logged-in users. Port the slow route and keep everything else.
+                Use Laravel for Rust to serve selected routes alongside your existing PHP app. Both apps share a domain and database, and users stay logged in across routes.
             </p>
 
             <div class="mt-8 flex flex-col items-start gap-4">
