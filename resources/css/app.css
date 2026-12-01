@@ -1,0 +1,326 @@
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    /* Surfaces */
+    --color-paper: #fbfaf7;
+    --color-surface: #ffffff;
+    --color-ink: #0e0e10;
+    --color-hairline: #e7e5e0;
+
+    /* Neutral scale (warm, matched to paper) */
+    --color-grey-50: #f5f4f0;
+    --color-grey-100: #efeee9;
+    --color-grey-200: #e7e5e0;
+    --color-grey-300: #d6d3cc;
+    --color-grey-400: #a8a49c;
+    --color-grey-500: #6f6b64;
+    --color-grey-600: #57534d;
+    --color-grey-700: #3f3c37;
+    --color-grey-800: #262522;
+
+    /* Oxide: the only accent */
+    --color-oxide: #b5431a;
+    --color-oxide-deep: #7a2c12;
+    --color-oxide-mid: #983715;
+    --color-oxide-light: #f6dccb;
+
+    /* Not yet oxidized (illustrations only) */
+    --color-php: #6e73a8;
+    --color-php-deep: #4b4f82;
+    --color-php-light: #e6e7f3;
+
+    --text-label: 0.75rem;
+    --text-label--line-height: 1rem;
+
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-rendering: optimizeLegibility;
+        scroll-padding-top: 1.5rem;
+    }
+
+    body {
+        @apply bg-paper font-sans text-ink antialiased;
+        font-feature-settings: 'ss01' off;
+    }
+
+    ::selection {
+        @apply bg-oxide-light text-ink;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-oxide);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+}
+
+@layer components {
+    /* Section rule with registration marks where it meets the frame. */
+    .rule {
+        position: relative;
+        border-top: 1px solid var(--color-hairline);
+    }
+
+    .rule::before,
+    .rule::after {
+        content: '';
+        position: absolute;
+        top: -5px;
+        width: 9px;
+        height: 9px;
+        background:
+            linear-gradient(var(--color-grey-400), var(--color-grey-400)) center / 1px 100% no-repeat,
+            linear-gradient(var(--color-grey-400), var(--color-grey-400)) center / 100% 1px no-repeat;
+    }
+
+    .rule::before {
+        left: -5px;
+    }
+
+    .rule::after {
+        right: -5px;
+    }
+
+    .micro {
+        @apply font-mono text-label;
+    }
+
+    .headline {
+        @apply text-[2.125rem] leading-[1.06] font-medium tracking-[-0.035em] text-balance sm:text-[2.75rem] lg:text-[3rem];
+    }
+
+    .headline-2 {
+        @apply text-[1.875rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.25rem] lg:text-[2.625rem];
+    }
+
+    .headline .tone,
+    .headline-2 .tone {
+        @apply text-grey-500;
+    }
+}
+
+/* How it works: clickable request flow. */
+.flow {
+    --gap: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+    .flow {
+        --gap: 0.875rem;
+    }
+}
+
+.flow-seg {
+    position: absolute;
+    background: var(--color-grey-300);
+    transition: background-color 0.25s ease;
+}
+
+.flow-tile {
+    --path-shadow: 0 0 #0000;
+    --sel-shadow: 0 0 #0000;
+    box-shadow: var(--path-shadow), var(--sel-shadow);
+}
+
+.flow-tile[aria-pressed='true'] {
+    --sel-shadow: 0 0 0 3px rgb(14 14 16 / 0.07);
+    border-color: var(--color-grey-700);
+}
+
+[data-active='rust'] .flow-seg[data-on~='rust'] {
+    background: var(--color-oxide);
+}
+
+[data-active='php'] .flow-seg[data-on~='php'] {
+    background: var(--color-ink);
+}
+
+[data-active='rust'] .flow-tile[data-on~='rust'] {
+    --path-shadow: inset 0 2px 0 var(--color-oxide);
+}
+
+[data-active='php'] .flow-tile[data-on~='php'] {
+    --path-shadow: inset 0 2px 0 var(--color-ink);
+}
+
+.flow-bridge[aria-pressed='true'] {
+    border-color: var(--color-oxide);
+    --sel-shadow: 0 0 0 3px rgb(181 67 26 / 0.12);
+}
+
+/* Bridge links into both apps. */
+.flow-bridge::before,
+.flow-bridge::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: var(--gap);
+    height: 1px;
+    background: var(--color-oxide);
+}
+
+.flow-bridge::before {
+    right: 100%;
+}
+
+.flow-bridge::after {
+    left: 100%;
+}
+
+[data-flow-request][aria-pressed='true'] .flow-radio {
+    border-color: var(--color-ink);
+    background: radial-gradient(var(--color-ink) 40%, transparent 46%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flow-seg,
+    .flow-tile {
+        transition: none;
+    }
+}
+
+/* Hero cell: dots on a 30° isometric lattice, the same angle as the blocks. */
+.iso-dots {
+    background-color: var(--color-paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27.713' height='16'%3E%3Cg fill='%23D6D3CC'%3E%3Ccircle cx='0' cy='0' r='1'/%3E%3Ccircle cx='27.713' cy='0' r='1'/%3E%3Ccircle cx='0' cy='16' r='1'/%3E%3Ccircle cx='27.713' cy='16' r='1'/%3E%3Ccircle cx='13.856' cy='8' r='1'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 27.713px 16px;
+}
+
+/* Hero: route blocks extrude out of the ground and turn to copper. */
+.iso-block {
+    --iso-top: #ffffff;
+    --iso-left: #f1efea;
+    --iso-right: #e3e0d9;
+    --iso-edge: #8f8b84;
+    --iso-bevel: #eceae4;
+    --iso-led: #a8a49c;
+    --iso-led-fill: 0;
+    --iso-label: #57534d;
+    --iso-rust: 0;
+    --iso-y: 0px;
+
+    /* Rise with a slight spring; colour follows a beat later. */
+    --iso-move: 700ms cubic-bezier(0.3, 1.4, 0.5, 1);
+    --iso-tint: 500ms cubic-bezier(0.4, 0, 0.2, 1) 120ms;
+}
+
+.iso-block[data-state='rust'] {
+    --iso-top: #b9481d;
+    --iso-left: #933616;
+    --iso-right: #74290f;
+    --iso-edge: #5e200b;
+    --iso-bevel: #d9774d;
+    --iso-led: #ffd9c4;
+    --iso-led-fill: 1;
+    --iso-label: #fff1e8;
+    --iso-rust: 1;
+    --iso-y: -18px;
+}
+
+/* Lowering: colour drains first, then the block sinks. */
+.iso-block[data-state='php'] {
+    --iso-move: 480ms cubic-bezier(0.5, 0, 0.3, 1) 60ms;
+    --iso-tint: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.iso-block .iso-lift {
+    transform: translateY(var(--iso-y));
+    transition: transform var(--iso-move);
+}
+
+.iso-block .iso-top {
+    fill: var(--iso-top);
+    transition: fill var(--iso-tint);
+}
+
+.iso-block .iso-left {
+    fill: var(--iso-left);
+    transition: fill var(--iso-tint);
+}
+
+.iso-block .iso-right {
+    fill: var(--iso-right);
+    transition: fill var(--iso-tint);
+}
+
+.iso-block .iso-edge {
+    stroke: var(--iso-edge);
+    transition: stroke var(--iso-tint);
+}
+
+.iso-block .iso-bevel {
+    stroke: var(--iso-bevel);
+    transition: stroke var(--iso-tint);
+}
+
+.iso-block .iso-led {
+    fill: var(--iso-led);
+    fill-opacity: var(--iso-led-fill);
+    stroke: var(--iso-led);
+    transition: fill var(--iso-tint), stroke var(--iso-tint), fill-opacity var(--iso-tint);
+}
+
+.iso-block .iso-label {
+    fill: var(--iso-label);
+    transition: fill var(--iso-tint);
+}
+
+.iso-block .iso-texture {
+    opacity: var(--iso-rust);
+    transition: opacity var(--iso-tint);
+}
+
+.iso-block .iso-cut {
+    opacity: calc(var(--iso-rust) * 0.55);
+    transition: opacity var(--iso-tint);
+}
+
+.iso-block .iso-shadow {
+    opacity: calc(0.1 + var(--iso-rust) * 0.1);
+    transition: opacity var(--iso-move);
+}
+
+/* Interactive grid: a PHP block lifts a little under the pointer to show it can move. */
+[data-iso] .iso-block {
+    cursor: pointer;
+    outline: none;
+}
+
+@media (hover: hover) {
+    [data-iso] .iso-block[data-state='php']:hover:not(.is-moving) {
+        --iso-y: -4px;
+        --iso-move: 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
+
+    [data-iso] .iso-block[data-state='rust']:hover:not(.is-moving) {
+        --iso-y: -21px;
+        --iso-move: 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
+}
+
+[data-iso] .iso-block:focus-visible .iso-top-edge {
+    stroke: var(--color-oxide);
+    stroke-width: 2.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iso-block {
+        --iso-move: 0s;
+        --iso-tint: 0s;
+    }
+}
