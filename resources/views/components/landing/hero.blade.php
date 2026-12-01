@@ -1,3 +1,8 @@
+@php
+    $benchmark = config('oxidize.search_benchmark');
+    $throughput = number_format($benchmark['rust']['requests_per_second'] / $benchmark['php']['requests_per_second'], 1);
+@endphp
+
 <section aria-labelledby="hero-title" class="rule">
     <div class="grid grid-cols-12">
         <div class="col-span-12 px-4 pt-12 pb-12 sm:px-8 sm:pt-16 lg:col-span-6 lg:py-14 lg:pr-8 lg:pl-12">
@@ -14,9 +19,13 @@
                 <x-landing.install-chip />
                 <div class="flex flex-wrap gap-2">
                     <x-landing.button :href="route('docs.show', 'quick-start', absolute: false)">Quick start</x-landing.button>
-                    <x-landing.button :href="route('docs.show', 'shop-demo', absolute: false)" variant="secondary">Explore the demo</x-landing.button>
+                    <x-landing.button :href="route('demo', absolute: false)" variant="secondary">Try live search</x-landing.button>
                 </div>
             </div>
+
+            <p class="mt-5 text-sm leading-6 text-grey-600">
+                <a href="{{ route('demo') }}#benchmark" class="underline decoration-grey-300 underline-offset-4 hover:text-oxide-deep">Rust handled <strong class="font-semibold text-oxide-deep">{{ $throughput }}×</strong> as many requests per second as PHP in our search benchmark<span aria-hidden="true"> ›</span></a>
+            </p>
         </div>
 
         {{-- The illustration gets its own cell, bounded by the frame's hairlines and grounded on an isometric dot grid. --}}

@@ -8,7 +8,8 @@
 
     <nav aria-label="Main" class="flex items-center gap-7">
         <ul class="hidden items-center gap-7 text-sm text-grey-600 md:flex">
-            <li><a href="{{ route('home') }}#examples" class="transition-colors hover:text-ink">Examples</a></li>
+            <li><a href="{{ route('demo') }}" @if (request()->routeIs('demo')) aria-current="page" @endif class="transition-colors hover:text-ink aria-current:font-medium aria-current:text-oxide-deep">Live demo</a></li>
+            <li class="hidden lg:list-item"><a href="{{ route('home') }}#examples" class="transition-colors hover:text-ink">Examples</a></li>
             <li><a href="{{ route('home') }}#how-it-works" class="transition-colors hover:text-ink">How it works</a></li>
             <li><a href="{{ route('home') }}#features" class="transition-colors hover:text-ink">Features</a></li>
             <li><a href="{{ config('oxidize.repo') }}" target="_blank" rel="noopener" class="transition-colors hover:text-ink">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>

@@ -13,6 +13,11 @@ it('shows both Laravel search forms and the implementation steps', function () {
         ->assertSeeText('Higher is better')
         ->assertSeeText('Lower is better')
         ->assertSeeText('Install Oxidize in both apps');
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('/demo#benchmark')
+        ->assertSeeText('6.3×');
 });
 
 it('calls the selected runtime, forwards the search query, and reports a measured response time', function (string $runtime, string $endpoint) {

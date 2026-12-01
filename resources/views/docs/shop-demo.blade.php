@@ -16,7 +16,7 @@
 @endphp
 
 <x-docs.section id="request-walkthrough" :title="$article['sections']['request-walkthrough']">
-    <p>Follow three requests from the bundled example. The walkthrough shows how they are handled. Run the shop below to make the requests yourself.</p>
+    <p>Try the <a href="{{ route('demo') }}">live PHP and Rust search comparison</a>, then follow how the bundled shop handles login, search, and quotes.</p>
     <div class="docs-trace">
         <div role="tablist" aria-label="Shop request steps" data-tabs class="flex border-b border-hairline bg-grey-50">
             @foreach ($steps as $key => [$name])
