@@ -41,13 +41,11 @@
 
     .demo-panel {
         --demo-accent: var(--color-php-deep);
-        --demo-tint: var(--color-php-light);
         @apply relative min-w-0 overflow-hidden rounded-[5px] border border-hairline bg-surface;
     }
 
     .demo-panel[data-demo-panel='rust'] {
         --demo-accent: var(--color-oxide-deep);
-        --demo-tint: var(--color-oxide-light);
     }
 
     .demo-panel > header {
@@ -59,12 +57,7 @@
     }
 
     .demo-runtime-mark {
-        @apply grid h-8 w-11 shrink-0 place-items-center rounded-[3px];
-        background: var(--demo-tint);
-    }
-
-    .demo-runtime-mark img {
-        @apply h-6 w-9 object-contain;
+        @apply grid size-8 shrink-0 place-items-center;
     }
 
     .demo-form {

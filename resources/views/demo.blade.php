@@ -48,7 +48,12 @@
                     <article data-demo-panel="{{ $runtime }}" class="demo-panel" aria-labelledby="demo-{{ $runtime }}">
                         <header>
                             <span class="demo-runtime-mark" aria-hidden="true">
-                                <img src="{{ asset($runtime.'-logo.svg') }}" width="36" height="24" alt="">
+                                <img
+                                    src="{{ asset($runtime.'-logo.svg') }}"
+                                    width="{{ $runtime === 'php' ? 24 : 32 }}"
+                                    height="{{ $runtime === 'php' ? 13 : 32 }}"
+                                    alt=""
+                                >
                             </span>
                             <h2 id="demo-{{ $runtime }}">{{ $label }}</h2>
                         </header>
