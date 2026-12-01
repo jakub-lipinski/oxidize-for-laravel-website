@@ -4,9 +4,9 @@
     $source = $repo.'/blob/'.$version.'/examples';
     $start = "git clone --branch {$version} --depth 1 {$repo}.git\ncd oxidize-for-laravel/examples\ndocker compose up";
     $compare = <<<'CODE'
-        curl -fsS 'http://localhost:8080/catalog/api?q=Bolt' > php.json
-        curl -fsS 'http://localhost:8080/search/api?q=Bolt' > rust.json
-        diff -u php.json rust.json
+        curl -fsS 'http://localhost:8080/catalog/api?q=Bolt' > php.json &&
+        curl -fsS 'http://localhost:8080/search/api?q=Bolt' > rust.json &&
+        jq -se 'length == 2 and .[0] == .[1]' php.json rust.json
         CODE;
     $steps = [
         'login' => ['Sign in', 'POST /login', 'PHP Laravel', 'PHP signs the buyer in and sets the session cookie. Add a product to the cart on the PHP side.', 'Browser → Caddy → PHP', $source.'/shop-php/routes/web.php'],
@@ -49,7 +49,7 @@
 </x-docs.section>
 
 <x-docs.section id="compare-responses" :title="$article['sections']['compare-responses']">
-    <p>The PHP and Rust endpoints return the same catalog results for a guest. With the local stack running, compare both response bodies.</p>
+    <p>The PHP and Rust endpoints return the same catalog results for a guest. With the local stack running, use curl and jq to compare the JSON values. jq prints true when they match.</p>
     <x-docs.code label="Shell · Guest search" :code="$compare" />
     <p>The <a href="{{ $source }}/README.md#benchmark">benchmark guide</a> includes the measured results, hardware, and commands for reproducing them.</p>
 </x-docs.section>

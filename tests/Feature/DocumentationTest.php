@@ -36,7 +36,7 @@ it('ranks matches by section title and links to the matching section', function 
 });
 
 it('searches terms in the article text and code', function () {
-    $this->getJson('/docs/search?q=diff%20rust.json')
+    $this->getJson('/docs/search?q=jq%20rust.json')
         ->assertOk()
         ->assertJsonCount(1, 'results')
         ->assertJsonPath('results.0.url', '/docs/shop-demo#compare-responses');
