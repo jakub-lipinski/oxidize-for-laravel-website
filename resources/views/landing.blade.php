@@ -1,8 +1,9 @@
 @php
     $title = 'Oxidize for Laravel: move your Laravel app to Rust, one route at a time';
     $description = 'Run Laravel PHP and Laravel for Rust side by side on the same domain, database, Redis and logged-in users. Port the slow route and keep everything else. Open source, early preview.';
-    $canonical = url('/');
-    $ogImage = asset('og.png');
+    // Built from APP_URL so links stay correct behind Cloudflare and the reverse proxy.
+    $canonical = rtrim(config('app.url'), '/').'/';
+    $ogImage = $canonical.'og.png';
 @endphp
 <!DOCTYPE html>
 <html lang="en">
