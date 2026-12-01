@@ -10,11 +10,7 @@
             <li><a href="#how-it-works" class="transition-colors hover:text-ink">How it works</a></li>
             <li><a href="#features" class="transition-colors hover:text-ink">Features</a></li>
             <li><a href="{{ config('oxidize.repo') }}" target="_blank" rel="noopener" class="transition-colors hover:text-ink">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li class="flex items-center gap-1.5 text-grey-500">
-                <span>Docs</span>
-                <span class="rounded-[2px] border border-hairline px-1 font-mono text-[10px] leading-4 tracking-wide text-grey-500">soon</span>
-            </li>
         </ul>
-        <x-landing.button :href="config('oxidize.repo')" class="h-9 px-3.5">Star on GitHub</x-landing.button>
+        <x-landing.button href="/docs" class="h-9 px-3.5">Docs</x-landing.button>
     </nav>
 </header>
