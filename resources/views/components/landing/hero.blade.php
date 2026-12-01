@@ -24,7 +24,7 @@
             </div>
 
             <p class="mt-5 text-sm leading-6 text-grey-600">
-                <a href="{{ route('demo', absolute: false) }}" class="underline decoration-grey-300 underline-offset-4 hover:text-oxide-deep">Rust handled <strong class="font-semibold text-oxide-deep">{{ $throughput }}×</strong> as many requests per second as PHP in our search benchmark<span aria-hidden="true"> ›</span></a>
+                <a href="{{ route('demo', absolute: false) }}" class="underline decoration-grey-300 underline-offset-4 hover:text-oxide-deep">Rust demo at <strong class="font-semibold text-oxide-deep">{{ $throughput }}×</strong> PHP <span class="whitespace-nowrap">throughput <span aria-hidden="true">›</span></span></a>
             </p>
         </div>
 
