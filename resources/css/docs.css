@@ -1,0 +1,161 @@
+@layer components {
+    .docs-toolbar {
+        @apply flex flex-wrap items-center justify-between gap-3 bg-surface px-4 py-3 text-sm sm:px-8 lg:px-6;
+    }
+
+    .docs-search-trigger {
+        @apply flex min-h-11 items-center gap-2 rounded-[4px] border border-grey-300 bg-paper px-3 text-sm text-grey-600 hover:border-oxide hover:text-ink;
+    }
+
+    .docs-grid {
+        @apply grid grid-cols-[minmax(0,1fr)] bg-surface;
+    }
+
+    @media (min-width: 64rem) {
+        .docs-grid {
+            grid-template-columns: 12rem minmax(0, 1fr) 10.5rem;
+        }
+    }
+
+    @media (min-width: 75rem) {
+        .docs-grid {
+            grid-template-columns: 13.5rem minmax(0, 1fr) 12.5rem;
+        }
+    }
+
+    .docs-main {
+        @apply mx-auto w-full max-w-[52rem] px-4 pt-7 pb-14 sm:px-8 lg:pt-12 lg:pb-20 xl:px-12;
+    }
+
+    .docs-sidebar {
+        @apply sticky top-6 max-h-[calc(100dvh-3rem)] overflow-y-auto p-1;
+    }
+
+    .docs-navigation {
+        @apply grid gap-6;
+    }
+
+    .docs-navigation a {
+        @apply flex min-h-11 items-center rounded-[3px] border-l-2 border-transparent px-3 text-sm text-grey-600 hover:bg-grey-50 hover:text-ink;
+    }
+
+    .docs-navigation a[aria-current='page'] {
+        @apply border-oxide bg-oxide-light/50 font-medium text-oxide-deep;
+    }
+
+    .docs-heading {
+        @apply mb-9 border-b border-hairline pt-2 pb-7 sm:pt-3 sm:pb-8;
+    }
+
+    .docs-heading p {
+        @apply mt-4 max-w-[36rem] text-base leading-7 text-grey-600 sm:text-lg sm:leading-8;
+    }
+
+    .docs-prose {
+        @apply text-[1rem] leading-7 text-grey-700 wrap-anywhere;
+    }
+
+    .docs-section {
+        @apply scroll-mt-6 space-y-4;
+    }
+
+    .docs-section + .docs-section {
+        @apply mt-10 border-t border-hairline pt-9 sm:mt-12;
+    }
+
+    .docs-section h2 {
+        @apply text-2xl leading-tight font-medium tracking-[-0.025em] text-balance text-ink sm:text-[1.75rem];
+    }
+
+    .docs-section h3 {
+        @apply mt-7 text-lg leading-6 font-medium tracking-[-0.015em] text-ink;
+    }
+
+    .docs-prose a:not(.docs-page-link) {
+        @apply text-oxide-deep underline decoration-oxide/35 underline-offset-4 hover:decoration-oxide-deep;
+    }
+
+    .docs-prose :not(pre) > code {
+        @apply rounded-[3px] bg-grey-100 px-1.5 py-0.5 font-mono text-[0.86em] text-ink;
+    }
+
+    .docs-code,
+    .docs-trace {
+        @apply min-w-0 rounded-[4px] border border-hairline bg-paper;
+    }
+
+    .docs-code pre {
+        @apply overflow-x-auto px-4 py-4 font-mono text-[13px] leading-6 text-grey-800 sm:px-5;
+    }
+
+    .docs-note {
+        @apply rounded-r-[3px] border-l-2 border-oxide bg-oxide-light/35 px-4 py-3 text-grey-800;
+    }
+
+    .docs-request-map {
+        @apply grid gap-px rounded-[4px] border border-hairline bg-hairline sm:grid-cols-3;
+    }
+
+    .docs-request-map li {
+        @apply grid gap-1 bg-paper p-4;
+    }
+
+    .docs-request-map span,
+    .docs-page-link span,
+    .docs-result span {
+        @apply block font-mono text-xs font-normal text-grey-500;
+    }
+
+    .docs-request-map strong,
+    .docs-result strong {
+        @apply text-sm font-medium text-ink;
+    }
+
+    .docs-facts {
+        @apply divide-y divide-hairline border-y border-hairline;
+    }
+
+    .docs-facts div {
+        @apply grid gap-x-4 gap-y-1 py-3 text-sm leading-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)];
+    }
+
+    .docs-facts dt {
+        @apply font-medium text-ink;
+    }
+
+    .docs-page-link {
+        @apply block rounded-[4px] border border-hairline bg-paper px-4 py-3 text-sm leading-6 font-medium text-ink hover:border-oxide hover:text-oxide-deep;
+    }
+
+    .docs-trace [role='tab'] {
+        @apply min-h-11 min-w-0 flex-1 cursor-pointer border-b-2 border-transparent px-2 text-sm text-grey-600 hover:bg-paper hover:text-ink sm:px-4;
+    }
+
+    .docs-trace [role='tab'][aria-selected='true'] {
+        @apply border-oxide bg-surface font-medium text-oxide-deep;
+    }
+
+    .docs-trace [role='tabpanel'] {
+        @apply space-y-4 px-4 py-5 sm:px-5;
+    }
+
+    .docs-dialog {
+        @apply fixed inset-x-0 top-[min(10vh,5rem)] mx-auto max-h-[80dvh] w-[calc(100%-2rem)] max-w-[35rem] overflow-auto overscroll-contain rounded-[5px] border border-grey-300 bg-surface text-ink shadow-xl;
+    }
+
+    .docs-dialog::backdrop {
+        @apply bg-ink/45;
+    }
+
+    .docs-search-input {
+        @apply min-h-11 w-full rounded-[3px] border border-grey-300 bg-paper px-3 text-base text-ink placeholder:text-grey-500 hover:border-grey-500;
+    }
+
+    .docs-search-suggestion {
+        @apply flex min-h-11 items-center rounded-[3px] border border-hairline px-3 hover:border-oxide hover:text-oxide-deep;
+    }
+
+    .docs-result {
+        @apply grid gap-1 rounded-[4px] border border-transparent bg-paper px-3 py-2.5 text-sm wrap-anywhere text-grey-600 hover:border-oxide;
+    }
+}

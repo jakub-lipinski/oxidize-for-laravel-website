@@ -169,7 +169,7 @@
 
                     <div class="grid lg:grid-cols-2">
                         @foreach ($example['panes'] as $pane)
-                            <div class="min-w-0 border-hairline max-lg:not-first:border-t lg:not-first:border-l">
+                            <div data-code-block class="min-w-0 border-hairline max-lg:not-first:border-t lg:not-first:border-l">
                                 <div class="flex items-center justify-between gap-4 px-4 pt-4 sm:px-6">
                                     <p class="flex min-w-0 items-center gap-2 font-mono text-xs text-grey-500">
                                         <span aria-hidden="true" @class([

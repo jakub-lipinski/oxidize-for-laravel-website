@@ -1,3 +1,5 @@
+import './docs-search.js';
+
 // Install chips: copy a command and confirm.
 document.querySelectorAll('[data-install]').forEach((chip) => {
     const status = chip.querySelector('[data-copy-status]');
@@ -24,7 +26,7 @@ document.querySelectorAll('[data-install]').forEach((chip) => {
     });
 });
 
-// Code tabs (WAI-ARIA tabs pattern, manual activation by click, arrows move focus and select).
+// Code and walkthrough tabs. Arrows, Home, and End move focus and selection.
 document.querySelectorAll('[role="tablist"][data-tabs]').forEach((list) => {
     const tabs = [...list.querySelectorAll('[role="tab"]')];
 
@@ -40,9 +42,15 @@ document.querySelectorAll('[role="tablist"][data-tabs]').forEach((list) => {
     tabs.forEach((tab, index) => {
         tab.addEventListener('click', () => select(tab));
         tab.addEventListener('keydown', (event) => {
-            const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-            if (!step) return;
-            const next = tabs[(index + step + tabs.length) % tabs.length];
+            const destinations = {
+                ArrowRight: tabs[(index + 1) % tabs.length],
+                ArrowLeft: tabs[(index - 1 + tabs.length) % tabs.length],
+                Home: tabs[0],
+                End: tabs.at(-1),
+            };
+            const next = destinations[event.key];
+            if (!next) return;
+            event.preventDefault();
             select(next);
             next.focus();
         });
@@ -73,7 +81,7 @@ document.querySelectorAll('[data-flow]').forEach((flow) => {
 // Examples: copy a code pane.
 document.querySelectorAll('[data-copy-code]').forEach((button) => {
     button.addEventListener('click', async () => {
-        const code = button.closest('div').parentElement.querySelector('code').textContent;
+        const code = button.closest('[data-code-block]').querySelector('code').textContent;
 
         try {
             await navigator.clipboard.writeText(code);
@@ -82,7 +90,8 @@ document.querySelectorAll('[data-copy-code]').forEach((button) => {
         }
 
         button.textContent = 'Copied';
-        setTimeout(() => (button.textContent = 'Copy'), 2000);
+        clearTimeout(button.copyTimer);
+        button.copyTimer = setTimeout(() => (button.textContent = 'Copy'), 2000);
     });
 });
 
