@@ -291,7 +291,7 @@
 }
 
 .iso-block .iso-shadow {
-    opacity: calc(0.1 + var(--iso-rust) * 0.1);
+    opacity: calc(var(--iso-rust) * 0.16);
     transition: opacity var(--iso-move);
 }
 

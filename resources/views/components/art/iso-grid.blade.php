@@ -21,7 +21,9 @@
     $gap = 14;
     $height = 14;     // block height on PHP
     $lift = 18;       // extra height once a route runs on Rust (keep in sync with --iso-lift in app.css)
-    $pad = 10;        // room for contact shadows
+    $pad = 22;        // flat ground field around the grid
+    $socket = 5;      // each block sits in a slot this much wider than its footprint
+    $depth = 3;       // how far the slot is sunk into the ground
 
     $rows = (int) ceil(count($routes) / $cols);
     $maxX = $cols * ($lengthX + $gap) - $gap;
@@ -51,6 +53,8 @@
         return sprintf('matrix(%.4f 0.5 %.4f 0.5 %.2f %.2f)', $cos, -$cos, $sx, $sy);
     };
 
+    $field = $rect(-$pad, -$pad, $maxX + $pad, $maxY + $pad, 0);
+
     // Row-major order paints back to front for a gapped grid.
     $blocks = [];
     foreach ($routes as $index => [$route, $state]) {
@@ -69,6 +73,9 @@
             'faces' => $box($x0, $y0, $x1, $y1, -$lift - 2, $height),
             'clip' => $pt($x0, $y1).' '.$pt($x1, $y1).' '.$pt($x1, $y0).' '.sprintf('%.2f,-999 %.2f,-999', $cx, $ax),
             'shadow' => $rect($x0 + 2, $y0 + 6, $x1 + 4, $y1 + 9, 0),
+            'socket' => $rect($x0 - $socket, $y0 - $socket, $x1 + $socket, $y1 + $socket, 0),
+            'socketFloor' => $rect($x0 - $socket, $y0 - $socket, $x1 + $socket, $y1 + $socket, -$depth),
+            'contact' => $rect($x0 - 1, $y0 - 1, $x1 + 2.5, $y1 + 2.5, -$depth),
             'bevel' => $rect($x0 + 4, $y0 + 4, $x1 - 4, $y1 - 4, $height),
             'led' => $rect($x1 - 13, $y0 + 22, $x1 - 8, $y0 + 28, $height),
             'label' => $engrave($x0 + 10, $y0 + $lengthY / 2 + 3.6, $height),
@@ -112,6 +119,9 @@
             <stop offset="1" stop-color="#000000" stop-opacity="0.12" />
         </linearGradient>
 
+        <filter id="{{ $id('contact') }}" x="-10%" y="-20%" width="120%" height="140%">
+            <feGaussianBlur stdDeviation="1.6" />
+        </filter>
         <filter id="{{ $id('shadow') }}" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="3" />
         </filter>
@@ -134,8 +144,12 @@
 
         @foreach ($blocks as $i => $block)
             <clipPath id="{{ $id('clip-'.$i) }}"><polygon points="{{ $block['clip'] }}" /></clipPath>
+            <clipPath id="{{ $id('socket-'.$i) }}"><polygon points="{{ $block['socket'] }}" /></clipPath>
         @endforeach
     </defs>
+
+    {{-- Flat ground field: no thickness, just a hairline edge like the rest of the page. --}}
+    <polygon points="{{ $field }}" fill="#F3F1EC" stroke="#D6D3CC" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
 
     <g stroke-linejoin="round" font-family="var(--font-mono), 'Geist Mono', monospace" font-size="9.5">
         @foreach ($blocks as $i => $block)
@@ -151,7 +165,16 @@
                     @if ($block['next']) data-iso-next @endif
                 @endif
             >
-                <polygon class="iso-shadow" points="{{ $block['shadow'] }}" fill="#2A2520" opacity="{{ $block['rust'] ? 0.2 : 0.1 }}" filter="url(#{{ $id('shadow') }})" />
+                {{-- Slot sunk into the ground: the back walls show above the lowered floor. --}}
+                <polygon points="{{ $block['socket'] }}" fill="#D9D5CD" />
+                <g clip-path="url(#{{ $id('socket-'.$i) }})">
+                    <polygon points="{{ $block['socketFloor'] }}" fill="#ECEAE4" />
+                    <polygon points="{{ $block['contact'] }}" fill="#2A2520" opacity="0.32" filter="url(#{{ $id('contact') }})" />
+                </g>
+                <polygon points="{{ $block['socket'] }}" fill="none" stroke="#CFCBC3" vector-effect="non-scaling-stroke" />
+
+                {{-- Cast shadow, only once a block stands tall. --}}
+                <polygon class="iso-shadow" points="{{ $block['shadow'] }}" fill="#2A2520" opacity="{{ $block['rust'] ? 0.16 : 0 }}" filter="url(#{{ $id('shadow') }})" />
 
                 <g clip-path="url(#{{ $id('clip-'.$i) }})">
                     <g class="iso-lift" @if ($block['rust']) transform="translate(0 -{{ $lift }})" @endif>
