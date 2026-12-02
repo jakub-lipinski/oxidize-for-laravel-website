@@ -58,7 +58,12 @@
     <p>A missing or mismatched token returns HTTP 419. Keep the auth guard on routes that require a signed-in user.</p>
 </x-docs.section>
 
+<x-docs.section id="sanctum" :title="$article['sections']['sanctum']">
+    <p>Sanctum’s SPA authentication uses the PHP session, so <code>PhpAuth</code> sees users who logged in through it. Sanctum’s stateful domains and guard are in <a href="{{ route('docs.show', 'configuration') }}">the manifest</a>.</p>
+    <p>Oxidize doesn’t check Sanctum API tokens from <code>personal_access_tokens</code>. Keep token-authenticated endpoints in PHP, or verify the token table yourself in Rust.</p>
+</x-docs.section>
+
 <x-docs.section id="failure-and-rotation" :title="$article['sections']['failure-and-rotation']">
     <p>A tampered session cookie is handled as a guest. When the PHP session store is unreachable, Oxidize logs a warning and defaults to guest mode. Set <code>OXIDIZE_SESSION_FAIL_CLOSED=true</code> to return HTTP 503 on a store read failure.</p>
-    <p>Keep the current key and previous keys in sync during rotation. Set <code>OXIDIZE_APP_PREVIOUS_KEYS</code> on Rust to match PHP’s <code>APP_PREVIOUS_KEYS</code>. Some users may have to sign in again after rotating the current key. See the <a href="{{ $source }}/SECURITY.md">security review</a>.</p>
+    <p>Keep the current key and previous keys in sync during rotation. Give the Rust process the same <code>APP_PREVIOUS_KEYS</code> as PHP. Some users may have to sign in again after rotating the current key. See the <a href="{{ $source }}/SECURITY.md">security review</a>.</p>
 </x-docs.section>

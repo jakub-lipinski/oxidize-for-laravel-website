@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'Getting started' => [
+    'Level 1: First endpoint' => [
         'introduction' => [
             'title' => 'Introduction',
             'description' => 'How Oxidize lets PHP Laravel and Laravel for Rust serve one site together.',
@@ -13,11 +13,13 @@ return [
         ],
         'quick-start' => [
             'title' => 'Quick start',
-            'description' => 'Connect a PHP Laravel app and a Laravel for Rust app, then verify the bridge.',
+            'description' => 'Three commands from your Laravel app to a Rust endpoint that knows who is logged in.',
             'sections' => [
-                'add-to-your-apps' => 'Connect existing apps',
-                'configure-the-bridge' => 'Configure the bridge',
-                'serve-a-route' => 'Serve your first route',
+                'requirements' => 'Before you start',
+                'install' => 'Install',
+                'run' => 'Run both apps',
+                'check' => 'Check that it works',
+                'first-route' => 'Add your own route',
             ],
         ],
         'shop-demo' => [
@@ -30,7 +32,17 @@ return [
             ],
         ],
     ],
-    'Integration' => [
+    'Level 2: Integration' => [
+        'configuration' => [
+            'title' => 'Configuration',
+            'description' => 'The manifest that carries your PHP settings to Rust, the secrets it leaves out, and the settings only Oxidize reads.',
+            'sections' => [
+                'manifest' => 'The manifest',
+                'secrets' => 'Secrets',
+                'oxidize-settings' => 'Settings only Oxidize reads',
+                'upgrading' => 'Upgrading from 0.1',
+            ],
+        ],
         'sessions-and-auth' => [
             'title' => 'Sessions and auth',
             'description' => 'Read a PHP session, authenticate the same user in Rust, and verify PHP form tokens.',
@@ -38,6 +50,7 @@ return [
                 'read-sessions' => 'Read PHP sessions',
                 'authenticate' => 'Authenticate a user',
                 'csrf' => 'Verify PHP CSRF tokens',
+                'sanctum' => 'Sanctum',
                 'failure-and-rotation' => 'Store outages and key rotation',
             ],
         ],
@@ -60,23 +73,34 @@ return [
             ],
         ],
     ],
-    'Deployment' => [
+    'Level 3: Production' => [
         'routing' => [
             'title' => 'Routing',
-            'description' => 'Route selected paths to Rust using Caddy or Nginx.',
+            'description' => 'Generate Nginx, Caddy or Traefik rules from the Rust routes, and when to use front-door mode.',
             'sections' => [
-                'caddy' => 'Caddy',
-                'nginx' => 'Nginx',
+                'generate' => 'Generate the proxy rules',
+                'route-patterns' => 'How routes become rules',
+                'front-door' => 'Front-door mode is for development',
                 'public-origin' => 'Public origin and caching',
+            ],
+        ],
+        'deployment' => [
+            'title' => 'Deployment',
+            'description' => 'Run the PHP app and the Rust binary side by side, deploy them together, and watch both.',
+            'sections' => [
+                'processes' => 'Run the processes',
+                'deploy' => 'Deploy',
+                'monitoring' => 'Monitoring',
+                'security' => 'Security',
             ],
         ],
         'diagnostics' => [
             'title' => 'Diagnostics',
-            'description' => 'Use oxidize:doctor to check the PHP encryption key, session store, and queue configuration.',
+            'description' => 'Use oxidize:doctor to check both apps, get the fix for each problem, and apply the safe ones.',
             'sections' => [
-                'handshake' => 'Set up the local handshake',
                 'run-doctor' => 'Run the doctor',
-                'common-fixes' => 'Common fixes',
+                'fix' => 'Apply local fixes',
+                'rust-doctor' => 'The Rust doctor',
             ],
         ],
     ],

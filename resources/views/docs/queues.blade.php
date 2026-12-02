@@ -44,6 +44,6 @@
 </x-docs.section>
 
 <x-docs.section id="queue-storage" :title="$article['sections']['queue-storage']">
-    <p><code>OXIDIZE_PHP_QUEUE_CONNECTION</code> selects the <code>database</code> or <code>redis</code> queue that PHP already consumes. Configure <code>OXIDIZE_RUST_QUEUE_DRIVER</code> on both apps for PHP-to-Rust messages. The database transport uses <code>oxidize_messages</code>, created by the PHP package migration.</p>
+    <p>The <a href="{{ route('docs.show', 'configuration') }}">manifest</a> carries the queue settings. Rust sends to PHP’s default queue connection when it is <code>database</code> or <code>redis</code>. PHP-to-Rust messages use <code>rust_queue</code> in <code>config/oxidize.php</code>: the <code>oxidize_messages</code> table, created by the PHP package migration, or Redis. <code>OXIDIZE_PHP_QUEUE_CONNECTION</code> and <code>OXIDIZE_RUST_QUEUE_DRIVER</code> still override them. <code>oxidize:dev</code> runs the Rust worker, <code>laravel queue:work oxidize</code>, for you.</p>
     <p>Keep Rust’s native jobs and failed jobs separate from PHP’s. The demo sets <code>DB_QUEUE_FAILED_TABLE=oxidize_failed_jobs</code> on Rust. See the <a href="{{ $source }}/crates/oxidize-laravel/src/queue/mod.rs">queue configuration reference</a> for connection, queue, and table settings.</p>
 </x-docs.section>

@@ -8,9 +8,9 @@ it('renders documentation and links to the quick start', function () {
 
     $this->get('/docs/quick-start')
         ->assertOk()
-        ->assertSeeText('Connect existing apps')
-        ->assertSee('PhpAuthServiceProvider')
-        ->assertSee('/account/identity');
+        ->assertSeeText('Run both apps')
+        ->assertSee('php artisan oxidize:install')
+        ->assertSee('/oxidize/whoami');
 });
 
 it('renders the workshop walkthrough and local demo instructions', function () {

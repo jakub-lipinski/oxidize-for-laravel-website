@@ -1,81 +1,67 @@
 @php
-    $repo = config('oxidize.repo');
-    $version = config('oxidize.version');
-    $composer = implode("\n", [
-        'composer config repositories.oxidize vcs \\',
-        "  {$repo}.git",
-        'composer require jakub-lipinski/oxidize-for-laravel:'.ltrim($version, 'v'),
-        'php artisan oxidize:install',
-    ]);
-    $cargo = <<<TOML
-        [dependencies.oxidize-laravel]
-        git = "{$repo}.git"
-        tag = "{$version}"
-        features = ["database-mysql"]
-        TOML;
-    $providers = <<<'CODE'
-        use oxidize_laravel::{OxidizeServiceProvider, PhpAuthServiceProvider};
-
-        // Inside Application::configure() in the Rust app:
-        .with_providers(|providers| {
-            providers.add(OxidizeServiceProvider);
-            providers.add(PhpAuthServiceProvider::<User>::new());
-        })
+    $commands = <<<'CODE'
+        composer require jakub-lipinski/oxidize-for-laravel
+        php artisan oxidize:install
+        php artisan oxidize:dev
         CODE;
-    $handler = <<<'CODE'
-        use laravel::prelude::*;
-        use serde_json::{Value, json};
-
-        use crate::models::User;
-
-        pub async fn show(Authenticated(user): Authenticated<User>) -> Json<Value> {
-            Json(json!({ "id": user.id, "name": user.name }))
-        }
+    $cli = <<<'CODE'
+        curl -fsSL https://laravel.com/install.sh | sh
+        laravel --version   # should print "Laravel CLI"
         CODE;
+    $dev = <<<'CODE'
+           INFO  Open http://127.0.0.1:8000
+
+          Rust routes are served by Rust; everything else comes from PHP at http://127.0.0.1:8100.
+          Press Ctrl+C to stop both apps.
+        CODE;
+    $health = '{"status":"ok","runtime":"rust","oxidize":"0.2.0"}';
+    $whoami = '{"runtime":"rust","user":{"id":1,"name":"Ada Lovelace"},"session":"shared"}';
     $route = <<<'CODE'
-        use laravel::auth::Authenticate;
-        use oxidize_laravel::PhpAuth;
+        // rust/src/routes/web.rs, inside routes()
+        route.get("/oxidize/health", oxidize::health);
+        route.get("/oxidize/whoami", oxidize::whoami);
 
-        // Inside your web route registration:
-        route
-            .get("/account/identity", identity::show)
-            .middleware(Authenticate::via::<PhpAuth<User>>());
-        CODE;
-    $environment = <<<'CODE'
-        APP_URL=https://shop.example.com
-        SESSION_COOKIE=shop_rust_session
-
-        OXIDIZE_APP_KEY=<your PHP APP_KEY>
-        OXIDIZE_APP_NAME=<your PHP APP_NAME>
-        OXIDIZE_SESSION_COOKIE=<your PHP session.cookie>
-        OXIDIZE_SESSION_DRIVER=database
-        OXIDIZE_SESSION_TABLE=sessions
+        route.get("/hello", async || "Hello from Rust");
         CODE;
 @endphp
 
-<x-docs.section id="add-to-your-apps" :title="$article['sections']['add-to-your-apps']">
-    <p>Start with your PHP Laravel app and a <a href="https://laravel.com/rust/docs/installation">Laravel for Rust app</a>. This guide uses a shared MySQL database and pins both Oxidize packages to the GitHub release.</p>
-    <h3>In the PHP app</h3>
-    <x-docs.code label="PHP · Shell" :code="$composer" />
-    <h3>In the Rust app</h3>
-    <p>Add this dependency table to <code>Cargo.toml</code>. Use <code>database-postgres</code> or <code>database-sqlite</code> if your app uses that driver.</p>
-    <x-docs.code label="Rust · Cargo.toml" :code="$cargo" />
-    <p>Register the providers in the application builder. Import your app’s <code>User</code> model, mapped to the PHP users table and derived as <code>Authenticatable</code>. You can <a href="{{ route('docs.show', 'model-import') }}">generate the model</a> after registering <code>OxidizeServiceProvider</code>.</p>
-    <x-docs.code label="Rust · Application builder excerpt" :code="$providers" />
+<x-docs.section id="requirements" :title="$article['sections']['requirements']">
+    <p>You need a Laravel 11, 12 or 13 app on SQLite, MySQL, MariaDB or PostgreSQL, Rust 1.99 or later from <a href="https://rustup.rs">rustup</a>, Node.js, and the <a href="https://laravel.com/rust/docs/installation">Laravel CLI for Rust</a>:</p>
+    <x-docs.code label="Shell · macOS and Linux" :code="$cli" />
+    <p>Laravel Herd and the Composer installer also ship a <code>laravel</code> command. If <code>laravel --version</code> prints something else, put <code>~/.laravel/bin</code> first on your <code>PATH</code>. Oxidize never installs these tools: if one is missing, the installer stops and prints the command for your operating system.</p>
 </x-docs.section>
 
-<x-docs.section id="configure-the-bridge" :title="$article['sections']['configure-the-bridge']">
-    <p>Point the Rust database connection at the PHP database. Set both apps’ public <code>APP_URL</code> to the same origin. On Rust, replace the placeholders below with values from PHP and give Rust’s own session a distinct cookie name.</p>
-    <x-docs.code label="Rust · .env example" :code="$environment" />
-    <p>Match PHP’s actual session driver, table or Redis settings, lifetime, and encryption. With Redis, also match the Redis database and prefixes. For a PHP cipher other than AES-256-CBC, set <code>OXIDIZE_APP_CIPHER</code> to match.</p>
-    <div class="docs-note"><strong>Keep PHP in charge of the shared schema.</strong> Run Rust migrations against a separate database or schema. See <a href="{{ route('docs.show', 'model-import') }}#migrations">migration history</a>.</div>
+<x-docs.section id="install" :title="$article['sections']['install']">
+    <p>Run these in your PHP app:</p>
+    <x-docs.code label="PHP app · Shell" :code="$commands" />
+    <p><code>oxidize:install</code> does the setup you would otherwise do by hand:</p>
+    <ul>
+        <li>Creates a Laravel for Rust app in <code>./rust</code> with the official <code>laravel new --rust</code>, so it keeps the framework’s agent instructions and docs.</li>
+        <li>Adds the <code>oxidize-laravel</code> crate with the feature for your database, and registers <code>OxidizeServiceProvider</code> and <code>PhpAuthServiceProvider</code>.</li>
+        <li>Adds two routes, <code>/oxidize/health</code> and <code>/oxidize/whoami</code>.</li>
+        <li>Points <code>rust/.env</code> at your database and <code>APP_KEY</code>, and gives Rust its own session cookie, cache and queue so it never writes into PHP’s tables.</li>
+        <li>Writes <a href="{{ route('docs.show', 'configuration') }}">the manifest</a> of your PHP settings, builds the Rust app, and runs a quick <a href="{{ route('docs.show', 'diagnostics') }}">doctor</a> check.</li>
+    </ul>
+    <p>It asks a question only when it can’t detect the answer, such as a custom encrypter or a users table it can’t find. Running it again changes nothing; <code>--force</code> regenerates the scaffolding.</p>
 </x-docs.section>
 
-<x-docs.section id="serve-a-route" :title="$article['sections']['serve-a-route']">
-    <p>Add a Rust handler called <code>identity::show</code> and register it in your web routes. This example returns the identity of the user signed in through PHP.</p>
-    <x-docs.code label="Rust · Identity handler" :code="$handler" />
-    <x-docs.code label="Rust · Web route excerpt" :code="$route" />
-    <p><a href="{{ route('docs.show', 'routing') }}">Configure your reverse proxy</a> to send <code>/account/identity</code> to Rust and leave login in PHP. Sign in through PHP and visit the new path under the same domain. You should see your own user ID and name.</p>
-    <p>If the request fails, run <a href="{{ route('docs.show', 'diagnostics') }}"><code>oxidize:doctor</code></a> in a local environment to check the session settings.</p>
-    <p>For a complete example, <a href="{{ route('docs.show', 'shop-demo') }}">follow a request through the workshop shop</a>.</p>
+<x-docs.section id="run" :title="$article['sections']['run']">
+    <p><code>oxidize:dev</code> starts <code>php artisan serve</code>, or uses your Herd site, and <code>laravel dev</code>, then prints one URL:</p>
+    <x-docs.code label="Output" :code="$dev" />
+    <p>Routes defined in the Rust app are served by Rust. Every other request goes to your PHP app, so the whole site works on that URL. Logs from both apps appear together, prefixed with <code>[php]</code> and <code>[rust]</code>, and Ctrl+C stops both.</p>
+</x-docs.section>
+
+<x-docs.section id="check" :title="$article['sections']['check']">
+    <p>Open <code>/oxidize/health</code> on that URL:</p>
+    <x-docs.code label="GET /oxidize/health" :code="$health" />
+    <p>Log in through your PHP app on the same URL, then open <code>/oxidize/whoami</code>:</p>
+    <x-docs.code label="GET /oxidize/whoami" :code="$whoami" />
+    <p>Rust read the PHP session and found the same user. Log out in PHP and <code>user</code> becomes <code>null</code>.</p>
+</x-docs.section>
+
+<x-docs.section id="first-route" :title="$article['sections']['first-route']">
+    <p>The two routes are in <code>rust/src/routes/web.rs</code>. Add one next to them:</p>
+    <x-docs.code label="Rust · Web routes" :code="$route" />
+    <p><code>laravel dev</code> rebuilds when you save. Open <code>/hello</code> on the same URL and Rust answers it. Remove the route and PHP serves <code>/hello</code> again. There is nothing to register on the PHP side.</p>
+    <p>To read the session, protect routes with <code>PhpAuth</code> or accept PHP form tokens, continue with <a href="{{ route('docs.show', 'sessions-and-auth') }}">sessions and auth</a>. If something doesn’t work, run <code>php artisan oxidize:doctor</code>.</p>
 </x-docs.section>
