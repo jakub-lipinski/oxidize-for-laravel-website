@@ -11,7 +11,6 @@ if (demo) {
         const products = panel.querySelector('[data-demo-products]');
         const more = panel.querySelector('[data-demo-more]');
         const time = panel.querySelector('[data-demo-time]');
-        const count = panel.querySelector('[data-demo-count]');
         let pending;
 
         async function search() {
@@ -26,7 +25,6 @@ if (demo) {
             products.replaceChildren();
             more.hidden = true;
             time.textContent = '–';
-            count.textContent = '–';
 
             try {
                 const response = await fetch(url, {
@@ -40,7 +38,6 @@ if (demo) {
                 const displayed = result.products.slice(0, 5);
                 const remaining = result.products.length - displayed.length;
                 time.textContent = timings.format(result.response_ms);
-                count.textContent = result.products.length;
                 status.textContent = displayed.length
                     ? `${result.products.length} results in ${time.textContent} milliseconds.`
                     : 'No matches. Try a product name such as Bolt.';

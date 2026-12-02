@@ -12,6 +12,9 @@ it('shows both Laravel search forms and the implementation steps', function () {
         ->assertSee('/rust-logo.svg')
         ->assertSee('action="/demo/search/php"', false)
         ->assertSee('action="/demo/search/rust"', false)
+        ->assertSeeInOrder(['Live response', 'Throughput', '1,046.7', 'p95 latency', '10.78'])
+        ->assertSeeInOrder(['Live response', 'Throughput', '6,626.1', 'p95 latency', '1.80'])
+        ->assertDontSeeText('Results returned')
         ->assertSeeText('Higher is better')
         ->assertSeeText('Lower is better')
         ->assertSeeText('Install Oxidize in both apps');

@@ -28,7 +28,7 @@
         CADDY;
 @endphp
 
-<x-site title="Live search demo · Oxidize for Laravel" description="Search the same 50,000-product catalog with Laravel on PHP and Rust. Compare response times and learn how to route your own search to Rust." :canonical="rtrim(config('app.url'), '/').'/demo'">
+<x-site title="Live search demo · Oxidize for Laravel" description="Search the same 50,000-product catalog with Laravel on PHP and Rust. Compare live response times, throughput, and p95 latency." :canonical="rtrim(config('app.url'), '/').'/demo'">
     <main id="main" tabindex="-1" class="rule demo">
         <section class="demo-intro" aria-labelledby="demo-title">
             <h1 id="demo-title" class="headline">Same search. Two Laravel runtimes.</h1>
@@ -64,14 +64,18 @@
                             <button type="submit">Search</button>
                         </form>
 
-                        <dl class="demo-readout">
+                        <dl class="demo-readout" aria-describedby="demo-metrics-caption">
                             <div>
-                                <dt>Response time</dt>
+                                <dt>Live response</dt>
                                 <dd><span data-demo-time>–</span> <small>ms</small></dd>
                             </div>
                             <div>
-                                <dt>Results returned</dt>
-                                <dd data-demo-count>–</dd>
+                                <dt>Throughput</dt>
+                                <dd>{{ number_format($benchmark[$runtime]['requests_per_second'], 1) }} <small>req/s</small></dd>
+                            </div>
+                            <div>
+                                <dt>p95 latency</dt>
+                                <dd>{{ number_format($benchmark[$runtime]['p95_ms'], 2) }} <small>ms</small></dd>
                             </div>
                         </dl>
 
@@ -84,7 +88,7 @@
                 @endforeach
             </div>
 
-            <p class="demo-caption">Response time measures the round trip from this site to each search endpoint. Lower is better. These live timings can vary between requests.</p>
+            <p id="demo-metrics-caption" class="demo-caption">Live response measures the round trip from this site to each search endpoint. Throughput and p95 latency come from the <a href="#benchmark">benchmark with eight concurrent connections</a>. In that test, 95% of requests finished within the p95 time.</p>
         </section>
 
         <section id="benchmark" class="rule demo-section" aria-labelledby="demo-benchmark">

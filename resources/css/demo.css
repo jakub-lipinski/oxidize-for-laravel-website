@@ -73,7 +73,7 @@
     }
 
     .demo-readout {
-        @apply mx-4 mt-4 grid grid-cols-2 border-y border-hairline sm:mx-5;
+        @apply mx-4 mt-4 grid grid-cols-3 border-y border-hairline sm:mx-5;
     }
 
     .demo-readout > div {
@@ -81,7 +81,7 @@
     }
 
     .demo-readout > div + div {
-        @apply border-l border-hairline pl-4;
+        @apply border-l border-hairline pl-2 sm:pl-3;
     }
 
     .demo-readout dt {
@@ -89,12 +89,12 @@
     }
 
     .demo-readout dd {
-        @apply mt-1.5 font-mono text-[1.65rem] leading-none font-medium tracking-[-0.04em] tabular-nums;
+        @apply mt-1.5 font-mono text-lg leading-none font-medium tracking-[-0.04em] tabular-nums lg:text-[1.65rem];
         color: var(--demo-accent);
     }
 
     .demo-readout small {
-        @apply text-xs font-normal text-grey-600;
+        @apply mt-1 block text-xs font-normal text-grey-600;
     }
 
     .demo-results {
