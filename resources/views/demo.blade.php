@@ -6,26 +6,11 @@
         ['Requests per second', 'Higher is better', 'requests_per_second', 1, 'req/s'],
         ['p95 latency', 'Lower is better', 'p95_ms', 2, 'ms'],
     ];
-    $providers = <<<'RUST'
-        use oxidize_laravel::OxidizeServiceProvider;
-        use oxidize_laravel::PhpAuthServiceProvider;
-
-        // Inside Application::configure():
-        .with_providers(|providers| {
-            providers.add(OxidizeServiceProvider);
-            providers.add(PhpAuthServiceProvider::<User>::new());
-        })
-        RUST;
-    $routing = <<<'CADDY'
-        @rust path /search /search/*
-        handle @rust {
-            reverse_proxy shop-rust:8000
-        }
-
-        handle {
-            reverse_proxy shop-php:80
-        }
-        CADDY;
+    $install = <<<'SHELL'
+        composer require jakub-lipinski/oxidize-for-laravel
+        php artisan oxidize:install
+        php artisan oxidize:dev
+        SHELL;
 @endphp
 
 <x-site title="Live search demo · Oxidize for Laravel" description="Search the same 50,000-product catalog with Laravel on PHP and Rust. Compare live response times, throughput, and p95 latency." :canonical="rtrim(config('app.url'), '/').'/demo'">
@@ -94,7 +79,7 @@
         <section id="benchmark" class="rule demo-section" aria-labelledby="demo-benchmark">
             <div class="demo-section-head">
                 <h2 id="demo-benchmark" class="headline-2">Search under load</h2>
-                <p>Median of three 10-second runs on an Apple M5 with Docker Compose and eight concurrent connections. Both endpoints returned the same 24 results for <code>Bolt</code>.</p>
+                <p>Measured on December 1, 2026 on an Apple M5 using Docker Compose. Each value is the median of three 10-second runs with eight concurrent connections. Both endpoints returned the same guest results for <code>Bolt</code> from the same MySQL catalog.</p>
             </div>
             <div class="demo-benchmarks">
                 @foreach ($benchmarks as [$label, $direction, $key, $decimals, $unit])
@@ -122,42 +107,40 @@
         <section id="setup" class="rule demo-section" aria-labelledby="demo-setup">
             <div class="demo-section-head">
                 <h2 id="demo-setup" class="headline-2">Give Rust one route</h2>
-                <p>Keep PHP in charge of the catalog, login, and cart. Serve search through Laravel for Rust on the same domain.</p>
+                <p>Try one Rust route in an existing Laravel 11, 12, or 13 app. You’ll need Rust 1.99 or later, Node.js, and the Laravel CLI for Rust. See the <a href="{{ route('docs.show', 'quick-start') }}#requirements">quick start requirements</a>.</p>
             </div>
             <ol class="demo-steps">
                 <li class="docs-prose">
                     <div class="demo-step-copy">
-                        <h3>Install Oxidize in both apps</h3>
-                        <p>Add the Composer package to your PHP app and the crate to your Laravel for Rust app.</p>
+                        <h3>Install Oxidize and start both apps</h3>
+                        <p>Run these commands from your PHP app. The installer creates <code>./rust</code>, adds the crate and service providers, and writes <code>rust/oxidize.json</code> from your PHP configuration. <code>oxidize:dev</code> starts both apps behind one local URL.</p>
                     </div>
                     <div class="demo-step-code">
-                        <x-docs.code label="PHP · Shell" :code="'composer require jakub-lipinski/oxidize-for-laravel:^0.1.0'.PHP_EOL.'php artisan oxidize:install'" />
-                        <x-docs.code label="Rust · Shell" code="cargo add oxidize-laravel@0.1.0 --features database-mysql" />
+                        <x-docs.code label="PHP app · Shell" :code="$install" />
                     </div>
                 </li>
                 <li class="docs-prose">
                     <div class="demo-step-copy">
-                        <h3>Connect the catalog and session</h3>
-                        <p>Point Rust at the PHP app’s database. Register the bridge, then import the catalog models.</p>
-                        <p>If search needs the signed-in user, pass your <code>User</code> model to the auth provider. Follow the <a href="{{ route('docs.show', 'quick-start') }}#configure-the-bridge">quick start</a> to match PHP’s session cookie and encryption settings.</p>
+                        <h3>Check the session and add a route</h3>
+                        <p>Open <code>/oxidize/health</code> on the URL printed by Artisan. Sign in through PHP on that same URL, then open <code>/oxidize/whoami</code> to check that Rust sees the same user.</p>
+                        <p>Add a route inside <code>routes()</code> in <code>rust/src/routes/web.rs</code>. Open <code>/hello</code> on the shared URL. In development, Rust handles its own routes and forwards the rest to PHP.</p>
                     </div>
                     <div class="demo-step-code">
-                        <x-docs.code label="Rust · Application builder" :code="$providers" />
-                        <x-docs.code label="Rust · Import catalog models" code="laravel oxidize:import categories products" />
+                        <x-docs.code label="Rust · Web routes" code='route.get("/hello", async || "Hello from Rust");' />
                     </div>
                 </li>
                 <li class="docs-prose">
                     <div class="demo-step-copy">
-                        <h3>Route search to Rust</h3>
-                        <p>Register the search handler in Rust. In Caddy, forward <code>/search</code> and its subpaths to Rust and send the other paths to PHP.</p>
-                        <p><a href="{{ $repository }}/blob/{{ $version }}/examples/shop-rust/src/http/handlers/search.rs">See the demo search handler</a> or <a href="{{ route('docs.show', 'shop-demo') }}">run the full workshop shop locally</a>.</p>
+                        <h3>Generate proxy rules for production</h3>
+                        <p>Run PHP and Rust as separate processes behind Caddy, Nginx, or Traefik. For Caddy with PHP-FPM, generate rules from the Rust routes using the command shown here. Set the upstreams for your server, then review the rules before reloading the proxy.</p>
+                        <p>Run <code>php artisan oxidize:doctor</code> from the PHP app if you hit a configuration issue. See the <a href="{{ route('docs.show', 'deployment') }}">deployment guide</a> for the full setup.</p>
                     </div>
                     <div class="demo-step-code">
-                        <x-docs.code label="Rust · Web routes" code='route.get("/search", search::index);' />
-                        <x-docs.code label="Caddy · Reverse proxy" :code="$routing" />
+                        <x-docs.code label="PHP app · Shell" code="php artisan oxidize:proxy caddy --php-upstream=fastcgi://127.0.0.1:9000 --rust-upstream=http://127.0.0.1:8000" />
                     </div>
                 </li>
             </ol>
+            <p class="demo-caption">To try the full flow, <a href="{{ route('docs.show', 'shop-demo') }}">run the demo shop with Docker Compose</a>. Rust reads the PHP login and cart, checks the PHP CSRF token on quote requests, and queues them for a PHP worker to send the email.</p>
         </section>
     </main>
 </x-site>

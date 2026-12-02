@@ -3,7 +3,7 @@
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 
-it('shows both Laravel search forms and the implementation steps', function () {
+it('shows both Laravel search forms and the current setup steps', function () {
     $this->get('/demo')
         ->assertOk()
         ->assertSeeText('Laravel PHP')
@@ -17,7 +17,17 @@ it('shows both Laravel search forms and the implementation steps', function () {
         ->assertDontSeeText('Results returned')
         ->assertSeeText('Higher is better')
         ->assertSeeText('Lower is better')
-        ->assertSeeText('Install Oxidize in both apps');
+        ->assertSeeInOrder([
+            'composer require jakub-lipinski/oxidize-for-laravel',
+            'php artisan oxidize:install',
+            'php artisan oxidize:dev',
+            '/oxidize/health',
+            '/oxidize/whoami',
+            'php artisan oxidize:proxy caddy',
+        ])
+        ->assertDontSee('oxidize-for-laravel:^0.1.0')
+        ->assertDontSee('cargo add oxidize-laravel@0.1.0')
+        ->assertDontSee('#configure-the-bridge');
 
     $this->get('/')
         ->assertOk()
