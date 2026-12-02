@@ -1,15 +1,18 @@
 @php
+    // The three commands of the quick start. All of them run in the PHP app; the last two
+    // create and run the Rust app, so they carry the Rust marker.
     $commands = [
-        'PHP' => 'composer require jakub-lipinski/oxidize-for-laravel',
-        'Rust' => 'cargo add oxidize-for-laravel',
+        'Add' => 'composer require jakub-lipinski/oxidize-for-laravel',
+        'Set up' => 'php artisan oxidize:install',
+        'Run' => 'php artisan oxidize:dev',
     ];
 @endphp
 
 <div data-install {{ $attributes->class('w-full max-w-[34rem] divide-y divide-hairline rounded-[3px] border border-grey-300 bg-surface') }}>
     @foreach ($commands as $runtime => $command)
         <div data-copy-row class="group/row grid grid-cols-[1fr_auto] sm:grid-cols-[auto_1fr_auto]">
-            <span class="flex items-center gap-1.5 pt-2.5 pl-3 font-mono text-[11.5px] text-grey-500 sm:w-[3.6rem] sm:pt-0">
-                <span aria-hidden="true" @class(['size-1.5 shrink-0 group-data-copied/row:hidden', 'bg-oxide' => $runtime === 'Rust', 'border border-grey-400' => $runtime === 'PHP'])></span>
+            <span class="flex items-center gap-1.5 pt-2.5 pl-3 font-mono text-[11.5px] text-grey-500 sm:w-[4.4rem] sm:pt-0">
+                <span aria-hidden="true" @class(['size-1.5 shrink-0 group-data-copied/row:hidden', 'bg-oxide' => ! $loop->first, 'border border-grey-400' => $loop->first])></span>
                 <span class="group-data-copied/row:hidden">{{ $runtime }}</span>
                 {{-- Confirmation replaces the label in place, so the row never changes width. --}}
                 <span aria-hidden="true" class="hidden text-oxide-deep group-data-copied/row:inline">Copied</span>
@@ -18,7 +21,7 @@
             <button
                 type="button"
                 data-copy="{{ $command }}"
-                aria-label="Copy {{ $runtime }} install command"
+                aria-label="Copy the {{ strtolower($runtime) }} command"
                 title="Copy" class="flex w-11 items-center justify-center pt-2.5 text-grey-500 transition-colors hover:bg-grey-50 hover:text-ink sm:border-l sm:border-hairline sm:pt-0 group-data-copied/row:text-oxide-deep"
             >
                 <svg viewBox="0 0 16 16" class="size-4 group-data-copied/row:hidden" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">

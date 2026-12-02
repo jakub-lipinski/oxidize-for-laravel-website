@@ -7,7 +7,7 @@
 
     $details = [
         'browser' => ['Browser', 'Your users visit one domain. URLs, cookies and bookmarks stay exactly as they are.'],
-        'proxy' => ['Proxy', 'The reverse proxy you already run sends each path to one of the two apps. The route table decides which one.'],
+        'proxy' => ['Proxy', 'In production, your reverse proxy sends each path to one of the two apps, with rules generated from the Rust routes. In development, oxidize:dev does the same on one URL.'],
         'php' => ['Laravel PHP', 'Your existing app keeps serving login, cart, and every route outside the Rust matcher.'],
         'bridge' => ['Oxidize', 'Lets Rust read PHP sessions and auth, accept CSRF tokens issued by PHP, and pass queue jobs in both directions.'],
         'rust' => ['Laravel for Rust', 'A Laravel for Rust app that serves only the routes you have ported to it.'],

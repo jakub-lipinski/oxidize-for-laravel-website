@@ -7,7 +7,9 @@ it('renders the landing page', function () {
         ->assertSeeText('Oxidize for Laravel.')
         ->assertSeeText('Run Laravel on PHP and Rust side by side.')
         ->assertSee('composer require jakub-lipinski/oxidize-for-laravel')
-        ->assertSee('cargo add oxidize-for-laravel');
+        ->assertSee('php artisan oxidize:install')
+        ->assertSee('php artisan oxidize:dev')
+        ->assertDontSee('cargo add oxidize-for-laravel');
 });
 
 it('has exactly one h1', function () {
@@ -18,7 +20,7 @@ it('opens documentation in the same tab and release notes in a new tab', functio
     $response = $this->get('/');
 
     $response->assertOk()
-        ->assertSeeText('v0.1.0')
+        ->assertSeeText('v0.2.0')
         ->assertSeeText('@csrf')
         ->assertDontSee('csrf_field')
         ->assertSee('PhpCsrf')

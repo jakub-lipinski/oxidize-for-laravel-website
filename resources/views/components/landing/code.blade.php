@@ -3,26 +3,46 @@
 
     // Each example pairs the code on both sides of the bridge.
     $examples = [
+        'setup' => [
+            'tab' => 'Setup',
+            'summary' => 'Three commands in your PHP app. The Rust app lands in ./rust, already connected to your database and sessions.',
+            'panes' => [
+                ['label' => 'Shell', 'file' => 'PHP app', 'code' => <<<'CODE'
+                    composer require jakub-lipinski/oxidize-for-laravel
+                    php artisan oxidize:install
+                    php artisan oxidize:dev
+
+                    # INFO  Open http://127.0.0.1:8000
+                    CODE],
+                ['label' => 'Rust', 'file' => 'rust/src/routes/web.rs', 'code' => <<<'CODE'
+                    // Added by oxidize:install
+                    route.get("/oxidize/health", oxidize::health);
+                    route.get("/oxidize/whoami", oxidize::whoami);
+
+                    // Your first route. Everything else stays in PHP.
+                    route.get("/search", search::index);
+                    CODE],
+            ],
+        ],
         'routing' => [
             'tab' => 'Routing',
-            'summary' => 'Send the search page and its subpaths to Rust. PHP serves the rest of the site.',
+            'summary' => 'Add a route in Rust, then generate the proxy rules from the Rust route list. PHP serves the rest of the site.',
             'panes' => [
-                ['label' => 'Proxy', 'file' => 'nginx.conf', 'code' => <<<'CODE'
-                    location = /search {
-                        proxy_pass http://shop-rust:8000;
-                    }
-
-                    location ^~ /search/ {
-                        proxy_pass http://shop-rust:8000;
-                    }
-
-                    location / {
-                        proxy_pass http://shop-php:80;
-                    }
+                ['label' => 'Shell', 'file' => 'PHP app', 'code' => <<<'CODE'
+                    php artisan oxidize:proxy nginx \
+                        --rust-upstream=http://127.0.0.1:8000 \
+                        --output=deploy/nginx.conf
                     CODE],
-                ['label' => 'Rust', 'file' => 'Laravel for Rust', 'code' => <<<'CODE'
-                    route.get("/search", search::index);
-                    route.get("/search/api", search::api);
+                ['label' => 'Proxy', 'file' => 'deploy/nginx.conf excerpt', 'code' => <<<'CODE'
+                    # Rust
+                    location ~ "^(?:/search/?|/search/api/?)$" {
+                        proxy_pass http://oxidize_rust;
+                    }
+
+                    # PHP
+                    location / {
+                        try_files $uri $uri/ /index.php?$query_string;
+                    }
                     CODE],
             ],
         ],

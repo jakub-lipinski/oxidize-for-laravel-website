@@ -12,7 +12,7 @@
             </h1>
 
             <p class="mt-5 max-w-[34rem] text-base leading-7 text-grey-600">
-                Use Laravel for Rust to serve selected routes alongside your existing PHP app. Both apps share a domain and database, and users stay logged in across routes.
+                Serve selected routes with Laravel for Rust next to your existing PHP app. Three commands create the Rust app, connect it to your database and sessions, and run both apps behind one URL. Users stay logged in across routes.
             </p>
 
             <div class="mt-8 flex flex-col items-start gap-4">
