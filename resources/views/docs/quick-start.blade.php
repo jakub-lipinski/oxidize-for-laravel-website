@@ -14,7 +14,7 @@
           Rust routes are served by Rust; everything else comes from PHP at http://127.0.0.1:8100.
           Press Ctrl+C to stop both apps.
         CODE;
-    $health = '{"status":"ok","runtime":"rust","oxidize":"0.2.0"}';
+    $health = '{"status":"ok","runtime":"rust","oxidize":"0.2.1"}';
     $whoami = '{"runtime":"rust","user":{"id":1,"name":"Ada Lovelace"},"session":"shared"}';
     $route = <<<'CODE'
         // rust/src/routes/web.rs, inside routes()
@@ -41,6 +41,7 @@
         <li>Adds two routes, <code>/oxidize/health</code> and <code>/oxidize/whoami</code>.</li>
         <li>Points <code>rust/.env</code> at your database and <code>APP_KEY</code>, and gives Rust its own session cookie, cache and queue so it never writes into PHP’s tables.</li>
         <li>Writes <a href="{{ route('docs.show', 'configuration') }}">the manifest</a> of your PHP settings, builds the Rust app, and runs a quick <a href="{{ route('docs.show', 'diagnostics') }}">doctor</a> check.</li>
+        <li>Adds the Oxidize <a href="{{ route('docs.show', 'coding-assistants') }}">skills for coding assistants</a> to <code>rust/.agents/skills/</code> and an Oxidize section to <code>rust/AGENTS.md</code>.</li>
     </ul>
     <p>It asks a question only when it can’t detect the answer, such as a custom encrypter or a users table it can’t find. Running it again changes nothing; <code>--force</code> regenerates the scaffolding.</p>
 </x-docs.section>

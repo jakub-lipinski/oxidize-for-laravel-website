@@ -22,6 +22,16 @@ return [
                 'first-route' => 'Add your own route',
             ],
         ],
+        'coding-assistants' => [
+            'title' => 'Coding assistants',
+            'description' => 'Skills and a guideline that teach Claude Code, Codex, Cursor and other assistants how the two apps work together.',
+            'sections' => [
+                'skills' => 'The skills',
+                'boost' => 'In the PHP app, with Laravel Boost',
+                'rust-app' => 'In the Rust app',
+                'without-boost' => 'Without Boost',
+            ],
+        ],
         'shop-demo' => [
             'title' => 'Workshop shop',
             'description' => 'Follow a PHP login, Rust product search, and a quote email sent by a PHP worker.',
