@@ -17,7 +17,7 @@
     </div>
 
     <nav aria-labelledby="more-projects" class="flex flex-col gap-3 border-t border-hairline px-4 py-5 text-[13px] text-grey-600 sm:flex-row sm:items-center sm:gap-6 sm:px-8 lg:px-12">
-        <h2 id="more-projects" class="text-[13px] font-normal">Also by Jakub Lipiński</h2>
+        <h2 id="more-projects" class="text-[13px] font-normal">Also try</h2>
         <ul class="flex flex-wrap gap-x-6 gap-y-3">
             <li>
                 <a href="https://lens.lipinskijakub.pl/" target="_blank" rel="noopener" class="group flex items-center gap-2">

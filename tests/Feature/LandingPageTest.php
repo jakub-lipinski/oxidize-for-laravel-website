@@ -48,7 +48,7 @@ it('opens documentation in the same tab and release notes in a new tab', functio
 it('links to the author’s other projects in the footer', function () {
     $this->get('/')
         ->assertOk()
-        ->assertSeeText('Also by Jakub Lipiński')
+        ->assertSeeText('Also try')
         ->assertSee('href="https://lens.lipinskijakub.pl/"', false)
         ->assertSee('href="https://consent.lipinskijakub.pl/"', false);
 
