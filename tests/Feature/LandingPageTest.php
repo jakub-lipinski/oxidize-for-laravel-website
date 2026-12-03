@@ -44,3 +44,13 @@ it('opens documentation in the same tab and release notes in a new tab', functio
     expect($releaseNotes->getAttribute('target'))->toBe('_blank');
     expect($releaseNotes->getAttribute('rel'))->toBe('noopener');
 });
+
+it('links to the author’s other projects in the footer', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSeeText('Also by Jakub Lipiński')
+        ->assertSee('href="https://lens.lipinskijakub.pl/"', false)
+        ->assertSee('href="https://consent.lipinskijakub.pl/"', false);
+
+    $this->get('/docs/quick-start')->assertSee('href="https://lens.lipinskijakub.pl/"', false);
+});
