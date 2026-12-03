@@ -4,6 +4,7 @@
             ['One-command setup', '<code translate="no">oxidize:install</code> uses the official Rust installer, adds the Oxidize crate and configures it for your PHP app.'],
             ['One URL in development', '<code translate="no">oxidize:dev</code> starts both apps. Rust handles its own routes and forwards the rest to PHP.'],
             ['Config from a manifest', 'Rust reads your resolved PHP config. Secrets stay in environment variables like <code translate="no">APP_KEY</code>.'],
+            ['Skills for coding assistants', 'Claude Code, Codex and Cursor learn which app owns the schema and sessions, and which Oxidize API fits each task.'],
         ],
         'Across both apps' => [
             ['Shared sessions', 'Read PHP session data in Rust, such as a customer’s cart.'],
