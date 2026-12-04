@@ -60,8 +60,17 @@ return [
                 'read-sessions' => 'Read PHP sessions',
                 'authenticate' => 'Authenticate a user',
                 'csrf' => 'Verify PHP CSRF tokens',
-                'sanctum' => 'Sanctum',
+                'sanctum' => 'Sanctum API tokens',
                 'failure-and-rotation' => 'Store outages and key rotation',
+            ],
+        ],
+        'cache-and-rate-limits' => [
+            'title' => 'Cache and rate limits',
+            'description' => 'Read and write the PHP cache from Rust, and count requests to both apps against the same limit.',
+            'sections' => [
+                'cache' => 'Use the PHP cache',
+                'rate-limits' => 'Share rate limits',
+                'limits' => 'What isn’t shared',
             ],
         ],
         'queues' => [
@@ -84,6 +93,16 @@ return [
         ],
     ],
     'Level 3: Production' => [
+        'shadow-requests' => [
+            'title' => 'Shadow requests',
+            'description' => 'Copy a PHP route’s traffic to Rust and see which answers differ before the proxy sends the route to Rust.',
+            'sections' => [
+                'add' => 'Add the middleware',
+                'results' => 'Read the results',
+                'ignore' => 'Ignore fields that differ',
+                'side-effects' => 'Side effects in Rust',
+            ],
+        ],
         'routing' => [
             'title' => 'Routing',
             'description' => 'Generate Nginx, Caddy or Traefik rules from the Rust routes, and when to use front-door mode.',

@@ -15,10 +15,11 @@
 @endphp
 
 <x-docs.section id="skills" :title="$article['sections']['skills']">
-    <p>Oxidize ships a guideline and seven <a href="https://agentskills.io">Agent Skills</a> for Claude Code, Codex, Cursor, OpenCode and other assistants. They tell an assistant which app owns what, which Oxidize API fits a task, and which commands check the result, so it doesn’t guess from Laravel PHP habits.</p>
+    <p>Oxidize ships a guideline and eight <a href="https://agentskills.io">Agent Skills</a> for Claude Code, Codex, Cursor, OpenCode and other assistants. They tell an assistant which app owns what, which Oxidize API fits a task, and which commands check the result, so it doesn’t guess from Laravel PHP habits.</p>
     <dl class="docs-facts">
-        <div><dt><code>oxidize-moving-routes-to-rust</code></dt><dd>Port a route from PHP to Rust step by step, compare both answers, and move it back.</dd></div>
-        <div><dt><code>oxidize-php-auth-and-csrf</code></dt><dd><code>PhpAuth</code>, guest redirects to the PHP login, optional users, and <code>PhpCsrf</code>.</dd></div>
+        <div><dt><code>oxidize-moving-routes-to-rust</code></dt><dd>Port a route from PHP to Rust step by step, compare both answers with <code>oxidize.shadow</code>, and move it back.</dd></div>
+        <div><dt><code>oxidize-php-auth-and-csrf</code></dt><dd><code>PhpAuth</code>, Sanctum tokens with <code>PhpSanctum</code>, guest redirects to the PHP login, optional users, and <code>PhpCsrf</code>.</dd></div>
+        <div><dt><code>oxidize-cache-and-rate-limits</code></dt><dd>Read and write the PHP cache with <code>PhpCache</code>, and share limits with PHP through <code>PhpThrottle</code>.</dd></div>
         <div><dt><code>oxidize-php-sessions</code></dt><dd>Read the PHP session with <code>PhpSession</code>, and the trade-offs of opt-in writes.</dd></div>
         <div><dt><code>oxidize-queue-bridge</code></dt><dd><code>to_php()</code>, <code>Oxidize::handle()</code>, <code>Oxidize::toRust()</code> and <code>from_php()</code>, with workers and failures.</dd></div>
         <div><dt><code>oxidize-shared-database</code></dt><dd>Schema ownership, <code>laravel oxidize:import</code>, and schema changes across both apps.</dd></div>

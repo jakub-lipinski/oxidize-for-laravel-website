@@ -1,4 +1,21 @@
 @php
+    $sanctum = <<<'CODE'
+        // src/app.rs
+        providers.add(oxidize_laravel::PhpSanctumServiceProvider::<User>::new());
+
+        // src/routes/api.rs
+        use oxidize_laravel::{PhpAbilities, PhpAccessToken, PhpSanctum};
+
+        route.middleware(Authenticate::via::<PhpSanctum<User>>()).group(|route| {
+            route.get("/orders", orders::index).middleware(PhpAbilities::all(["orders:read"]));
+            route.post("/orders", orders::store);
+        });
+
+        pub async fn store(Authenticated(user): Authenticated<User>, token: PhpAccessToken) -> laravel::Result<Json<Value>> {
+            laravel::abort_unless(token.can("orders:create"), 403)?;
+            // ...
+        }
+        CODE;
     $read = <<<'CODE'
         use laravel::prelude::*;
         use oxidize_laravel::PhpSession;
@@ -59,8 +76,10 @@
 </x-docs.section>
 
 <x-docs.section id="sanctum" :title="$article['sections']['sanctum']">
-    <p>Sanctum’s SPA authentication uses the PHP session, so <code>PhpAuth</code> sees users who logged in through it. Sanctum’s stateful domains and guard are in <a href="{{ route('docs.show', 'configuration') }}">the manifest</a>.</p>
-    <p>Oxidize doesn’t check Sanctum API tokens from <code>personal_access_tokens</code>. Keep token-authenticated endpoints in PHP, or verify the token table yourself in Rust.</p>
+    <p>Sanctum’s SPA authentication uses the PHP session, so <code>PhpAuth</code> sees users who logged in through it. For API tokens, register <code>PhpSanctumServiceProvider</code> and protect routes with <code>PhpSanctum</code>. Tokens your PHP app issued with <code>createToken()</code> then work on Rust routes.</p>
+    <x-docs.code label="Rust · Token routes" :code="$sanctum" />
+    <p><code>PhpSanctum</code> follows Sanctum’s guard: a user logged in to the PHP session through <code>sanctum.guard</code> comes first and may do everything, then the bearer token is looked up in <code>personal_access_tokens</code>. A token must belong to your user model, be inside <code>sanctum.expiration</code> and before its own <code>expires_at</code>. <code>PhpAbilities::all</code> and <code>PhpAbilities::any</code> are Sanctum’s <code>abilities</code> and <code>ability</code> middleware, with the same 403.</p>
+    <p>Rust leaves <code>last_used_at</code> alone unless you set <code>OXIDIZE_SANCTUM_LAST_USED=true</code>. Issue and revoke tokens in PHP. Callbacks set with <code>Sanctum::authenticateAccessTokensUsing()</code> and custom token models don’t apply to Rust routes.</p>
 </x-docs.section>
 
 <x-docs.section id="failure-and-rotation" :title="$article['sections']['failure-and-rotation']">

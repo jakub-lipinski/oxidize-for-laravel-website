@@ -79,3 +79,24 @@ it('documents the skills for coding assistants', function () {
         ->assertOk()
         ->assertJsonPath('results.0.url', '/docs/coding-assistants#boost');
 });
+
+it('documents the cache, rate limits, Sanctum tokens and shadow requests of v0.3.0', function () {
+    $this->get('/docs/cache-and-rate-limits')
+        ->assertOk()
+        ->assertSee('PhpCache')
+        ->assertSee('PhpThrottle::named');
+
+    $this->get('/docs/shadow-requests')
+        ->assertOk()
+        ->assertSee('oxidize.shadow')
+        ->assertSee('php artisan oxidize:shadow');
+
+    $this->get('/docs/sessions-and-auth')
+        ->assertOk()
+        ->assertSee('PhpSanctumServiceProvider')
+        ->assertDontSee('Oxidize doesn’t check Sanctum API tokens');
+
+    $this->get('/docs/coding-assistants')
+        ->assertOk()
+        ->assertSee('oxidize-cache-and-rate-limits');
+});
