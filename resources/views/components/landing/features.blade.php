@@ -8,11 +8,13 @@
         ],
         'Across both apps' => [
             ['Shared sessions', 'Read PHP session data in Rust, such as a customer’s cart.'],
-            ['Auth and CSRF', '<code translate="no">PhpAuth</code> recognizes users from PHP sessions and remember-me cookies. <code translate="no">PhpCsrf</code> accepts PHP form tokens.'],
+            ['Auth and CSRF', '<code translate="no">PhpAuth</code> recognizes users from PHP sessions and remember-me cookies, and <code translate="no">PhpSanctum</code> accepts the API tokens PHP issued. <code translate="no">PhpCsrf</code> accepts PHP form tokens.'],
+            ['Cache and rate limits', 'Read and write the PHP cache with PHP’s keys. <code translate="no">PhpThrottle</code> counts requests to both apps against the same <code translate="no">throttle</code> limit.'],
             ['Queue bridge', 'Dispatch a job from Rust and handle it in PHP, or the other way around.'],
         ],
         'Models and deployment' => [
             ['Model import', 'Generate typed <code translate="no">#[model]</code> structs from your existing schema.'],
+            ['Shadow requests', '<code translate="no">oxidize.shadow</code> copies a PHP route’s GET requests to Rust after PHP answers. <code translate="no">oxidize:shadow</code> lists the routes whose answers differ.'],
             ['Proxy rules from your routes', '<code translate="no">oxidize:proxy</code> turns your Rust route list into Nginx, Caddy or Traefik rules.'],
             ['Doctor with fixes', '<code translate="no">oxidize:doctor</code> checks keys, sessions, auth, queues and proxy routing, and tells you how to fix failures.'],
         ],
