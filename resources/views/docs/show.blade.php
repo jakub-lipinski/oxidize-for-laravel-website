@@ -20,4 +20,8 @@
             </a>
         @endif
     </nav>
+
+    <p class="mt-8 text-sm leading-6 text-grey-600">
+        If Oxidize saves you time, you can <a href="https://github.com/sponsors/jakub-lipinski" target="_blank" rel="noopener" class="text-oxide-deep underline decoration-oxide/35 underline-offset-4 hover:decoration-oxide-deep">sponsor its development<span class="sr-only"> (opens in a new tab)</span></a>. For commercial support or questions, <a href="mailto:kontakt@lipinskijakub.pl" class="text-oxide-deep underline decoration-oxide/35 underline-offset-4 hover:decoration-oxide-deep">email me</a>.
+    </p>
 </x-docs.layout>
