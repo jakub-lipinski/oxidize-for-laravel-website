@@ -9,7 +9,7 @@
         jq -se 'length == 2 and .[0] == .[1]' php.json rust.json
         CODE;
     $steps = [
-        'login' => ['Sign in', 'POST /login', 'PHP Laravel', 'PHP signs the buyer in and sets the session cookie. Add a product to the cart on the PHP side.', 'Browser → Caddy → PHP', $source.'/shop-php/routes/web.php'],
+        'login' => ['Sign in', 'POST /login', 'Laravel PHP', 'PHP signs the buyer in and sets the session cookie. Add a product to the cart on the PHP side.', 'Browser → Caddy → PHP', $source.'/shop-php/routes/web.php'],
         'search' => ['Search for Bolt', 'GET /search?q=Bolt', 'Laravel Rust', 'Rust finds the signed-in buyer through PhpAuth and reads the cart through PhpSession. It queries the same MySQL catalog and applies the trade account’s 15% discount to net prices.', 'Browser → Caddy → Rust → MySQL', $source.'/shop-rust/src/http/handlers/search.rs'],
         'quote' => ['Request a quote', 'POST /search/{id}/quote', 'Rust → PHP', 'Rust verifies the PHP CSRF token and queues catalog.quote in Redis. A PHP worker handles the message and sends the quote email to Mailpit.', 'Browser → Caddy → Rust → Redis → PHP worker → Mailpit', $source.'/shop-php/app/Messages/SendQuote.php'],
     ];

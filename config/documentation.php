@@ -4,7 +4,7 @@ return [
     'Level 1: First endpoint' => [
         'introduction' => [
             'title' => 'Introduction',
-            'description' => 'How Oxidize lets PHP Laravel and Laravel Rust serve one site together.',
+            'description' => 'How Oxidize lets Laravel PHP and Laravel Rust serve one site together.',
             'sections' => [
                 'architecture' => 'How it fits together',
                 'compatibility' => 'Compatibility',

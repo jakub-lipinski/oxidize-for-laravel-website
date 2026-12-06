@@ -18,7 +18,7 @@
                     <thead class="max-sm:sr-only">
                         <tr class="border-y border-ink font-mono text-[11px] text-grey-500">
                             <th scope="col" class="w-[30%] py-2.5 pr-4 font-normal">Thing</th>
-                            <th scope="col" class="w-[35%] py-2.5 pr-4 font-normal">PHP Laravel</th>
+                            <th scope="col" class="w-[35%] py-2.5 pr-4 font-normal">Laravel PHP</th>
                             <th scope="col" class="w-[35%] py-2.5 font-normal">Laravel Rust</th>
                         </tr>
                     </thead>
@@ -26,7 +26,7 @@
                         @foreach ($rows as [$thing, $php, $rust])
                             <tr class="border-b border-hairline align-top max-sm:grid max-sm:gap-1 max-sm:py-4">
                                 <th scope="row" class="py-4 pr-4 font-mono text-[13px] font-normal text-ink max-sm:p-0 max-sm:pb-1">{{ $thing }}</th>
-                                <td data-label="PHP Laravel" class="py-4 pr-4 leading-6 text-grey-600 max-sm:flex max-sm:p-0 max-sm:before:mr-2 max-sm:before:w-[7.5rem] max-sm:before:shrink-0 max-sm:before:font-mono max-sm:before:text-[11px] max-sm:before:text-grey-500 max-sm:before:content-[attr(data-label)]"><span>{!! $php !!}</span></td>
+                                <td data-label="Laravel PHP" class="py-4 pr-4 leading-6 text-grey-600 max-sm:flex max-sm:p-0 max-sm:before:mr-2 max-sm:before:w-[7.5rem] max-sm:before:shrink-0 max-sm:before:font-mono max-sm:before:text-[11px] max-sm:before:text-grey-500 max-sm:before:content-[attr(data-label)]"><span>{!! $php !!}</span></td>
                                 <td data-label="Laravel Rust" class="py-4 leading-6 text-grey-600 max-sm:flex max-sm:p-0 max-sm:before:mr-2 max-sm:before:w-[7.5rem] max-sm:before:shrink-0 max-sm:before:font-mono max-sm:before:text-[11px] max-sm:before:text-grey-500 max-sm:before:content-[attr(data-label)]"><span>{!! $rust !!}</span></td>
                             </tr>
                         @endforeach
