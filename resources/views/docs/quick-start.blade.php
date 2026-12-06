@@ -26,7 +26,7 @@
 @endphp
 
 <x-docs.section id="requirements" :title="$article['sections']['requirements']">
-    <p>You need a Laravel 11, 12 or 13 app on SQLite, MySQL, MariaDB or PostgreSQL, Rust 1.99 or later from <a href="https://rustup.rs">rustup</a>, Node.js, and the <a href="https://laravel.com/rust/docs/installation">Laravel CLI for Rust</a>:</p>
+    <p>You need a Laravel 11, 12 or 13 app on SQLite, MySQL, MariaDB or PostgreSQL, Rust 1.99 or later from <a href="https://rustup.rs">rustup</a>, Node.js, and the <a href="https://laravel.com/rust/docs/installation">Laravel Rust CLI</a>:</p>
     <x-docs.code label="Shell · macOS and Linux" :code="$cli" />
     <p>Laravel Herd and the Composer installer also ship a <code>laravel</code> command. If <code>laravel --version</code> prints something else, put <code>~/.laravel/bin</code> first on your <code>PATH</code>. Oxidize never installs these tools: if one is missing, the installer stops and prints the command for your operating system.</p>
 </x-docs.section>
@@ -36,7 +36,7 @@
     <x-docs.code label="PHP app · Shell" :code="$commands" />
     <p><code>oxidize:install</code> does the setup you would otherwise do by hand:</p>
     <ul>
-        <li>Creates a Laravel for Rust app in <code>./rust</code> with the official <code>laravel new --rust</code>, so it keeps the framework’s agent instructions and docs.</li>
+        <li>Creates a Laravel Rust app in <code>./rust</code> with the official <code>laravel new --rust</code>, so it keeps the framework’s agent instructions and docs.</li>
         <li>Adds the <code>oxidize-laravel</code> crate with the feature for your database, and registers <code>OxidizeServiceProvider</code> and <code>PhpAuthServiceProvider</code>.</li>
         <li>Adds two routes, <code>/oxidize/health</code> and <code>/oxidize/whoami</code>.</li>
         <li>Points <code>rust/.env</code> at your database and <code>APP_KEY</code>, and gives Rust its own session cookie, cache and queue so it never writes into PHP’s tables.</li>

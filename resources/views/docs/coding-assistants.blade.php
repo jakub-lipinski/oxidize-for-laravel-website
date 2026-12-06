@@ -36,7 +36,7 @@
 </x-docs.section>
 
 <x-docs.section id="rust-app" :title="$article['sections']['rust-app']">
-    <p><code>oxidize:install</code> copies the skills into <code>rust/.agents/skills/</code>, next to the skills every Laravel for Rust app has, and adds the guideline to <code>rust/AGENTS.md</code> between <code>&lt;!-- oxidize:start --&gt;</code> and <code>&lt;!-- oxidize:end --&gt;</code>. Running it again after an update refreshes both and leaves the rest of the file alone. For an app set up with 0.2.0:</p>
+    <p><code>oxidize:install</code> copies the skills into <code>rust/.agents/skills/</code>, next to the skills every Laravel Rust app has, and adds the guideline to <code>rust/AGENTS.md</code> between <code>&lt;!-- oxidize:start --&gt;</code> and <code>&lt;!-- oxidize:end --&gt;</code>. Running it again after an update refreshes both and leaves the rest of the file alone. For an app set up with 0.2.0:</p>
     <x-docs.code label="PHP app · Shell" :code="$update" />
 </x-docs.section>
 

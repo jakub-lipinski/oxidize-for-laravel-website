@@ -10,7 +10,7 @@
         'proxy' => ['Proxy', 'In production, your reverse proxy sends each path to one of the two apps, with rules generated from the Rust routes. In development, oxidize:dev does the same on one URL.'],
         'php' => ['Laravel PHP', 'Your existing app keeps serving login, cart, and every route outside the Rust matcher.'],
         'bridge' => ['Oxidize', 'Lets Rust read PHP sessions and auth, accept CSRF tokens issued by PHP, and pass queue jobs in both directions.'],
-        'rust' => ['Laravel for Rust', 'A Laravel for Rust app that serves only the routes you have ported to it.'],
+        'rust' => ['Laravel Rust', 'A Laravel Rust app that serves only the routes you have ported to it.'],
         'database' => ['MySQL / Postgres', 'PHP owns the shared schema. Rust can query application tables and read PHP session records through Oxidize. Keep failed-job and migration tables separate.'],
         'redis' => ['Redis', 'Both apps can use the same Redis instance. Oxidize can read PHP sessions and bridge queue messages with the configured prefixes.'],
     ];
@@ -64,7 +64,7 @@
                                 @endforeach
                             </span>
                         </x-landing.flow-tile>
-                        <x-landing.flow-tile node="rust" title="Laravel for Rust" meta="ported routes" on="rust">
+                        <x-landing.flow-tile node="rust" title="Laravel Rust" meta="ported routes" on="rust">
                             <span class="mt-2 flex flex-wrap gap-1">
                                 <span class="rounded-[2px] border border-hairline bg-grey-50 px-1.5 font-mono text-[10.5px] leading-[18px] text-grey-600">/search</span>
                             </span>

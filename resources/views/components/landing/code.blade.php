@@ -58,7 +58,7 @@
                         return redirect()->intended('/account');
                     }
                     CODE],
-                ['label' => 'Rust', 'file' => 'Laravel for Rust', 'code' => <<<'CODE'
+                ['label' => 'Rust', 'file' => 'Laravel Rust', 'code' => <<<'CODE'
                     // Register PhpAuthServiceProvider::<User> first.
                     route
                         .get("/account", account::show)
@@ -76,7 +76,7 @@
                         <button type="submit">Ask for a quote</button>
                     </form>
                     CODE],
-                ['label' => 'Rust', 'file' => 'Laravel for Rust', 'code' => <<<'CODE'
+                ['label' => 'Rust', 'file' => 'Laravel Rust', 'code' => <<<'CODE'
                     route
                         .post("/search/{id}/quote", search::quote)
                         .without_middleware::<PreventRequestForgery>()
@@ -89,7 +89,7 @@
             'tab' => 'Queues',
             'summary' => 'Dispatch a named message from Rust. The PHP worker passes the payload to its registered handler.',
             'panes' => [
-                ['label' => 'Rust', 'file' => 'Laravel for Rust', 'code' => <<<'CODE'
+                ['label' => 'Rust', 'file' => 'Laravel Rust', 'code' => <<<'CODE'
                     // Queue a job for the PHP app to handle
                     oxidize_laravel::to_php("catalog.quote", json!({
                         "user_id": buyer.id,
@@ -110,7 +110,7 @@
             'tab' => 'Models',
             'summary' => 'Generate typed Rust structs from the tables your migrations already created.',
             'panes' => [
-                ['label' => 'Shell', 'file' => 'Laravel for Rust app', 'code' => <<<'CODE'
+                ['label' => 'Shell', 'file' => 'Laravel Rust app', 'code' => <<<'CODE'
                     laravel oxidize:import categories products
                     laravel oxidize:import categories products --check
                     CODE],

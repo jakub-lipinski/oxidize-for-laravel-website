@@ -15,7 +15,7 @@
                 :cols="3"
                 :routes="[['/', 'php'], ['/slow-route', 'rust'], ['/admin', 'php']]"
                 title="Three routes, one of them moved to Rust"
-                description="A row of three routes. The slow route in the middle runs on Laravel for Rust, the others stay on PHP."
+                description="A row of three routes. The slow route in the middle runs on Laravel Rust, the others stay on PHP."
                 class="mx-auto h-auto w-full max-w-[420px]"
             />
         </div>

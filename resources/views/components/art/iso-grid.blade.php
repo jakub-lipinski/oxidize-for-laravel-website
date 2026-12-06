@@ -3,7 +3,7 @@
     'idPrefix' => 'iso',
     'cols' => 3,
     'title' => 'Routes of a Laravel app as isometric blocks',
-    'description' => 'Twelve routes as isometric blocks. Raised copper blocks run on Laravel for Rust, flat blocks still run on PHP.',
+    'description' => 'Twelve routes as isometric blocks. Raised copper blocks run on Laravel Rust, flat blocks still run on PHP.',
     // State per route: php, rust, or next (starts on PHP and moves to Rust shortly after load).
     'routes' => [
         ['/', 'php'], ['/login', 'php'], ['/account', 'php'],

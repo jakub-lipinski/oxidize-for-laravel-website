@@ -2,7 +2,7 @@
     $build = 'cd rust && cargo build --release';
     $unit = <<<'CODE'
         [Unit]
-        Description=Shop (Laravel for Rust)
+        Description=Shop (Laravel Rust)
         After=network.target
 
         [Service]
@@ -20,7 +20,7 @@
 @endphp
 
 <x-docs.section id="processes" :title="$article['sections']['processes']">
-    <p>Production still runs two applications: your PHP app (PHP-FPM, FrankenPHP or Octane) and the Laravel for Rust binary, each with its own queue worker, behind one reverse proxy. Oxidize generates the proxy rules and checks that the two agree. It doesn’t merge them into one process.</p>
+    <p>Production still runs two applications: your PHP app (PHP-FPM, FrankenPHP or Octane) and the Laravel Rust binary, each with its own queue worker, behind one reverse proxy. Oxidize generates the proxy rules and checks that the two agree. It doesn’t merge them into one process.</p>
     <x-docs.code label="Shell · Build once per release" :code="$build" />
     <p>Run the binary as a service, and a second service for its worker, <code>queue:work oxidize</code>:</p>
     <x-docs.code label="systemd · rust.service" :code="$unit" />

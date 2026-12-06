@@ -1,6 +1,6 @@
 # Oxidize for Laravel: website
 
-Landing page for [Oxidize for Laravel](https://github.com/jakub-lipinski/oxidize-for-laravel), the bridge that lets a Laravel PHP app and a Laravel for Rust app run side by side.
+Landing page for [Oxidize for Laravel](https://github.com/jakub-lipinski/oxidize-for-laravel), the bridge that lets a Laravel PHP app and a Laravel Rust app run side by side.
 
 Laravel 13, Blade, Tailwind CSS v4 and a little vanilla JS. Fonts (Geist, Geist Mono) are self-hosted.
 

@@ -1,7 +1,7 @@
 @php($source = config('oxidize.repo').'/blob/'.config('oxidize.version'))
 
 <x-docs.section id="architecture" :title="$article['sections']['architecture']">
-    <p>Keep login, checkout, and admin in your PHP app. Send a route such as <code>/search</code> to Laravel for Rust. Oxidize lets Rust read the PHP session, look up the signed-in user, and use the same application data.</p>
+    <p>Keep login, checkout, and admin in your PHP app. Send a route such as <code>/search</code> to Laravel Rust. Oxidize lets Rust read the PHP session, look up the signed-in user, and use the same application data.</p>
 
     <ol class="docs-request-map" aria-label="Request flow">
         <li><span>Browser</span><strong>One domain</strong></li>
@@ -15,7 +15,7 @@
 <x-docs.section id="compatibility" :title="$article['sections']['compatibility']">
     <dl class="docs-facts">
         <div><dt>PHP app</dt><dd>Laravel 11–13, with the PHP version required by your framework</dd></div>
-        <div><dt>Rust app</dt><dd>Laravel for Rust 0.2.x, Rust 1.99 or later, and the Laravel CLI for Rust</dd></div>
+        <div><dt>Rust app</dt><dd>Laravel Rust 0.2.x, Rust 1.99 or later, and the Laravel Rust CLI</dd></div>
         <div><dt>Development</dt><dd>macOS, Linux and Windows. <code>oxidize:dev</code> uses <code>php artisan serve</code> or your Herd site.</dd></div>
         <div><dt>Proxies</dt><dd>Generated rules for Nginx, Caddy and Traefik</dd></div>
         <div><dt>Sessions</dt><dd>Database, Redis, file, and cookie. PHP and JSON serialization.</dd></div>

@@ -4,7 +4,7 @@ return [
     'Level 1: First endpoint' => [
         'introduction' => [
             'title' => 'Introduction',
-            'description' => 'How Oxidize lets PHP Laravel and Laravel for Rust serve one site together.',
+            'description' => 'How Oxidize lets PHP Laravel and Laravel Rust serve one site together.',
             'sections' => [
                 'architecture' => 'How it fits together',
                 'compatibility' => 'Compatibility',
@@ -87,7 +87,7 @@ return [
         ],
         'model-import' => [
             'title' => 'Model import',
-            'description' => 'Generate Laravel for Rust models from an existing database and check for schema drift.',
+            'description' => 'Generate Laravel Rust models from an existing database and check for schema drift.',
             'sections' => [
                 'generate' => 'Generate models',
                 'schema-drift' => 'Check for schema drift',

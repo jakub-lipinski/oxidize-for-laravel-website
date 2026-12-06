@@ -1,6 +1,6 @@
 @php
     $title = 'Oxidize for Laravel | Run Laravel on PHP and Rust side by side';
-    $description = 'Serve selected routes with Laravel for Rust alongside your PHP Laravel app. Both apps share a domain, database and user sessions.';
+    $description = 'Serve selected routes with Laravel Rust alongside your PHP Laravel app. Both apps share a domain, database and user sessions.';
 @endphp
 
 <x-site :title="$title" :description="$description" :canonical="rtrim(config('app.url'), '/').'/'">

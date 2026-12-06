@@ -9,7 +9,7 @@
 @endphp
 
 <x-docs.section id="generate" :title="$article['sections']['generate']">
-    <p>Register <code>OxidizeServiceProvider</code>, configure the shared database connection, and run <code>oxidize:import</code> from the Laravel for Rust app. Run PHP’s migrations first so the importer can read the tables.</p>
+    <p>Register <code>OxidizeServiceProvider</code>, configure the shared database connection, and run <code>oxidize:import</code> from the Laravel Rust app. Run PHP’s migrations first so the importer can read the tables.</p>
     <x-docs.code label="Rust app · Shell" :code="$generate" />
     <p>Oxidize writes <code>src/models/category.rs</code> and <code>src/models/product.rs</code>. Declare the generated modules and any modules they reference in <code>src/models/mod.rs</code>. Use <code>--connection=name</code> to choose a different configured connection or <code>--all</code> to inspect all tables.</p>
     <p>Generated models map SQL names and nullable columns, and include supported <code>belongs_to</code> relationships. The importer skips tables without a supported single-column primary key. See the <a href="{{ $source }}/examples/shop-rust/src/models/product.rs">shop’s generated product model</a>.</p>
@@ -22,6 +22,6 @@
 </x-docs.section>
 
 <x-docs.section id="migrations" :title="$article['sections']['migrations']">
-    <div class="docs-note"><strong>PHP owns the shared schema.</strong> Run Laravel for Rust migrations against a separate database or PostgreSQL schema.</div>
-    <p>Laravel for Rust 0.1.2 uses a fixed history table named <code>migrations</code>. If both apps use the same schema, PHP’s migration records can conceal pending Rust migrations with matching filenames. Select a separate Rust connection with <code>laravel migrate --database=&lt;connection&gt;</code>.</p>
+    <div class="docs-note"><strong>PHP owns the shared schema.</strong> Run Laravel Rust migrations against a separate database or PostgreSQL schema.</div>
+    <p>Laravel Rust 0.1.2 uses a fixed history table named <code>migrations</code>. If both apps use the same schema, PHP’s migration records can conceal pending Rust migrations with matching filenames. Select a separate Rust connection with <code>laravel migrate --database=&lt;connection&gt;</code>.</p>
 </x-docs.section>

@@ -107,7 +107,7 @@
         <section id="setup" class="rule demo-section" aria-labelledby="demo-setup">
             <div class="demo-section-head">
                 <h2 id="demo-setup" class="headline-2">Give Rust one route</h2>
-                <p>Try one Rust route in an existing Laravel 11, 12, or 13 app. You’ll need Rust 1.99 or later, Node.js, and the Laravel CLI for Rust. See the <a href="{{ route('docs.show', 'quick-start') }}#requirements">quick start requirements</a>.</p>
+                <p>Try one Rust route in an existing Laravel 11, 12, or 13 app. You’ll need Rust 1.99 or later, Node.js, and the Laravel Rust CLI. See the <a href="{{ route('docs.show', 'quick-start') }}#requirements">quick start requirements</a>.</p>
             </div>
             <ol class="demo-steps">
                 <li class="docs-prose">
