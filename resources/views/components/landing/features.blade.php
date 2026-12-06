@@ -9,8 +9,8 @@
         'Across both apps' => [
             ['Shared sessions', 'Read PHP session data in Rust, such as a customer’s cart.'],
             ['Auth and CSRF', '<code translate="no">PhpAuth</code> recognizes users from PHP sessions and remember-me cookies, and <code translate="no">PhpSanctum</code> accepts the API tokens PHP issued. <code translate="no">PhpCsrf</code> accepts PHP form tokens.'],
-            ['Cache and rate limits', 'Read and write the PHP cache with PHP’s keys. <code translate="no">PhpThrottle</code> counts requests to both apps against the same <code translate="no">throttle</code> limit.'],
-            ['Queue bridge', 'Dispatch a job from Rust and handle it in PHP, or the other way around.'],
+            ['Cache, locks and rate limits', 'Read and write the PHP cache with PHP’s keys, and take the same <code translate="no">Cache::lock()</code> locks. <code translate="no">PhpThrottle</code> counts requests to both apps against the same <code translate="no">throttle</code> limit.'],
+            ['Queue bridge', 'Dispatch a job from Rust and handle it in PHP, or the other way around. <code translate="no">oxidize:jobs</code> generates Rust builders for the jobs and broadcast events your PHP app already has.'],
         ],
         'Models and deployment' => [
             ['Model import', 'Generate typed <code translate="no">#[model]</code> structs from your existing schema.'],
