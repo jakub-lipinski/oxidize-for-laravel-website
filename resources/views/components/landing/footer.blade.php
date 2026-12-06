@@ -12,6 +12,8 @@
         <ul class="flex flex-wrap gap-x-6 gap-y-2">
             <li>MIT License</li>
             <li><a href="{{ config('oxidize.repo') }}" target="_blank" rel="noopener" class="{{ $link }}">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://github.com/sponsors/jakub-lipinski" target="_blank" rel="noopener" class="{{ $link }}">Sponsor<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="mailto:kontakt@lipinskijakub.pl" class="{{ $link }}">Contact</a></li>
             <li>Built by <a href="{{ config('oxidize.author_url') }}" target="_blank" rel="noopener" class="text-ink underline decoration-grey-300 underline-offset-[3px] hover:decoration-ink">Jakub Lipiński<span class="sr-only"> (opens in a new tab)</span></a></li>
         </ul>
     </div>
