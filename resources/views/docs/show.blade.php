@@ -1,6 +1,6 @@
 <x-docs.layout :$groups :$page :title="$article['title']" :description="$article['description']" :sections="$article['sections']">
     <header class="docs-heading">
-        <h1 class="headline">{{ $article['title'] }}</h1>
+        <h1>{{ $article['title'] }}</h1>
         <p>{{ $article['description'] }}</p>
     </header>
 

@@ -29,7 +29,7 @@
     </details>
 
     <div class="docs-grid border-t border-hairline">
-        <aside class="hidden border-r border-hairline px-4 py-8 lg:block">
+        <aside class="hidden border-r border-hairline py-9 pr-4 pl-6 lg:block xl:pl-8">
             <div class="docs-sidebar">
                 <x-docs.navigation :$groups :$page />
             </div>
@@ -50,10 +50,10 @@
         </main>
 
         @if ($sections)
-            <aside class="hidden py-9 pr-6 lg:block xl:pr-8">
+            <aside class="hidden py-11 pr-6 lg:block xl:pr-8">
                 <nav aria-label="On this page" class="docs-sidebar border-l border-hairline pl-4">
-                    <p class="mb-3 font-mono text-xs text-grey-500">On this page</p>
-                    <ul class="grid gap-3 text-[13px] leading-5">
+                    <p class="mb-3 text-[13px] font-medium text-ink">On this page</p>
+                    <ul class="grid gap-2 text-[13px] leading-5">
                         @foreach ($sections as $id => $heading)
                             <li><a href="#{{ $id }}" class="text-grey-600 hover:text-oxide-deep hover:underline">{{ $heading }}</a></li>
                         @endforeach

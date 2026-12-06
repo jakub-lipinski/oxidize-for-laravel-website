@@ -4,7 +4,7 @@
     }
 
     .docs-search-trigger {
-        @apply flex min-h-11 items-center gap-2 rounded-[4px] border border-grey-300 bg-paper px-3 text-sm text-grey-600 hover:border-oxide hover:text-ink;
+        @apply flex min-h-11 lg:min-h-9 items-center gap-2 rounded-[4px] border border-grey-300 bg-paper px-3 text-sm text-grey-600 hover:border-oxide hover:text-ink;
     }
 
     .docs-grid {
@@ -13,46 +13,58 @@
 
     @media (min-width: 64rem) {
         .docs-grid {
-            grid-template-columns: 12rem minmax(0, 1fr) 10.5rem;
+            grid-template-columns: 15rem minmax(0, 1fr) 11rem;
         }
     }
 
     @media (min-width: 75rem) {
         .docs-grid {
-            grid-template-columns: 13.5rem minmax(0, 1fr) 12.5rem;
+            grid-template-columns: 16.5rem minmax(0, 1fr) 13.5rem;
         }
     }
 
     .docs-main {
-        @apply mx-auto w-full max-w-[52rem] px-4 pt-7 pb-14 sm:px-8 lg:pt-12 lg:pb-20 xl:px-12;
+        @apply mx-auto w-full max-w-[50rem] px-4 pt-7 pb-14 sm:px-8 lg:pt-10 lg:pb-20 xl:px-12;
     }
 
     .docs-sidebar {
-        @apply sticky top-6 max-h-[calc(100dvh-3rem)] overflow-y-auto p-1;
+        @apply sticky top-6 max-h-[calc(100dvh-3rem)] overflow-y-auto p-1 pr-2;
     }
 
     .docs-navigation {
-        @apply grid gap-6;
+        @apply grid gap-7;
+    }
+
+    .docs-navigation p {
+        @apply mb-2 text-[13px] leading-5 font-medium text-ink;
+    }
+
+    .docs-navigation ul {
+        @apply grid border-l border-hairline;
     }
 
     .docs-navigation a {
-        @apply flex min-h-11 items-center rounded-[3px] border-l-2 border-transparent px-3 text-sm text-grey-600 hover:bg-grey-50 hover:text-ink;
+        @apply -ml-px flex min-h-11 items-center border-l border-transparent pl-3.5 text-sm text-grey-600 hover:border-grey-400 hover:text-ink lg:min-h-0 lg:py-[5px] lg:text-[13.5px] lg:leading-5;
     }
 
     .docs-navigation a[aria-current='page'] {
-        @apply border-oxide bg-oxide-light/50 font-medium text-oxide-deep;
+        @apply border-oxide font-medium text-oxide-deep;
     }
 
     .docs-heading {
-        @apply mb-9 border-b border-hairline pt-2 pb-7 sm:pt-3 sm:pb-8;
+        @apply mb-8 border-b border-hairline pb-7;
+    }
+
+    .docs-heading h1 {
+        @apply text-[2rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.375rem];
     }
 
     .docs-heading p {
-        @apply mt-4 max-w-[36rem] text-base leading-7 text-grey-600 sm:text-lg sm:leading-8;
+        @apply mt-3 max-w-[38rem] text-base leading-7 text-grey-600 sm:text-[17px];
     }
 
     .docs-prose {
-        @apply text-[1rem] leading-7 text-grey-700 wrap-anywhere;
+        @apply text-[15px] leading-7 text-grey-700 wrap-anywhere sm:text-base;
     }
 
     .docs-section {
@@ -60,11 +72,11 @@
     }
 
     .docs-section + .docs-section {
-        @apply mt-10 border-t border-hairline pt-9 sm:mt-12;
+        @apply mt-12 sm:mt-14;
     }
 
     .docs-section h2 {
-        @apply text-2xl leading-tight font-medium tracking-[-0.025em] text-balance text-ink sm:text-[1.75rem];
+        @apply text-[1.375rem] leading-tight font-medium tracking-[-0.02em] text-balance text-ink sm:text-2xl;
     }
 
     .docs-section h3 {
