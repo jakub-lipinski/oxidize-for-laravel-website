@@ -100,3 +100,16 @@ it('documents the cache, rate limits, Sanctum tokens and shadow requests of v0.3
         ->assertOk()
         ->assertSee('oxidize-cache-and-rate-limits');
 });
+
+it('documents existing PHP jobs, Horizon and cache locks of v0.4.0', function () {
+    $this->get('/docs/queues')
+        ->assertOk()
+        ->assertSeeText('Queue existing PHP jobs and events')
+        ->assertSee('oxidize:jobs')
+        ->assertSeeText('See Rust’s jobs in Horizon');
+
+    $this->get('/docs/cache-and-rate-limits')
+        ->assertOk()
+        ->assertSeeText('Share cache locks')
+        ->assertSee('restore_lock');
+});

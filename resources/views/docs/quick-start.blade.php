@@ -14,7 +14,7 @@
           Rust routes are served by Rust; everything else comes from PHP at http://127.0.0.1:8100.
           Press Ctrl+C to stop both apps.
         CODE;
-    $health = '{"status":"ok","runtime":"rust","oxidize":"0.3.0"}';
+    $health = '{"status":"ok","runtime":"rust","oxidize":"0.4.0"}';
     $whoami = '{"runtime":"rust","user":{"id":1,"name":"Ada Lovelace"},"session":"shared"}';
     $route = <<<'CODE'
         // rust/src/routes/web.rs, inside routes()

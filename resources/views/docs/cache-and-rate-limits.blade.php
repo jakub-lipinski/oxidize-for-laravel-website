@@ -14,6 +14,16 @@
             Ok(Json(names))
         }
         CODE;
+    $lock = <<<'CODE'
+        use std::time::Duration;
+
+        // The lock PHP takes with Cache::lock('wallet:42', 10)...
+        let lock = cache.lock("wallet:42", Duration::from_secs(10))?;
+        if lock.acquire().await? {
+            // Credit the wallet. PHP can't take the lock meanwhile.
+            lock.release().await?;
+        }
+        CODE;
     $throttle = <<<'CODE'
         use oxidize_laravel::{PhpLimit, PhpThrottle};
 
@@ -32,6 +42,12 @@
     <x-docs.code label="Rust · Handler" :code="$cache" />
     <p><code>get</code>, <code>put</code>, <code>add</code>, <code>increment</code>, <code>forget</code>, <code>has</code> and <code>remember</code> behave like PHP’s <code>Cache</code> facade on your default store, and <code>cache.store("redis")</code> picks another one. Values use PHP’s <code>serialize()</code> format, so <code>Cache::get('category-names')</code> in PHP reads what Rust wrote.</p>
     <p>On the Rust side values go through JSON, into any type with <code>Serialize</code> and <code>Deserialize</code>. Laravel for Rust models don’t derive <code>Deserialize</code>, so cache plain values or your own structs. Rust writes to the PHP cache only when your code calls a method that writes.</p>
+</x-docs.section>
+
+<x-docs.section id="locks" :title="$article['sections']['locks']">
+    <p><code>cache.lock(name, duration)</code> takes the same lock as <code>Cache::lock()</code> in PHP, so a critical section that both apps run, such as crediting a wallet, runs in one of them at a time.</p>
+    <x-docs.code label="Rust · Handler excerpt" :code="$lock" />
+    <p><code>release</code> frees the lock only for its owner. Hand <code>lock.owner()</code> to the other app and release it there with <code>restore_lock</code> or <code>Cache::restoreLock()</code>. Redis locks use the store’s <code>lock_connection</code>, which is <code>default</code> in a new app while the values live on <code>cache</code>, and database locks use the <code>cache_locks</code> table.</p>
 </x-docs.section>
 
 <x-docs.section id="rate-limits" :title="$article['sections']['rate-limits']">

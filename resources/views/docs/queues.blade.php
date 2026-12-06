@@ -17,6 +17,23 @@
         // In AppServiceProvider::boot():
         Oxidize::handle('catalog.quote', SendQuote::class);
         CODE;
+    $generateJobs = <<<'CODE'
+        php artisan oxidize:jobs "App\Jobs\SendWelcome" "App\Events\WalletBalanceUpdated"
+        CODE;
+    $dispatchExisting = <<<'CODE'
+        use crate::php_jobs::send_welcome::SendWelcome;
+        use crate::php_jobs::wallet_balance_updated::WalletBalanceUpdated;
+
+        SendWelcome::new(user.id, "Ada")
+            .delay(Duration::from_secs(30))
+            .dispatch()
+            .await?;
+
+        WalletBalanceUpdated::new(42, 1500, -100, "entry_fee")
+            .to_others(socket_id)
+            .dispatch()
+            .await?;
+        CODE;
     $dispatchToRust = <<<'CODE'
         use Oxidize\Facades\Oxidize;
 
@@ -34,6 +51,19 @@
     <x-docs.code label="Rust · Dispatch excerpt" :code="$dispatchToPhp" />
     <x-docs.code label="PHP · Register the handler" :code="$registerPhp" />
     <p>Run a PHP worker on the selected connection and queue. For the demo’s Redis configuration, the worker command is <code>php artisan queue:work redis</code>.</p>
+</x-docs.section>
+
+<x-docs.section id="existing-jobs" :title="$article['sections']['existing-jobs']">
+    <p>A route you move to Rust often dispatches jobs or broadcasts events your PHP app already has. Generate a Rust builder for each class, and PHP’s worker runs them as if PHP had dispatched them, with no handler in between.</p>
+    <x-docs.code label="Terminal · In the PHP app" :code="$generateJobs" />
+    <p>The command writes <code>src/php_jobs/</code> in the Rust app. Add <code>mod php_jobs;</code> to <code>src/main.rs</code> once.</p>
+    <x-docs.code label="Rust · Dispatch excerpt" :code="$dispatchExisting" />
+    <p>While generating, the command runs the class through Laravel’s own dispatcher, so <code>$tries</code>, <code>$backoff</code>, <code>$timeout</code>, the queue and <code>broadcastQueue</code> all come from PHP. Model parameters take the model’s key. Run the command again after you change a class. With <code>--check</code> in CI, it fails when a class changed since its builder was generated.</p>
+    <p>Classes whose dispatch runs PHP code are refused with the reason, such as a constructor with code, a <code>tries()</code> method, or a unique or encrypted job. Queued mail and notifications aren’t supported yet. Dispatch those from PHP through a handler.</p>
+</x-docs.section>
+
+<x-docs.section id="horizon" :title="$article['sections']['horizon']">
+    <p>When the PHP app runs Horizon, jobs Rust pushes to the Redis queue appear on its dashboard as pending, then completed or failed, as PHP’s own pushes do. Run <code>php artisan oxidize:manifest</code> after installing Horizon, so the manifest says where Horizon keeps its jobs. The jobs you generate with <code>oxidize:jobs</code> carry the tags of the models they hold.</p>
 </x-docs.section>
 
 <x-docs.section id="php-to-rust" :title="$article['sections']['php-to-rust']">

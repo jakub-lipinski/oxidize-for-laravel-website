@@ -65,10 +65,11 @@ return [
             ],
         ],
         'cache-and-rate-limits' => [
-            'title' => 'Cache and rate limits',
-            'description' => 'Read and write the PHP cache from Rust, and count requests to both apps against the same limit.',
+            'title' => 'Cache, locks and rate limits',
+            'description' => 'Read and write the PHP cache from Rust, share its locks, and count requests to both apps against the same limit.',
             'sections' => [
                 'cache' => 'Use the PHP cache',
+                'locks' => 'Share cache locks',
                 'rate-limits' => 'Share rate limits',
                 'limits' => 'What isn’t shared',
             ],
@@ -78,6 +79,8 @@ return [
             'description' => 'Send messages between PHP and Rust over a database or Redis.',
             'sections' => [
                 'rust-to-php' => 'Send from Rust to PHP',
+                'existing-jobs' => 'Queue existing PHP jobs and events',
+                'horizon' => 'See Rust’s jobs in Horizon',
                 'php-to-rust' => 'Send from PHP to Rust',
                 'queue-storage' => 'Configure queue storage',
             ],
