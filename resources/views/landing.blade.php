@@ -11,5 +11,6 @@
         <x-landing.features />
         <x-landing.formats />
         <x-landing.cta />
+        <x-landing.posts />
     </main>
 </x-site>

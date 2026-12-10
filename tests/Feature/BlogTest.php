@@ -1,5 +1,12 @@
 <?php
 
+it('lists blog posts at the bottom of the landing page', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSeeText('Laravel Rust, one route at a time')
+        ->assertSee('href="/blog/laravel-rust-one-route-at-a-time"', false);
+});
+
 it('renders a blog post with its own social card', function () {
     $this->get('/blog/laravel-rust-one-route-at-a-time')
         ->assertOk()
