@@ -101,6 +101,21 @@ it('documents the cache, rate limits, Sanctum tokens and shadow requests of v0.3
         ->assertSee('oxidize-cache-and-rate-limits');
 });
 
+it('documents Laravel Rust 0.3 support of v0.5.0', function () {
+    $this->get('/docs/introduction')
+        ->assertOk()
+        ->assertSeeText('Laravel Rust 0.3.x');
+
+    $this->get('/docs/routing')
+        ->assertOk()
+        ->assertSee('SERVER_IDLE_TIMEOUT')
+        ->assertSeeText('front door’s catch-all route');
+
+    $this->get('/docs/sessions-and-auth')
+        ->assertOk()
+        ->assertSee('X-CSRF-Error');
+});
+
 it('documents existing PHP jobs, Horizon and cache locks of v0.4.0', function () {
     $this->get('/docs/queues')
         ->assertOk()

@@ -72,7 +72,7 @@
     <p>Render <code>&#64;csrf</code> in a PHP Blade form. On that Rust route, replace the native <code>PreventRequestForgery</code> middleware with <code>PhpCsrf</code>, which verifies the token against the PHP session.</p>
     <x-docs.code label="PHP · Blade form" :code="$form" />
     <x-docs.code label="Rust · Quote route excerpt" :code="$csrf" />
-    <p>A missing or mismatched token returns HTTP 419. Keep the auth guard on routes that require a signed-in user.</p>
+    <p>A missing or mismatched token returns HTTP 419, as in PHP. A route that still runs Laravel Rust’s own <code>PreventRequestForgery</code> answers 403 with <code>X-CSRF-Error: token-mismatch</code> instead. Keep the auth guard on routes that require a signed-in user.</p>
 </x-docs.section>
 
 <x-docs.section id="sanctum" :title="$article['sections']['sanctum']">

@@ -27,6 +27,7 @@
     <x-docs.code label="Nginx · Generated excerpt" :code="$output" />
     <p>To move a route, add it in Rust, regenerate, review the diff and reload the proxy. In CI, run the command with <code>--dry-run</code> against the committed file to catch a forgotten regeneration.</p>
     <p>PHP upstreams can be <code>http://host:port</code> (FrankenPHP, Octane or another web server), <code>fastcgi://host:port</code> or <code>unix:/path/to/php-fpm.sock</code> for PHP-FPM, which also needs <code>--root</code>. Traefik only proxies HTTP.</p>
+    <p>The Caddy and Traefik rules close idle connections to Rust after 60 seconds. Laravel Rust closes them after 75 (<code>SERVER_IDLE_TIMEOUT</code>), and a proxy that keeps them longer, as Caddy and Traefik do by default, can send a request on a connection Rust is closing and answer 502. Nginx already closes them after 60. If you lower <code>SERVER_IDLE_TIMEOUT</code>, keep it above 60.</p>
 </x-docs.section>
 
 <x-docs.section id="route-patterns" :title="$article['sections']['route-patterns']">
@@ -37,11 +38,12 @@
         <div><dt><code>/archive/{year?}/{month?}</code></dt><dd><code>/archive</code>, <code>/archive/2026</code> and <code>/archive/2026/10</code></dd></div>
         <div><dt><code>/files/{*path}</code></dt><dd><code>/files/</code> followed by anything, slashes included</dd></div>
     </dl>
-    <p>Proxies route by path, so a path belongs to one app whatever the method. The fallback and framework routes such as <code>/broadcasting/auth</code> stay with PHP unless you pass <code>--include-framework</code>. Routes with a domain get a host rule in Caddy and Traefik, and a commented block for a separate Nginx server.</p>
+    <p>Proxies route by path, so a path belongs to one app whatever the method. The fallback, the front door’s catch-all route and framework routes such as <code>/broadcasting/auth</code> stay with PHP unless you pass <code>--include-framework</code>. Routes with a domain get a host rule in Caddy and Traefik, and a commented block for a separate Nginx server.</p>
 </x-docs.section>
 
 <x-docs.section id="front-door" :title="$article['sections']['front-door']">
     <p><code>oxidize:dev</code> puts the Rust app in front: it serves its own routes and streams every other request to PHP, with redirects, cookies and WebSocket upgrades passed through. That keeps development to one URL.</p>
+    <p>Two things differ from a proxy. A <code>POST</code>, <code>PUT</code> or <code>DELETE</code> to <code>/</code> itself gets a 404 from Rust, because Laravel Rust fallbacks answer only <code>GET</code> and <code>HEAD</code> and the front door’s catch-all route can’t match <code>/</code>. Forms posted to any other path reach PHP. Files in the Rust app’s <code>public/</code> directory are served by PHP, and Vite serves the Rust app’s assets during development.</p>
     <div class="docs-note"><strong>Don’t use front-door mode in production.</strong> It makes the Rust process a single point of failure for the whole site and adds a hop to every PHP request. Put Nginx, Caddy or Traefik in front of both apps instead. Front-door mode only runs when <code>OXIDIZE_FRONT_DOOR</code> is set.</div>
 </x-docs.section>
 
