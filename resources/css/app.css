@@ -114,6 +114,15 @@
     .headline-2 .tone {
         @apply text-grey-500;
     }
+
+    /* Blog post body, on top of .docs-prose. */
+    .post {
+        @apply space-y-5;
+    }
+
+    .post h2 {
+        @apply pt-5 text-[1.375rem] leading-tight font-medium tracking-[-0.02em] text-balance text-ink sm:text-2xl;
+    }
 }
 
 /* How it works: clickable request flow. */

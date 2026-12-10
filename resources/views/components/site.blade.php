@@ -1,6 +1,14 @@
-@props(['title', 'description', 'canonical', 'documentation' => false])
+@props([
+    'title',
+    'description',
+    'canonical',
+    'documentation' => false,
+    'type' => 'website',
+    'image' => '/og.png',
+    'imageAlt' => 'Oxidize for Laravel. Run Laravel on PHP and Rust side by side.',
+])
 
-@php($ogImage = rtrim(config('app.url'), '/').'/og.png')
+@php($ogImage = rtrim(config('app.url'), '/').$image)
 
 <!DOCTYPE html>
 <html lang="en">
@@ -14,7 +22,7 @@
     <meta name="theme-color" content="#FBFAF7">
     <meta name="color-scheme" content="light">
 
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ $type }}">
     <meta property="og:site_name" content="Oxidize for Laravel">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
@@ -22,7 +30,7 @@
     <meta property="og:image" content="{{ $ogImage }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Oxidize for Laravel. Run Laravel on PHP and Rust side by side.">
+    <meta property="og:image:alt" content="{{ $imageAlt }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $description }}">

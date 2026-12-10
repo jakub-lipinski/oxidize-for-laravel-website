@@ -1,0 +1,17 @@
+<?php
+
+it('renders a blog post with its own social card', function () {
+    $this->get('/blog/laravel-rust-one-route-at-a-time')
+        ->assertOk()
+        ->assertSee('<h1 class="headline">Laravel Rust, one route at a time</h1>', false)
+        ->assertSee('<meta property="og:type" content="article">', false)
+        ->assertSee('/blog/laravel-rust-one-route-at-a-time.png')
+        ->assertSee('php artisan oxidize:install')
+        ->assertSeeText('December 10, 2026');
+
+    expect(public_path('blog/laravel-rust-one-route-at-a-time.png'))->toBeFile();
+});
+
+it('returns 404 for an unknown post', function () {
+    $this->get('/blog/missing')->assertNotFound();
+});
