@@ -2,7 +2,7 @@
 // Masters: resources/brand/*.svg (logo) and resources/og/og.svg (social card).
 // Usage: npm run assets
 import { Resvg } from '@resvg/resvg-js';
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const fontDir = 'node_modules/geist/dist/fonts';
 const fontFiles = [
@@ -61,5 +61,11 @@ write(`${brand}/png/oxidize-lockup-dark-1200.png`, render(`${brand}/oxidize-lock
 
 // Social card
 write('public/og.png', render('resources/og/og.svg', 1200));
+
+// Blog post cards: resources/og/blog/{slug}.svg -> public/blog/{slug}.png
+mkdirSync('public/blog', { recursive: true });
+for (const file of readdirSync('resources/og/blog').filter((name) => name.endsWith('.svg'))) {
+    write(`public/blog/${file.replace(/\.svg$/, '.png')}`, render(`resources/og/blog/${file}`, 1200));
+}
 
 console.log(`Rendered ${written.length} files:\n  ${written.join('\n  ')}`);
