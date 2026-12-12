@@ -26,6 +26,9 @@
             <p class="mt-5 text-sm leading-6 text-grey-600">
                 <a href="{{ route('demo', absolute: false) }}" class="underline decoration-grey-300 underline-offset-4 hover:text-oxide-deep">Rust demo at <strong class="font-semibold text-oxide-deep">{{ $throughput }}×</strong> PHP <span class="whitespace-nowrap">throughput <span aria-hidden="true">›</span></span></a>
             </p>
+            <p class="mt-1 text-sm leading-6 text-grey-600">
+                <a href="https://www.youtube.com/watch?v=M9oJVDYPWeI" target="_blank" rel="noopener" class="underline decoration-grey-300 underline-offset-4 hover:text-oxide-deep">Watch Laravel Daily try Oxidize on one endpoint <span class="whitespace-nowrap">(11 min) <span aria-hidden="true">›</span></span><span class="sr-only"> (opens in a new tab)</span></a>
+            </p>
         </div>
 
         {{-- The illustration gets its own cell, bounded by the frame's hairlines and grounded on an isometric dot grid. --}}
