@@ -15,7 +15,7 @@
         'Models and deployment' => [
             ['Model import', 'Generate typed <code translate="no">#[model]</code> structs from your existing schema.'],
             ['Shadow requests', '<code translate="no">oxidize.shadow</code> copies a PHP route’s GET requests to Rust after PHP answers. <code translate="no">oxidize:shadow</code> lists the routes whose answers differ.'],
-            ['Proxy rules from your routes', '<code translate="no">oxidize:proxy</code> turns your Rust route list into Nginx, Caddy or Traefik rules.'],
+            ['Production configs', '<code translate="no">oxidize:deploy</code> builds the Rust app and writes its Supervisor and systemd configs. <code translate="no">oxidize:proxy</code> turns your Rust route list into Nginx, Caddy or Traefik rules.'],
             ['Doctor with fixes', '<code translate="no">oxidize:doctor</code> checks keys, sessions, auth, queues and proxy routing, and tells you how to fix failures.'],
         ],
     ];

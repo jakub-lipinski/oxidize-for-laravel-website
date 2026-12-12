@@ -12,6 +12,18 @@ it('renders the landing page', function () {
         ->assertDontSee('cargo add oxidize-for-laravel');
 });
 
+it('links the Laravel Daily video from the hero in a new tab', function () {
+    $response = $this->get('/');
+
+    $document = new DOMDocument;
+    $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+    $links = (new DOMXPath($document))->query('//section[@aria-labelledby="hero-title"]//a[@href="https://www.youtube.com/watch?v=M9oJVDYPWeI"]');
+
+    expect($links->length)->toBe(1)
+        ->and($links->item(0)->getAttribute('target'))->toBe('_blank')
+        ->and($links->item(0)->textContent)->toContain('Watch Laravel Daily try Oxidize');
+});
+
 it('has exactly one h1', function () {
     expect(substr_count($this->get('/')->getContent(), '<h1'))->toBe(1);
 });
@@ -20,7 +32,7 @@ it('opens documentation in the same tab and release notes in a new tab', functio
     $response = $this->get('/');
 
     $response->assertOk()
-        ->assertSeeText('v0.5.0')
+        ->assertSeeText('v0.5.1')
         ->assertSeeText('Skills for coding assistants')
         ->assertSeeText('@csrf')
         ->assertDontSee('csrf_field')
