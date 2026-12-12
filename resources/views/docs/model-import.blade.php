@@ -1,23 +1,23 @@
 @php
     $generate = <<<'CODE'
-        laravel oxidize:import categories products
+        php artisan oxidize:import categories products
         CODE;
     $check = <<<'CODE'
-        laravel oxidize:import categories products --check
+        php artisan oxidize:import categories products --check
         CODE;
     $source = config('oxidize.repo').'/blob/'.config('oxidize.version');
 @endphp
 
 <x-docs.section id="generate" :title="$article['sections']['generate']">
-    <p>Register <code>OxidizeServiceProvider</code>, configure the shared database connection, and run <code>oxidize:import</code> from the Laravel Rust app. Run PHP’s migrations first so the importer can read the tables.</p>
-    <x-docs.code label="Rust app · Shell" :code="$generate" />
+    <p>Register <code>OxidizeServiceProvider</code>, configure the shared database connection, and run <code>oxidize:import</code> in the PHP app. It runs the Rust app’s <code>laravel oxidize:import</code> in <code>rust/</code>, which you can also call there directly. Run PHP’s migrations first so the importer can read the tables.</p>
+    <x-docs.code label="PHP app · Shell" :code="$generate" />
     <p>Oxidize writes <code>src/models/category.rs</code> and <code>src/models/product.rs</code>. Declare the generated modules and any modules they reference in <code>src/models/mod.rs</code>. Use <code>--connection=name</code> to choose a different configured connection or <code>--all</code> to inspect all tables.</p>
     <p>Generated models map SQL names and nullable columns, and include supported <code>belongs_to</code> relationships. The importer skips tables without a supported single-column primary key. See the <a href="{{ $source }}/examples/shop-rust/src/models/product.rs">shop’s generated product model</a>.</p>
 </x-docs.section>
 
 <x-docs.section id="schema-drift" :title="$article['sections']['schema-drift']">
     <p>Run the same import command with <code>--check</code> after applying PHP migrations in CI. The command exits with status 1 when generated models differ or are missing. It leaves files untouched.</p>
-    <x-docs.code label="Rust app · CI check" :code="$check" />
+    <x-docs.code label="PHP app · CI check" :code="$check" />
     <p>When the change is intentional, re-run the import with <code>--force</code> and review the diff before committing it.</p>
 </x-docs.section>
 

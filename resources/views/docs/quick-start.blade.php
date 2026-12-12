@@ -14,7 +14,7 @@
           Rust routes are served by Rust; everything else comes from PHP at http://127.0.0.1:8100.
           Press Ctrl+C to stop both apps.
         CODE;
-    $health = '{"status":"ok","runtime":"rust","oxidize":"0.5.0"}';
+    $health = '{"status":"ok","runtime":"rust","oxidize":"0.5.1"}';
     $whoami = '{"runtime":"rust","user":{"id":1,"name":"Ada Lovelace"},"session":"shared"}';
     $route = <<<'CODE'
         // rust/src/routes/web.rs, inside routes()
@@ -40,10 +40,11 @@
         <li>Adds the <code>oxidize-laravel</code> crate with the feature for your database, and registers <code>OxidizeServiceProvider</code> and <code>PhpAuthServiceProvider</code>.</li>
         <li>Adds two routes, <code>/oxidize/health</code> and <code>/oxidize/whoami</code>.</li>
         <li>Points <code>rust/.env</code> at your database and <code>APP_KEY</code>, and gives Rust its own session cookie, cache and queue so it never writes into PHP’s tables.</li>
+        <li>Asks to create the <code>oxidize_messages</code> and <code>oxidize_failed_jobs</code> tables, which <a href="{{ route('docs.show', 'queues') }}">messages from PHP to Rust</a> need. It runs only the package’s own migration.</li>
         <li>Writes <a href="{{ route('docs.show', 'configuration') }}">the manifest</a> of your PHP settings, builds the Rust app, and runs a quick <a href="{{ route('docs.show', 'diagnostics') }}">doctor</a> check.</li>
         <li>Adds the Oxidize <a href="{{ route('docs.show', 'coding-assistants') }}">skills for coding assistants</a> to <code>rust/.agents/skills/</code> and an Oxidize section to <code>rust/AGENTS.md</code>.</li>
     </ul>
-    <p>It asks a question only when it can’t detect the answer, such as a custom encrypter or a users table it can’t find. Running it again changes nothing; <code>--force</code> regenerates the scaffolding.</p>
+    <p>A typical app gets one question, about the tables, asked before the build so the rest runs on its own. It asks more only when it can’t detect the answer, such as a custom encrypter or a users table it can’t find. With <code>--no-interaction</code> it skips the tables, and <code>--migrate</code> creates them without asking. Running it again changes nothing; <code>--force</code> regenerates the scaffolding.</p>
 </x-docs.section>
 
 <x-docs.section id="run" :title="$article['sections']['run']">

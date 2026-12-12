@@ -101,6 +101,22 @@ it('documents the cache, rate limits, Sanctum tokens and shadow requests of v0.3
         ->assertSee('oxidize-cache-and-rate-limits');
 });
 
+it('documents oxidize:deploy, oxidize:import and the install tables of v0.5.1', function () {
+    $this->get('/docs/deployment')
+        ->assertOk()
+        ->assertSee('php artisan oxidize:deploy')
+        ->assertSee('supervisorctl restart shop-rust shop-rust-worker')
+        ->assertDontSee('EnvironmentFile=');
+
+    $this->get('/docs/model-import')
+        ->assertOk()
+        ->assertSee('php artisan oxidize:import categories products');
+
+    $this->get('/docs/quick-start')
+        ->assertOk()
+        ->assertSee('--migrate');
+});
+
 it('documents Laravel Rust 0.3 support of v0.5.0', function () {
     $this->get('/docs/introduction')
         ->assertOk()
