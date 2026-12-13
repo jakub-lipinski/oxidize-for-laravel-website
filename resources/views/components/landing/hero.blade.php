@@ -24,10 +24,21 @@
             </div>
 
             <p class="mt-5 text-sm leading-6 text-grey-600">
-                <a href="{{ route('demo', absolute: false) }}" class="underline decoration-grey-300 underline-offset-4 hover:text-oxide-deep">Rust demo at <strong class="font-semibold text-oxide-deep">{{ $throughput }}×</strong> PHP <span class="whitespace-nowrap">throughput <span aria-hidden="true">›</span></span></a>
+                <a href="{{ route('demo', absolute: false) }}" class="group inline-flex items-start gap-2 hover:text-oxide-deep">
+                    <svg viewBox="0 0 16 16" class="mt-1 size-4 shrink-0 text-grey-500 group-hover:text-oxide-deep" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+                        <path d="M2.5 13.5h11M4.5 13.5V9M8 13.5V4M11.5 13.5V6.5" />
+                    </svg>
+                    <span class="underline decoration-grey-300 underline-offset-4">Rust demo at <strong class="font-semibold text-oxide-deep">{{ $throughput }}×</strong> PHP <span class="whitespace-nowrap">throughput <span aria-hidden="true">›</span></span></span>
+                </a>
             </p>
             <p class="mt-1 text-sm leading-6 text-grey-600">
-                <a href="https://www.youtube.com/watch?v=M9oJVDYPWeI" target="_blank" rel="noopener" class="underline decoration-grey-300 underline-offset-4 hover:text-oxide-deep">Watch Laravel Daily try Oxidize on one endpoint <span class="whitespace-nowrap">(11 min) <span aria-hidden="true">›</span></span><span class="sr-only"> (opens in a new tab)</span></a>
+                <a href="https://www.youtube.com/watch?v=M9oJVDYPWeI" target="_blank" rel="noopener" class="group inline-flex items-start gap-2 hover:text-oxide-deep">
+                    <svg viewBox="0 0 16 16" class="mt-1 size-4 shrink-0 text-grey-500 group-hover:text-oxide-deep" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="8" cy="8" r="6.5" />
+                        <path d="M6.75 5.75v4.5L10.5 8z" />
+                    </svg>
+                    <span class="underline decoration-grey-300 underline-offset-4">Watch Povilas Korop try Oxidize on one endpoint <span class="whitespace-nowrap">(Laravel Daily, 11 min) <span aria-hidden="true">›</span></span><span class="sr-only"> (opens in a new tab)</span></span>
+                </a>
             </p>
         </div>
 

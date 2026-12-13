@@ -21,7 +21,7 @@ it('links the Laravel Daily video from the hero in a new tab', function () {
 
     expect($links->length)->toBe(1)
         ->and($links->item(0)->getAttribute('target'))->toBe('_blank')
-        ->and($links->item(0)->textContent)->toContain('Watch Laravel Daily try Oxidize');
+        ->and($links->item(0)->textContent)->toContain('Watch Povilas Korop try Oxidize on one endpoint');
 });
 
 it('has exactly one h1', function () {
