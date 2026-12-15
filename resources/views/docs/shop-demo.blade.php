@@ -40,7 +40,7 @@
 <x-docs.section id="start-the-shop" :title="$article['sections']['start-the-shop']">
     <p>Install Docker with Compose, then run these commands. On first startup, PHP creates and seeds the MySQL catalog with 50,000 products.</p>
     <x-docs.code label="Shell · Docker Compose" :code="$start" />
-    <ol class="list-decimal space-y-3 pl-5">
+    <ol>
         <li>Open <a href="http://localhost:8080">the local shop</a>. Sign in as <code>buyer@example.com</code> with <code>oxidize-demo</code>, then add a product to your cart.</li>
         <li>Open <a href="http://localhost:8080/search?q=Bolt">Rust search for Bolt</a>. The cart count follows you and net prices include the trade discount.</li>
         <li>Choose <strong>Ask for a quote</strong>. Open <a href="http://localhost:8025">Mailpit</a> to see the email sent by the PHP worker.</li>

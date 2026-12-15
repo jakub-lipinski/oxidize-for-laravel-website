@@ -87,8 +87,34 @@
         @apply text-oxide-deep underline decoration-oxide/35 underline-offset-4 hover:decoration-oxide-deep;
     }
 
+    /* Plain lists in prose. Lists with their own class (navigation, request map) keep their layout. */
+    .docs-prose :is(ul, ol):not([class]) {
+        @apply space-y-2 pl-5;
+    }
+
+    .docs-prose ul:not([class]) {
+        @apply list-disc;
+    }
+
+    .docs-prose ol:not([class]) {
+        @apply list-decimal;
+    }
+
+    .docs-prose :is(ul, ol):not([class]) > li {
+        @apply pl-1 marker:text-grey-400;
+    }
+
+    .docs-prose ol:not([class]) > li {
+        @apply marker:font-mono marker:text-[0.86em] marker:text-grey-500;
+    }
+
+    /*
+     * Inline-block keeps a flag like --force or a call like ->toArray() on one line: the whole
+     * snippet moves to the next line instead of splitting at a hyphen. Snippets longer than
+     * the line still wrap inside.
+     */
     .docs-prose :not(pre) > code {
-        @apply rounded-[3px] bg-grey-100 px-1.5 py-0.5 font-mono text-[0.86em] text-ink;
+        @apply inline-block max-w-full rounded-[3px] bg-grey-100 px-1.5 py-0.5 align-baseline font-mono text-[0.86em] leading-[1.45] text-ink;
     }
 
     .docs-code,
