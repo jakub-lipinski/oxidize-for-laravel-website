@@ -1,4 +1,4 @@
-<section aria-labelledby="cta-title" class="rule bg-surface">
+<section aria-labelledby="cta-title" class="rule bg-linear-to-b from-paper via-surface to-paper">
     <div class="grid grid-cols-12 items-center gap-x-6 gap-y-12 px-4 py-16 sm:px-8 sm:py-24 lg:px-12">
         <div class="col-span-12 lg:col-span-7">
             <h2 id="cta-title" class="headline-2">Connect PHP and Rust <span class="tone">on your first route.</span></h2>

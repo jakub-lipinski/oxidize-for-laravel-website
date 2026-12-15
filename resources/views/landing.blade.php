@@ -6,12 +6,12 @@
 <x-site :title="$title" :description="$description" :canonical="rtrim(config('app.url'), '/').'/'">
     <main id="main" tabindex="-1">
         <x-landing.hero />
-        <x-landing.code />
         <x-landing.how-it-works />
+        <x-landing.code />
+        <x-landing.formats />
         <x-landing.features />
         <x-landing.mentions />
-        <x-landing.formats />
-        <x-landing.cta />
         <x-landing.posts />
+        <x-landing.cta />
     </main>
 </x-site>
