@@ -24,6 +24,20 @@ it('links the Laravel Daily video from the hero in a new tab', function () {
         ->and($links->item(0)->textContent)->toContain('Watch Povilas Korop try Oxidize on one endpoint');
 });
 
+it('lists the mentions of Oxidize in new tabs', function () {
+    $response = $this->get('/');
+
+    $document = new DOMDocument;
+    $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+    $links = (new DOMXPath($document))->query('//section[@aria-labelledby="mentions-title"]//a');
+
+    expect($links->length)->toBe(2)
+        ->and($links->item(0)->getAttribute('href'))->toBe('https://www.youtube.com/watch?v=M9oJVDYPWeI')
+        ->and($links->item(1)->getAttribute('href'))->toStartWith('https://daily.dev/posts/')
+        ->and($links->item(0)->getAttribute('target'))->toBe('_blank')
+        ->and($links->item(1)->getAttribute('target'))->toBe('_blank');
+});
+
 it('has exactly one h1', function () {
     expect(substr_count($this->get('/')->getContent(), '<h1'))->toBe(1);
 });

@@ -9,6 +9,7 @@
         <x-landing.code />
         <x-landing.how-it-works />
         <x-landing.features />
+        <x-landing.mentions />
         <x-landing.formats />
         <x-landing.cta />
         <x-landing.posts />
