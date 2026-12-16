@@ -11,7 +11,7 @@
     <path d="M32 13 48.45 22.5V41.5L32 51 15.55 41.5V22.5ZM15.55 22.5 32 32 48.45 22.5M32 32V51" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
   <text x="144" y="91" font-family="Geist" font-weight="600" font-size="28" letter-spacing="-0.6" fill="#0E0E10">Oxidize <tspan font-weight="500" fill="#6F6B64">for Laravel</tspan></text>
-  <text x="1120" y="90" text-anchor="end" font-family="Geist Mono" font-size="15" fill="#57534D">Early preview / v0.1 in development</text>
+  <text x="1120" y="90" text-anchor="end" font-family="Geist Mono" font-size="15" fill="#57534D">v0.5.1 on crates.io and Packagist</text>
   <g font-family="Geist" font-weight="500" font-size="54" letter-spacing="-1.9">
     <text x="80" y="268" fill="#0E0E10">Oxidize for Laravel.</text>
     <text x="80" y="332" fill="#6F6B64">Run Laravel on PHP</text>
