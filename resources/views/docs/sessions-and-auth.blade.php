@@ -36,6 +36,18 @@
             .get("/account", account::show)
             .middleware(Authenticate::via::<PhpAuth<User>>());
         CODE;
+    $optional = <<<'CODE'
+        route
+            .get("/", home::show)
+            .middleware(Authenticate::via::<PhpAuth<User>>().optional());
+
+        pub async fn show(user: Option<Authenticated<User>>) -> String {
+            match user {
+                Some(Authenticated(user)) => format!("Hello, {}", user.name),
+                None => "Hello, guest".to_owned(),
+            }
+        }
+        CODE;
     $csrfDirective = '@'.'csrf';
     $form = <<<CODE
         <form method="POST" action="/search/42/quote">
@@ -63,9 +75,11 @@
 </x-docs.section>
 
 <x-docs.section id="authenticate" :title="$article['sections']['authenticate']">
-    <p>After registering <code>PhpAuthServiceProvider&lt;User&gt;</code>, add the guard to routes that require a PHP user. The handler can then take <code>Authenticated&lt;User&gt;</code>. The workshop search instead resolves the guard from the container so guests can browse too.</p>
+    <p>After registering <code>PhpAuthServiceProvider&lt;User&gt;</code>, add the guard to routes that require a PHP user. The handler can then take <code>Authenticated&lt;User&gt;</code>.</p>
     <x-docs.code label="Rust · Protected route" :code="$auth" />
     <p><code>PhpAuth</code> reads the PHP login and remember-me cookies and checks the session password fingerprint when present. Set <code>OXIDIZE_LOGIN_URL</code> to send unauthenticated browsers to the PHP sign-in page. API clients requesting JSON receive HTTP 401.</p>
+    <p>For a page guests can open too, chain <code>.optional()</code> and take <code>Option&lt;Authenticated&lt;User&gt;&gt;</code>. Guests get <code>None</code>, also with <code>OXIDIZE_LOGIN_URL</code> set. <code>.or::&lt;G&gt;()</code> tries another guard for the same user type when there is no PHP login.</p>
+    <x-docs.code label="Rust · Optional login" :code="$optional" />
 </x-docs.section>
 
 <x-docs.section id="csrf" :title="$article['sections']['csrf']">

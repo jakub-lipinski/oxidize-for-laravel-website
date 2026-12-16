@@ -101,6 +101,17 @@ it('documents the cache, rate limits, Sanctum tokens and shadow requests of v0.3
         ->assertSee('oxidize-cache-and-rate-limits');
 });
 
+it('documents Laravel Rust 0.4 support and optional logins of v0.6.0', function () {
+    $this->get('/docs/introduction')
+        ->assertOk()
+        ->assertSeeText('Laravel Rust 0.4.x');
+
+    $this->get('/docs/sessions-and-auth')
+        ->assertOk()
+        ->assertSee('.optional()')
+        ->assertSee('Option&lt;Authenticated&lt;User&gt;&gt;', false);
+});
+
 it('documents oxidize:deploy, oxidize:import and the install tables of v0.5.1', function () {
     $this->get('/docs/deployment')
         ->assertOk()
@@ -118,10 +129,6 @@ it('documents oxidize:deploy, oxidize:import and the install tables of v0.5.1', 
 });
 
 it('documents Laravel Rust 0.3 support of v0.5.0', function () {
-    $this->get('/docs/introduction')
-        ->assertOk()
-        ->assertSeeText('Laravel Rust 0.3.x');
-
     $this->get('/docs/routing')
         ->assertOk()
         ->assertSee('SERVER_IDLE_TIMEOUT')

@@ -27,7 +27,7 @@
     <dl class="docs-facts">
         <div><dt><code>OXIDIZE_SESSION_WRITES</code></dt><dd>Lets Rust change PHP sessions with <code>put</code>, <code>forget</code> and <code>flash</code>. Off by default.</dd></div>
         <div><dt><code>OXIDIZE_SESSION_FAIL_CLOSED</code></dt><dd>Answers 503 when the session store is unreachable, instead of treating the visitor as a guest.</dd></div>
-        <div><dt><code>OXIDIZE_LOGIN_URL</code></dt><dd>Sends guests of protected Rust routes to the PHP login page.</dd></div>
+        <div><dt><code>OXIDIZE_LOGIN_URL</code></dt><dd>Sends browsers that <code>Authenticate</code> turns away on Rust routes to the PHP login page.</dd></div>
         <div><dt><code>OXIDIZE_AUTHENTICATE_SESSION</code></dt><dd>Logs users out of Rust when their password changes, as PHP’s <code>AuthenticateSession</code> does. On by default.</dd></div>
         <div><dt><code>OXIDIZE_FRONT_DOOR</code></dt><dd>Front-door mode: unmatched requests go to the PHP app at this URL. <code>oxidize:dev</code> sets it.</dd></div>
         <div><dt><code>OXIDIZE_REDIS_HOST</code> and friends</dt><dd>Where the Rust process reaches PHP’s Redis or session files when that differs from the PHP process, for example in containers. Also <code>_PORT</code>, <code>_URL</code>, <code>_DB</code> and <code>OXIDIZE_SESSION_FILES</code>.</dd></div>
