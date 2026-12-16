@@ -4,7 +4,7 @@
     'canonical',
     'documentation' => false,
     'type' => 'website',
-    'image' => '/og.png',
+    'image' => '/og.png?v=0.5.1',
     'imageAlt' => 'Oxidize for Laravel. Run Laravel on PHP and Rust side by side.',
 ])
 
