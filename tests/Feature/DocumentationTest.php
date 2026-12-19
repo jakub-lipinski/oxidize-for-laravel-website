@@ -101,6 +101,12 @@ it('documents the cache, rate limits, Sanctum tokens and shadow requests of v0.3
         ->assertSee('oxidize-cache-and-rate-limits');
 });
 
+it('documents the Sanctum guard token of v0.6.1', function () {
+    $this->get('/docs/sessions-and-auth')
+        ->assertOk()
+        ->assertSeeText('use what the guard authenticated the request with');
+});
+
 it('documents Laravel Rust 0.4 support and optional logins of v0.6.0', function () {
     $this->get('/docs/introduction')
         ->assertOk()
