@@ -46,7 +46,7 @@ it('opens documentation in the same tab and release notes in a new tab', functio
     $response = $this->get('/');
 
     $response->assertOk()
-        ->assertSeeText('v0.6.0')
+        ->assertSeeText('v0.6.1')
         ->assertSeeText('Skills for coding assistants')
         ->assertSeeText('@csrf')
         ->assertDontSee('csrf_field')
