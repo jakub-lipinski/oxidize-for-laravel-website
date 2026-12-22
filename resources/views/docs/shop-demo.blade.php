@@ -12,11 +12,12 @@
         'login' => ['Sign in', 'POST /login', 'Laravel PHP', 'PHP signs the buyer in and sets the session cookie. Add a product to the cart on the PHP side.', 'Browser → Caddy → PHP', $source.'/shop-php/routes/web.php'],
         'search' => ['Search for Bolt', 'GET /search?q=Bolt', 'Laravel Rust', 'Rust finds the signed-in buyer through PhpAuth and reads the cart through PhpSession. It queries the same MySQL catalog and applies the trade account’s 15% discount to net prices.', 'Browser → Caddy → Rust → MySQL', $source.'/shop-rust/src/http/handlers/search.rs'],
         'quote' => ['Request a quote', 'POST /search/{id}/quote', 'Rust → PHP', 'Rust verifies the PHP CSRF token and queues catalog.quote in Redis. A PHP worker handles the message and sends the quote email to Mailpit.', 'Browser → Caddy → Rust → Redis → PHP worker → Mailpit', $source.'/shop-php/app/Messages/SendQuote.php'],
+        'assistant' => ['Ask the assistant', 'POST /assistant/rust', 'Laravel Rust', 'Rust loads the conversation laravel/ai stored in PHP, searches the catalog with the buyer’s prices and streams the answer. It saves the turn in PHP’s format, so PHP can answer the next question.', 'Browser → Caddy → Rust → model and MySQL', $source.'/shop-rust/src/http/handlers/assistant.rs'],
     ];
 @endphp
 
 <x-docs.section id="request-walkthrough" :title="$article['sections']['request-walkthrough']">
-    <p>Try the <a href="{{ route('demo') }}">live PHP and Rust search comparison</a>, then follow how the bundled shop handles login, search, and quotes.</p>
+    <p>Try the <a href="{{ route('demo') }}">live PHP and Rust search comparison</a>, then follow how the bundled shop handles login, search, quotes and an AI chat.</p>
     <div class="docs-trace">
         <div role="tablist" aria-label="Shop request steps" data-tabs class="flex border-b border-hairline bg-grey-50">
             @foreach ($steps as $key => [$name])
@@ -44,6 +45,7 @@
         <li>Open <a href="http://localhost:8080">the local shop</a>. Sign in as <code>buyer@example.com</code> with <code>oxidize-demo</code>, then add a product to your cart.</li>
         <li>Open <a href="http://localhost:8080/search?q=Bolt">Rust search for Bolt</a>. The cart count follows you and net prices include the trade discount.</li>
         <li>Choose <strong>Ask for a quote</strong>. Open <a href="http://localhost:8025">Mailpit</a> to see the email sent by the PHP worker.</li>
+        <li>Open <strong>Assistant</strong> and ask “Do you have bolts?”. Then choose <strong>Rust</strong> under the conversation and ask “Which one is the cheapest?”. The demo’s model is a small stand-in, so it needs no API key.</li>
     </ol>
     <p>For the retail view, sign in as <code>retail@example.com</code> with the same demo password. If port 8080 is busy, start with <code>SHOP_PORT=18082 docker compose up</code> and use port 18082.</p>
 </x-docs.section>
@@ -51,5 +53,5 @@
 <x-docs.section id="compare-responses" :title="$article['sections']['compare-responses']">
     <p>The PHP and Rust endpoints return the same catalog results for a guest. With the local stack running, use curl and jq to compare the JSON values. jq prints true when they match.</p>
     <x-docs.code label="Shell · Guest search" :code="$compare" />
-    <p>The <a href="{{ $source }}/README.md#benchmark">benchmark guide</a> includes the measured results, hardware, and commands for reproducing them.</p>
+    <p>The <a href="{{ $source }}/README.md#search-benchmark">benchmark guide</a> includes the measured results, hardware, and commands for reproducing them.</p>
 </x-docs.section>

@@ -34,4 +34,4 @@
 
 <p>Oxidize also ships skills for Claude Code, Codex and Cursor, so your coding assistant knows which app owns the schema and the sessions.</p>
 
-<p>It’s MIT licensed and isn’t an official Laravel project. Version {{ ltrim(config('oxidize.version'), 'v') }} supports Laravel Rust 0.4. If you try it, <a href="mailto:kontakt@lipinskijakub.pl">tell me</a> which route you moved first.</p>
+<p>It’s MIT licensed and isn’t an official Laravel project. Version {{ ltrim(config('oxidize.version'), 'v') }} supports Laravel Rust 0.5. If you try it, <a href="mailto:kontakt@lipinskijakub.pl">tell me</a> which route you moved first.</p>

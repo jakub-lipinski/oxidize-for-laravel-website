@@ -58,5 +58,5 @@
 
 <x-docs.section id="limits" :title="$article['sections']['limits']">
     <p>Only the <code>database</code> and <code>redis</code> stores can be shared. An entry holding a PHP object, such as an Eloquent model or a collection, can’t become a Rust type: cache <code>->toArray()</code> for entries both apps use, or read the raw value with <code>get_value</code>.</p>
-    <p>Laravel Rust’s own <code>Throttle</code> counts with a different algorithm in the Rust cache, and PHP’s <code>throttleWithRedis()</code> counts differently too, so neither shares a limit. Both apps must see the same client IP, so trust the same proxies in both.</p>
+    <p>Laravel Rust’s own <code>Throttle</code> counts with a different algorithm in the Rust cache, and PHP’s <code>throttleWithRedis()</code> counts differently too, so neither shares a limit. Both apps must see the same client IP, so trust the same proxies in both. <code>PhpThrottle</code> counts each IPv6 address on its own, as PHP does. Since Laravel Rust 0.5, its own <code>Throttle</code> counts a whole <code>/64</code> network as one client.</p>
 </x-docs.section>

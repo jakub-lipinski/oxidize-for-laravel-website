@@ -22,7 +22,7 @@
 <x-docs.section id="run-doctor" :title="$article['sections']['run-doctor']">
     <p>Run the doctor in the PHP app while both apps are running. <code>oxidize:dev</code> is enough:</p>
     <x-docs.code label="PHP app · Shell" :code="$run" />
-    <p>It checks the PHP app, the Rust toolchain and provider, whether the manifest is current, the shared database, a real session round trip (PHP writes a session and Rust reads it back), the auth bridge, the queue bridge, the proxy (a request to <code>/_oxidize/probe</code> through the public URL must reach Rust), and that the PHP and Rust versions match. Each failure comes with the exact fix:</p>
+    <p>It checks the PHP app, the Rust toolchain and provider, whether the manifest is current, the shared database, a real session round trip (PHP writes a session and Rust reads it back), the auth bridge, the cache store and prefix, the queue bridge, the AI conversation tables when PHP has <code>laravel/ai</code>, the proxy (a request to <code>/_oxidize/probe</code> through the public URL must reach Rust), and that the PHP and Rust versions match. Each failure comes with the exact fix:</p>
     <x-docs.code label="Report excerpt" :code="$report" />
     <p>Without <code>--rust-url</code>, the doctor uses <code>SERVER_PORT</code> from <code>rust/.env</code>. Without <code>--url</code>, it uses <code>APP_URL</code>. <code>--local</code> skips the checks that need the running apps.</p>
 </x-docs.section>

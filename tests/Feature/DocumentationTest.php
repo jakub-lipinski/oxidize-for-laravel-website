@@ -107,11 +107,35 @@ it('documents the Sanctum guard token of v0.6.1', function () {
         ->assertSeeText('use what the guard authenticated the request with');
 });
 
-it('documents Laravel Rust 0.4 support and optional logins of v0.6.0', function () {
+it('documents Laravel Rust 0.5, AI conversations, translations and Laravel Cloud of v0.7.0', function () {
     $this->get('/docs/introduction')
         ->assertOk()
-        ->assertSeeText('Laravel Rust 0.4.x');
+        ->assertSeeText('Laravel Rust 0.5.x');
 
+    $this->get('/docs/ai-conversations')
+        ->assertOk()
+        ->assertSee('Inject&lt;PhpConversations&gt;', false)
+        ->assertSee('OXIDIZE_AI_WRITES=true');
+
+    $this->get('/docs/translations')
+        ->assertOk()
+        ->assertSee('php artisan oxidize:lang');
+
+    $this->get('/docs/laravel-cloud')
+        ->assertOk()
+        ->assertSee('OXIDIZE_MANIFEST=oxidize.production.json')
+        ->assertSee('${REDIS_URL}');
+
+    $this->get('/docs/coding-assistants')
+        ->assertOk()
+        ->assertSee('oxidize-ai');
+
+    $this->getJson('/docs/search?q=laravel%20cloud')
+        ->assertOk()
+        ->assertJsonPath('results.0.page', 'Laravel Cloud');
+});
+
+it('documents optional logins of v0.6.0', function () {
     $this->get('/docs/sessions-and-auth')
         ->assertOk()
         ->assertSee('.optional()')

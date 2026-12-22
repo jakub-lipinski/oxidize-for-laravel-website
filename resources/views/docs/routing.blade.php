@@ -17,7 +17,6 @@
             try_files $uri $uri/ /index.php?$query_string;
         }
         CODE;
-    $source = config('oxidize.repo').'/blob/'.config('oxidize.version');
 @endphp
 
 <x-docs.section id="generate" :title="$article['sections']['generate']">
@@ -50,5 +49,5 @@
 <x-docs.section id="public-origin" :title="$article['sections']['public-origin']">
     <p>Give both apps the same public <code>APP_URL</code>. Preserve the host, path, query string, method, and cookies at the proxy, as the generated rules do. Configure your apps to trust the proxy addresses that supply forwarded headers.</p>
     <p>Keep personalized responses out of shared caches. The demo uses <code>Cache-Control: private, no-store</code> for search results because both prices and cart counts depend on the session.</p>
-    <p><strong>Laravel Cloud: verify before you rely on it.</strong> Cloud documents a domain per application and doesn’t describe splitting one domain between two Cloud apps by path. Give each app its own Cloud origin and put an edge proxy you control in front, using the generated rules with the two origins as upstreams. See the <a href="{{ $source }}/docs/level-3-production.md#laravel-cloud">deployment notes</a>.</p>
+    <p>Laravel Cloud gives each application its own domain and doesn’t split one domain by path. A Cloudflare Worker in front of both does the same job. See <a href="{{ route('docs.show', 'laravel-cloud') }}">Laravel Cloud</a>.</p>
 </x-docs.section>

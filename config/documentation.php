@@ -34,7 +34,7 @@ return [
         ],
         'shop-demo' => [
             'title' => 'Workshop shop',
-            'description' => 'Follow a PHP login, Rust product search, and a quote email sent by a PHP worker.',
+            'description' => 'Follow a PHP login, a Rust product search, a quote email sent by a PHP worker, and a chat both apps answer.',
             'sections' => [
                 'request-walkthrough' => 'Request walkthrough',
                 'start-the-shop' => 'Run the shop locally',
@@ -94,6 +94,26 @@ return [
                 'migrations' => 'Keep migration history separate',
             ],
         ],
+        'ai-conversations' => [
+            'title' => 'AI conversations',
+            'description' => 'Stream AI answers from Rust in the conversations your PHP app stores with laravel/ai.',
+            'sections' => [
+                'open-chats' => 'Why move a chat to Rust',
+                'continue' => 'Continue a PHP conversation',
+                'record' => 'Store Rust’s answers for PHP',
+                'tables' => 'Who owns the tables',
+                'tools-and-streams' => 'Tools, streams and attachments',
+            ],
+        ],
+        'translations' => [
+            'title' => 'Translations',
+            'description' => 'Copy the PHP app’s translations into the format Laravel Rust reads, plural forms included.',
+            'sections' => [
+                'copy' => 'Copy the translations',
+                'keys' => 'How lines are converted',
+                'locale' => 'Use the visitor’s language',
+            ],
+        ],
     ],
     'Level 3: Production' => [
         'shadow-requests' => [
@@ -124,6 +144,17 @@ return [
                 'deploy' => 'Deploy',
                 'monitoring' => 'Monitoring',
                 'security' => 'Security',
+            ],
+        ],
+        'laravel-cloud' => [
+            'title' => 'Laravel Cloud',
+            'description' => 'Run the two apps as two Cloud applications, with a Cloudflare Worker that sends the Rust paths to Rust.',
+            'sections' => [
+                'two-applications' => 'Two applications',
+                'manifest' => 'Commit the manifest',
+                'rust-environment' => 'Set up the Rust environment',
+                'worker' => 'Split the paths with a Worker',
+                'limits' => 'What to watch for',
             ],
         ],
         'diagnostics' => [
