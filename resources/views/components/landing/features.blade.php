@@ -12,9 +12,11 @@
             ['Auth and CSRF', 'Rust recognizes users logged in through PHP, their remember-me cookies, Sanctum tokens and PHP form tokens.', 'PhpAuth, PhpSanctum, PhpCsrf'],
             ['Cache, locks and rate limits', 'Both apps use the same cache keys, take the same locks and count requests against the same throttle limits.', 'PhpCache, PhpThrottle'],
             ['Queue bridge', 'Dispatch a job from Rust and handle it in PHP, or the other way around, including the jobs your PHP app already has.', 'oxidize:jobs'],
+            ['AI conversations', 'Stream an answer from Rust in a chat that started in PHP, and go on in PHP afterwards.', 'PhpConversations'],
         ],
-        'Models and deployment' => [
+        'Migration and deployment' => [
             ['Model import', 'Generate typed Rust models from your existing schema.', 'oxidize:import'],
+            ['Translations', 'Copy your PHP language files to Rust, with plural forms and validation messages.', 'oxidize:lang'],
             ['Shadow requests', 'Copy a PHP route’s GET requests to Rust and list the routes whose answers differ.', 'oxidize:shadow'],
             ['Production configs', 'Build the Rust app and write its Supervisor and systemd configs, plus Nginx, Caddy or Traefik rules.', 'oxidize:deploy, oxidize:proxy'],
             ['Doctor with fixes', 'Checks keys, sessions, auth, queues and proxy routing, and tells you how to fix failures.', 'oxidize:doctor'],
