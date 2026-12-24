@@ -1,0 +1,81 @@
+/*
+ * Square scrollbars on the page's own ground. Chrome, Edge, Opera and Safari draw the full version.
+ * Firefox has no ::-webkit-scrollbar, so it gets the standard properties. Those would switch off the
+ * full version elsewhere, hence the @supports. Phones and forced colours keep the system's scrollbar.
+ */
+@layer base {
+    :root {
+        --scroll-thumb: var(--color-oxide);
+        --scroll-thumb-on: var(--color-oxide-deep);
+        --scroll-track: var(--color-day);
+    }
+
+    @media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
+        /* Keeps the page in place when a dialog stops it from scrolling. */
+        html {
+            scrollbar-gutter: stable;
+        }
+
+        /* Safari doesn't keep the gutter for a styled scrollbar. */
+        @supports (font: -apple-system-body) {
+            html {
+                scrollbar-gutter: auto;
+            }
+
+            html:has(:is(.menu, .player)[open]) {
+                padding-right: 14px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        /* The page's own. Chrome takes it from the body when both have one. */
+        :is(html, body)::-webkit-scrollbar {
+            width: 14px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--scroll-track);
+        }
+
+        :is(html, body)::-webkit-scrollbar-track {
+            border-left: 1px solid var(--color-grey-300);
+        }
+
+        /* The transparent border is part of the thumb, so it stays easy to grab. */
+        ::-webkit-scrollbar-thumb {
+            min-height: 3rem;
+            min-width: 3rem;
+            border: 3px solid transparent;
+            background: var(--scroll-thumb) padding-box;
+        }
+
+        :is(html, body)::-webkit-scrollbar-thumb {
+            border-width: 4px;
+            border-left-width: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover,
+        ::-webkit-scrollbar-thumb:active {
+            background-color: var(--scroll-thumb-on);
+        }
+
+        ::-webkit-scrollbar-button,
+        ::-webkit-scrollbar-corner {
+            display: none;
+        }
+
+        @supports not selector(::-webkit-scrollbar) {
+            * {
+                scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+            }
+
+            :not(html) {
+                scrollbar-width: thin;
+            }
+        }
+    }
+}

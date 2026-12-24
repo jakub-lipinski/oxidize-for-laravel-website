@@ -2,6 +2,7 @@
 @import './site.css';
 @import './demo.css';
 @import './docs.css';
+@import './scrollbar.css';
 
 @source '../../storage/framework/views/*.php';
 
