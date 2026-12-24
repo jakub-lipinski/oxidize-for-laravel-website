@@ -1,0 +1,626 @@
+/* The frame, the two grounds and the parts every page is made of. */
+
+/* The pictures of dots.js. Each lies in its own box and moves with the page. */
+[data-dots] > canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+canvas ~ .bar-fallback {
+    visibility: hidden;
+}
+
+/* Everything on night ground reads the same tokens with the light the other way around. */
+.night {
+    --color-ink: #fbf1e8;
+    --color-paper: var(--color-night);
+    --color-surface: #272025;
+    --color-hairline: rgb(251 241 232 / 0.14);
+    --color-grey-50: #352c33;
+    --color-grey-300: rgb(251 241 232 / 0.24);
+    --color-grey-400: #8b8079;
+    --color-grey-500: #c6bbb2;
+    --color-grey-600: #cfc3b9;
+    --color-grey-700: #ded3c9;
+    --color-grey-800: #ece2d8;
+    --color-oxide: var(--color-orange);
+    --color-oxide-deep: var(--color-amber);
+    --color-php-ink: var(--color-lavender);
+    --color-rust-ink: var(--color-orange);
+    background: var(--color-night);
+    color: var(--color-ink);
+    color-scheme: dark;
+}
+
+.day {
+    --color-php-ink: var(--color-indigo);
+    --color-rust-ink: var(--color-rust);
+    --color-hairline: rgb(30 26 22 / 0.16);
+    background: var(--color-day);
+}
+
+/* The parts of a page overlap by a pixel, or a zoomed browser shows a line between them. */
+[data-ground] {
+    margin-top: -1px;
+}
+
+/* A dark part is a little lighter in the middle, and ends in the shade it starts with. */
+.night[data-ground] {
+    background: linear-gradient(var(--color-night), #171216, var(--color-night));
+}
+
+/* Where day meets night it carries the night's last dots, so the edge is part of the page. */
+.day[data-ground] {
+    --edge-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%230b080a'%3E%3Cpattern id='a' width='6' height='50' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 47h6v3H0z'/%3E%3Ccircle cx='3' cy='45' r='4.35'/%3E%3Ccircle cx='3' cy='39' r='3.75'/%3E%3Ccircle cx='3' cy='33' r='3.25'/%3E%3Ccircle cx='3' cy='27' r='2.75'/%3E%3Ccircle cx='3' cy='21' r='2.25'/%3E%3Ccircle cx='3' cy='15' r='1.75'/%3E%3Ccircle cx='3' cy='9' r='1.25'/%3E%3Ccircle cx='3' cy='3' r='0.8'/%3E%3C/pattern%3E%3Cpath d='M0 0h9999v50H0z' fill='url(%23a)'/%3E%3C/svg%3E");
+    background:
+        var(--edge-top, none) top / 100% 50px no-repeat,
+        var(--edge-bottom) bottom / 100% 50px no-repeat,
+        linear-gradient(var(--color-day), var(--color-day)) center / 100% calc(100% - 4px) no-repeat;
+}
+
+.night + .day[data-ground] {
+    --edge-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%230b080a'%3E%3Cpattern id='a' width='6' height='50' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 0h6v3H0z'/%3E%3Ccircle cx='3' cy='5' r='4.35'/%3E%3Ccircle cx='3' cy='11' r='3.75'/%3E%3Ccircle cx='3' cy='17' r='3.25'/%3E%3Ccircle cx='3' cy='23' r='2.75'/%3E%3Ccircle cx='3' cy='29' r='2.25'/%3E%3Ccircle cx='3' cy='35' r='1.75'/%3E%3Ccircle cx='3' cy='41' r='1.25'/%3E%3Ccircle cx='3' cy='47' r='0.8'/%3E%3C/pattern%3E%3Cpath d='M0 0h9999v50H0z' fill='url(%23a)'/%3E%3C/svg%3E");
+}
+
+/* The player only borrows the night colours. What is around it stays see-through. */
+.player.night {
+    background: none;
+}
+
+@layer components {
+    /* The frame. Its side lines run down the whole page and only show where there's room beside them.
+       What's inside is divided by lines, with a plus at the corners of its parts and cells. */
+    .wrap {
+        --gutter: 1.25rem;
+        @apply mx-auto w-full max-w-(--frame,72rem) border-hairline px-(--gutter) sm:[--gutter:2rem] min-[75rem]:border-x;
+    }
+
+    /* From one side line to the other. */
+    .bleed,
+    .part {
+        margin-inline: calc(-1 * var(--gutter));
+    }
+
+    .part {
+        @apply relative border-t border-hairline px-(--gutter);
+        padding-block: clamp(4rem, 7vw, 5.5rem);
+    }
+
+    .part:last-child:not(footer) {
+        @apply border-b;
+    }
+
+    .cell {
+        @apply relative min-w-0 px-(--gutter) py-8;
+    }
+
+    @media (width >= 75rem) {
+        .part::after,
+        .cell::after {
+            content: '';
+            @apply pointer-events-none absolute -inset-[5px] bg-grey-400;
+            --plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M4 0h1v9H4zM0 4h9v1H0z'/%3E%3C/svg%3E") no-repeat;
+            mask: var(--plus) 0 0, var(--plus) 100% 0, var(--plus) 0 100%, var(--plus) 100% 100%;
+        }
+
+        /* The page ends under it. */
+        footer.part::after {
+            @apply bottom-auto h-[9px];
+        }
+    }
+
+    /*
+     * The top bar's ground changes with the section. The first line of the page sits 3px under the bar, with
+     * room for its pluses, so the bar has 3px more on top. They scroll away, and it sticks at an even 64px.
+     */
+    .bar {
+        @apply sticky -top-[3px] z-40 transition-[background-color,box-shadow] duration-300;
+    }
+
+    .bar > .wrap {
+        @apply pt-[3px];
+    }
+
+    .bar[data-stuck] {
+        box-shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 13%, transparent);
+    }
+
+    /* Leaves a strip free at both ends, where night turns into day. */
+    .zone {
+        padding-block: clamp(3.5rem, 6vw, 5rem);
+    }
+
+    .display {
+        @apply font-medium text-balance;
+        font-size: clamp(2.375rem, 1.6rem + 2.6vw, 3.75rem);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+    }
+
+    .title {
+        @apply font-medium text-balance;
+        font-size: clamp(1.875rem, 1.35rem + 1.7vw, 2.875rem);
+        line-height: 1.1;
+        letter-spacing: -0.036em;
+    }
+
+    .lead {
+        @apply max-w-[36rem] text-[17px] leading-[1.65] text-pretty text-grey-600 sm:text-lg sm:leading-[1.65];
+    }
+
+    .in-php {
+        color: var(--color-php-ink);
+    }
+
+    .in-rust {
+        color: var(--color-rust-ink);
+    }
+
+    .btn {
+        @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-control border border-transparent px-6 text-base font-medium whitespace-nowrap transition-colors duration-150;
+        background: var(--color-ink);
+        color: var(--color-paper);
+    }
+
+    .btn:hover {
+        border-color: var(--color-orange);
+        background: var(--color-orange);
+        color: #100c0b;
+    }
+
+    /* Links that lead on. */
+    a.btn:not(.btn-small)::after {
+        content: '›' / '';
+        @apply ml-2.5 font-mono text-lg leading-none;
+    }
+
+    .btn-quiet {
+        background: transparent;
+        color: var(--color-ink);
+    }
+
+    .btn-quiet:not(:hover) {
+        border-color: var(--color-grey-400);
+    }
+
+    .btn-small {
+        @apply min-h-11 px-5 text-sm;
+    }
+
+    /* The setup commands. The program is quiet, what you ask of it is bright. */
+    .install {
+        @apply w-full overflow-hidden rounded-box bg-surface py-2.5 text-left;
+    }
+
+    .install-line {
+        @apply flex w-full cursor-pointer items-baseline gap-2.5 px-4 py-3 text-left font-mono text-xs leading-5 text-grey-600 transition-colors hover:bg-grey-50 sm:gap-3 sm:px-5 sm:text-sm sm:leading-5;
+    }
+
+    .install-line:focus-visible {
+        outline-offset: -2px;
+    }
+
+    .install-icon {
+        @apply size-4 shrink-0 self-center text-grey-600 transition-colors;
+    }
+
+    .install-line:hover .install-icon {
+        color: var(--color-ink);
+    }
+
+    /* As wide as the copy icon, so the line keeps its shape. */
+    .install-line .install-done,
+    .install-line[data-copied] .install-icon {
+        display: none;
+    }
+
+    .install-line[data-copied] .install-done {
+        display: block;
+        color: var(--color-oxide-deep);
+    }
+
+    .link {
+        @apply underline decoration-grey-400 decoration-1 underline-offset-[5px] transition-colors hover:text-oxide-deep hover:decoration-current;
+    }
+
+    /* A window belongs to one runtime and has its colour. Shell and proxy configs stay neutral. */
+    .window {
+        @apply min-w-0 overflow-hidden rounded-box text-white;
+        background: var(--color-night);
+    }
+
+    .window-php {
+        background: var(--color-indigo);
+    }
+
+    .window-rust {
+        background: var(--color-rust);
+    }
+
+    /* A chat in the demo shop. Its switch picks the app behind the last answer. */
+    .chat {
+        @apply flex flex-col justify-between bg-surface;
+        --color-rust-ink: #ff9150; /* the panel is lighter than the night around it */
+    }
+
+    .chat-question {
+        @apply max-w-[85%] justify-self-end bg-ink px-4.5 py-3 text-paper;
+    }
+
+    .chat-name {
+        @apply mb-1.5 text-[15px] leading-5 font-semibold transition-colors duration-300;
+    }
+
+    .chat-answer {
+        @apply w-fit max-w-[25rem] px-4.5 py-3 text-white transition-colors duration-300;
+    }
+
+    [data-chat-last='php'] {
+        --from: var(--color-indigo);
+        --from-ink: var(--color-php-ink);
+    }
+
+    [data-chat-last='rust'] {
+        --from: var(--color-rust);
+        --from-ink: var(--color-rust-ink);
+    }
+
+    [data-chat-name] {
+        color: var(--from-ink);
+    }
+
+    [data-chat-answer] {
+        background: var(--from);
+    }
+
+    [data-chat-answer] > span {
+        animation: chat-word 260ms both;
+    }
+
+    @keyframes chat-word {
+        from {
+            opacity: 0;
+        }
+    }
+
+    .chat-switch {
+        @apply relative grid grid-cols-2 rounded-control bg-paper p-1;
+    }
+
+    .chat-switch::before {
+        content: '';
+        @apply absolute inset-y-1 left-1 rounded-control bg-indigo;
+        width: calc(50% - 0.25rem);
+        transition: transform 420ms var(--ease-out-quart), background-color 420ms;
+    }
+
+    .chat-switch:has(> :last-child[aria-pressed='true'])::before {
+        background: var(--color-rust);
+        transform: translateX(100%);
+    }
+
+    .chat-switch > button {
+        @apply relative min-h-11 cursor-pointer rounded-control px-5 text-[15px] font-medium text-grey-600 transition-colors hover:text-ink aria-pressed:text-white;
+    }
+
+    /* 2,000 dots, one for each chat. The lit ones come in once the picture is on screen: PHP answers
+       a worker's worth of chats at a time, Rust all of them together. */
+    .chats {
+        @apply w-full overflow-visible;
+        fill: none;
+        stroke: var(--color-grey-300);
+        stroke-width: 0.5;
+        stroke-linecap: round;
+        stroke-dasharray: 0 1;
+    }
+
+    .chats > :last-child {
+        stroke: var(--color-php-ink);
+        stroke-width: 0.66;
+        clip-path: inset(-1px var(--open) -1px -1px);
+        transition: clip-path 3200ms steps(8);
+    }
+
+    .chats-rust > :last-child {
+        stroke: var(--color-rust-ink);
+        transition: clip-path 900ms var(--ease-out-quart);
+    }
+
+    .chats[data-waiting] > :last-child {
+        clip-path: inset(-1px 100% -1px -1px);
+    }
+
+    /* A row of an answer. The price that differs is marked in both apps. */
+    .answer {
+        @apply flex min-h-13 items-center justify-between gap-4;
+    }
+
+    .answer-differs {
+        @apply font-semibold;
+    }
+
+    .answer-differs > dd {
+        @apply -mr-3 bg-day px-3 py-1.5 text-night;
+    }
+
+    .tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tabs {
+        @apply relative flex overflow-x-auto border-y border-hairline [scrollbar-width:none] motion-safe:scroll-smooth;
+    }
+
+    .tabs > button,
+    .tabs-on > span {
+        @apply flex min-h-11 shrink-0 items-center border-r border-hairline px-5 text-[15px] font-medium whitespace-nowrap sm:min-h-13 sm:px-8;
+    }
+
+    .tabs > button {
+        @apply cursor-pointer text-grey-600 transition-colors hover:text-ink;
+    }
+
+    .tabs > button:focus-visible {
+        outline-offset: -4px;
+    }
+
+    /* The same labels, white on black, cut to the selected tab. The cut travels, so each letter changes
+       colour exactly where its edge passes. app.js measures where the tab is. */
+    .tabs-on {
+        @apply pointer-events-none absolute inset-y-0 left-0 flex w-max bg-night text-white;
+        clip-path: inset(0 calc(100% - var(--tab-left, 0px) - var(--tab-width, 0px)) 0 var(--tab-left, 0px));
+        transition: clip-path 420ms var(--ease-out-quart);
+    }
+
+    /* Route switches: off is PHP, on is Rust. */
+    .route {
+        @apply flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 border-b border-hairline text-left font-mono text-[15px];
+    }
+
+    .route-state {
+        @apply flex items-center gap-3 font-sans text-sm font-medium;
+        color: var(--color-php-ink);
+    }
+
+    .route-track {
+        @apply relative h-7 w-12 transition-colors duration-300;
+        background: var(--color-indigo);
+    }
+
+    .route-track::after {
+        content: '';
+        @apply absolute top-1 left-1 size-5 bg-white transition-transform duration-300 ease-out-quart;
+    }
+
+    .route[aria-checked='true'] .route-state {
+        color: var(--color-rust-ink);
+    }
+
+    .route[aria-checked='true'] .route-track {
+        background: var(--color-rust);
+    }
+
+    .route[aria-checked='true'] .route-track::after {
+        transform: translateX(1.25rem);
+    }
+
+    /* The small-screen menu slides in from the right. Its dotted edge hangs outside the box.
+       Closed, it is hidden with `visibility`, because Safari doesn't animate a dialog's `display`. */
+    .menu {
+        @apply invisible fixed inset-y-0 right-0 left-auto z-50 m-0 flex h-dvh max-h-none max-w-none flex-col overflow-visible text-ink outline-none;
+        width: min(24rem, 100vw - 3.5rem);
+        /* Rows shrink on short phones, so the whole menu fits without scrolling. */
+        --row: clamp(2.5rem, 7dvh, 3.25rem);
+        box-shadow: 0 0 0 100vmax rgb(11 8 10 / 0);
+        transform: translateX(calc(100% + 40px));
+        transition: transform 240ms ease-in, box-shadow 240ms, visibility 240ms;
+    }
+
+    .menu[open] {
+        @apply visible;
+        box-shadow: 0 0 0 100vmax rgb(11 8 10 / 0.7);
+        transform: translateX(var(--drag, 0));
+        transition: transform 380ms var(--ease-out-quart), box-shadow 380ms;
+    }
+
+    .menu[data-dragging] {
+        transition: none;
+    }
+
+    .menu::backdrop {
+        background: none;
+    }
+
+    /* On the list as well: a scroller doesn't take this from its parent. */
+    .menu,
+    .menu-body {
+        touch-action: pan-y;
+    }
+
+    /* The list trails the panel a little on the way in. */
+    .menu-body {
+        transform: translateX(2.5rem);
+    }
+
+    .menu[open] .menu-body {
+        transform: none;
+        transition: transform 560ms var(--ease-out-quart);
+    }
+
+    .menu-edge {
+        /* Reaches into the panel, or a zoomed browser shows a line between the two. */
+        @apply pointer-events-none absolute inset-y-0 h-full;
+        right: calc(100% - 4px);
+        width: 44px;
+        fill: var(--color-day);
+    }
+
+    .menu-bar {
+        height: clamp(3.25rem, 10dvh, 5rem);
+    }
+
+    .menu-links a,
+    .menu-level summary,
+    .menu-level li a {
+        @apply flex items-center transition-colors hover:text-rust;
+        min-height: var(--row);
+    }
+
+    .menu-links a,
+    .menu-level[open] summary {
+        @apply text-2xl font-semibold tracking-[-0.035em] aria-current:text-rust;
+    }
+
+    .menu-heading {
+        @apply border-b border-grey-300 pb-2 text-[15px] text-grey-600;
+        margin-top: clamp(0.25rem, 6dvh - 1.75rem, 1.75rem);
+    }
+
+    .menu-level {
+        @apply border-b border-grey-300;
+    }
+
+    .menu-level summary {
+        @apply cursor-pointer list-none justify-between text-[17px] font-medium [&::-webkit-details-marker]:hidden;
+    }
+
+    .menu-level[open] {
+        @apply border-0;
+    }
+
+    .menu-level[open] summary {
+        @apply flex-row-reverse justify-end gap-2;
+    }
+
+    .menu-level[open] summary svg {
+        @apply -ml-1 rotate-180;
+    }
+
+    .menu-level li a {
+        @apply text-[17px] text-grey-700 aria-current:font-medium aria-current:text-rust;
+    }
+
+    .menu-body:has(.menu-level[open]) :is(.menu-links, .menu-heading, .menu-level:not([open])) {
+        display: none;
+    }
+
+    .menu-level[open] > * {
+        animation: menu-step 320ms var(--ease-out-quart);
+    }
+
+    @keyframes menu-step {
+        from {
+            opacity: 0;
+            transform: translateX(1.5rem);
+        }
+    }
+
+    /* The film player. The bar sits under the picture, so it never covers it. */
+    .player {
+        @apply m-auto max-w-none overflow-visible overscroll-contain bg-transparent;
+        width: min(72rem, 100vw - 2rem, (100dvh - 11rem) * 16 / 9);
+        opacity: 0;
+        transform: scale(0.98);
+        transition: opacity 180ms, transform 180ms var(--ease-out-quart), display 180ms allow-discrete, overlay 180ms allow-discrete;
+    }
+
+    .player[open] {
+        opacity: 1;
+        transform: none;
+    }
+
+    @starting-style {
+        .player[open] {
+            opacity: 0;
+            transform: scale(0.98);
+        }
+    }
+
+    .player::backdrop {
+        background: rgb(11 8 10 / 0.94);
+    }
+
+    .player-screen {
+        @apply flex flex-col overflow-hidden rounded-box bg-surface;
+        box-shadow: 0 0 0 1px var(--color-hairline);
+    }
+
+    .player-screen:fullscreen {
+        @apply h-full rounded-none bg-paper;
+    }
+
+    .player-button {
+        @apply grid size-11 shrink-0 cursor-pointer place-items-center rounded-control transition-colors hover:bg-ink/10;
+    }
+
+    .player-button:focus-visible {
+        border-radius: var(--radius-control);
+        outline-offset: -2px;
+    }
+
+    .player-button svg {
+        @apply size-5;
+    }
+
+    .player:not([data-playing]) [data-icon='pause'],
+    .player[data-playing] [data-icon='play'],
+    [data-player-mute][aria-pressed='true'] [data-icon='sound'],
+    [data-player-mute][aria-pressed='false'] [data-icon='muted'] {
+        display: none;
+    }
+
+    .player-seek {
+        @apply h-11 min-w-0 flex-1 cursor-pointer appearance-none bg-transparent;
+        --track: linear-gradient(to right, var(--color-orange) var(--played, 0%), var(--color-grey-300) var(--played, 0%));
+    }
+
+    .player-seek::-webkit-slider-runnable-track {
+        @apply h-1.5;
+        background: var(--track);
+    }
+
+    .player-seek::-moz-range-track {
+        @apply h-1.5;
+        background: var(--track);
+    }
+
+    .player-seek::-webkit-slider-thumb {
+        @apply -mt-[5px] h-4 w-2 appearance-none;
+        background: var(--color-ink);
+    }
+
+    .player-seek::-moz-range-thumb {
+        @apply h-4 w-2 rounded-none border-0;
+        background: var(--color-ink);
+    }
+
+    .player-wait {
+        @apply pointer-events-none absolute top-1/2 left-1/2 -mt-5 -ml-5 hidden size-10 rounded-full border-[3px] border-white/30 border-t-white;
+    }
+
+    .player[data-waiting] .player-wait {
+        @apply block animate-spin;
+    }
+
+    html:has(:is(.menu, .player)[open]) {
+        overflow: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .route-track,
+    .route-track::after,
+    .tabs-on,
+    .menu,
+    .menu[open],
+    .menu[open] .menu-body,
+    .player {
+        transition: none;
+    }
+
+    .menu-level[open] > * {
+        animation: none;
+    }
+}

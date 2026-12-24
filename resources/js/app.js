@@ -1,5 +1,7 @@
 import './docs-search.js';
 import './search-demo.js';
+import './dots.js';
+import './landing.js';
 
 // Install chips: copy a command and confirm.
 document.querySelectorAll('[data-install]').forEach((chip) => {
@@ -31,6 +33,14 @@ document.querySelectorAll('[data-install]').forEach((chip) => {
 document.querySelectorAll('[role="tablist"][data-tabs]').forEach((list) => {
     const tabs = [...list.querySelectorAll('[role="tab"]')];
 
+    // `.tabs` slides its highlight to these numbers.
+    const place = () => {
+        const tab = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+        list.style.setProperty('--tab-left', `${tab.offsetLeft}px`);
+        list.style.setProperty('--tab-width', `${tab.offsetWidth}px`);
+        list.scrollLeft = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+    };
+
     const select = (tab) => {
         tabs.forEach((t) => {
             const selected = t === tab;
@@ -38,7 +48,9 @@ document.querySelectorAll('[role="tablist"][data-tabs]').forEach((list) => {
             t.tabIndex = selected ? 0 : -1;
             document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
         });
+        place();
     };
+    new ResizeObserver(place).observe(list);
 
     tabs.forEach((tab, index) => {
         tab.addEventListener('click', () => select(tab));
@@ -58,27 +70,6 @@ document.querySelectorAll('[role="tablist"][data-tabs]').forEach((list) => {
     });
 });
 
-// How it works: trace a request through the tiles, and explain the selected tile.
-document.querySelectorAll('[data-flow]').forEach((flow) => {
-    const requests = flow.querySelectorAll('[data-flow-request]');
-    const nodes = flow.querySelectorAll('[data-flow-node]');
-    const details = flow.querySelectorAll('[data-flow-detail]');
-
-    requests.forEach((button) => {
-        button.addEventListener('click', () => {
-            flow.dataset.active = button.dataset.flowRequest;
-            requests.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-        });
-    });
-
-    nodes.forEach((node) => {
-        node.addEventListener('click', () => {
-            nodes.forEach((n) => n.setAttribute('aria-pressed', String(n === node)));
-            details.forEach((d) => (d.hidden = d.dataset.flowDetail !== node.dataset.flowNode));
-        });
-    });
-});
-
 // Examples: copy a code pane.
 document.querySelectorAll('[data-copy-code]').forEach((button) => {
     button.addEventListener('click', async () => {
@@ -94,33 +85,4 @@ document.querySelectorAll('[data-copy-code]').forEach((button) => {
         clearTimeout(button.copyTimer);
         button.copyTimer = setTimeout(() => (button.textContent = 'Copy'), 2000);
     });
-});
-
-// Hero: click a route block to move it to Rust (or back).
-document.querySelectorAll('[data-iso]').forEach((grid) => {
-    const blocks = [...grid.querySelectorAll('.iso-block')];
-
-    const set = (block, rust) => {
-        // Hover lift stays off while the block is moving, so the full extrusion plays.
-        block.classList.add('is-moving');
-        clearTimeout(block.movingTimer);
-        block.movingTimer = setTimeout(() => block.classList.remove('is-moving'), 900);
-        block.dataset.state = rust ? 'rust' : 'php';
-        block.setAttribute('aria-pressed', String(rust));
-    };
-
-    blocks.forEach((block) => {
-        const toggle = () => set(block, block.dataset.state !== 'rust');
-
-        block.addEventListener('click', toggle);
-        block.addEventListener('keydown', (event) => {
-            if (event.key !== 'Enter' && event.key !== ' ') return;
-            event.preventDefault();
-            toggle();
-        });
-    });
-
-    // One route moves on its own shortly after load, to show what a click does.
-    const next = grid.querySelector('[data-iso-next]');
-    if (next) setTimeout(() => set(next, true), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
 });

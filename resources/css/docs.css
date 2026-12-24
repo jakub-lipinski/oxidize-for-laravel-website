@@ -196,4 +196,107 @@
     .docs-result {
         @apply grid gap-1 rounded-[4px] border border-transparent bg-paper px-3 py-2.5 text-sm wrap-anywhere text-grey-600 hover:border-oxide;
     }
+
+    /* A code snippet: one dark ground for all, and a header lightly in the colour of its type. */
+    :root {
+        --snippet-pad: 1rem;
+    }
+
+    .snippet {
+        @apply min-w-0 bg-night text-white;
+        --tone: var(--color-grey-500);
+        --tone-ink: #ffffff;
+        --scroll-thumb: rgb(255 255 255 / 0.5);
+        --scroll-thumb-on: #ffffff;
+        --scroll-track: transparent;
+    }
+
+    .snippet[data-type='php'] {
+        --tone: var(--color-indigo);
+        --tone-ink: var(--color-lavender);
+    }
+
+    .snippet[data-type='rust'] {
+        --tone: var(--color-rust);
+        --tone-ink: #ff9150;
+    }
+
+    .snippet[data-type='nginx'] {
+        --tone: #00702a;
+        --tone-ink: #5fd68b;
+    }
+
+    .snippet-header {
+        @apply flex min-h-11 items-center gap-2.5 border-b pl-(--snippet-pad) text-[13px] leading-5 font-medium;
+        background: color-mix(in srgb, var(--tone) 50%, var(--color-night));
+        border-color: color-mix(in srgb, var(--tone) 85%, white);
+    }
+
+    .snippet-header > svg {
+        @apply shrink-0;
+        color: var(--tone-ink);
+    }
+
+    .snippet-header > button {
+        @apply shrink-0 cursor-pointer self-stretch px-4 transition-colors hover:bg-white/15 focus-visible:-outline-offset-2 focus-visible:outline-white;
+    }
+
+    .snippet pre {
+        @apply overflow-x-auto px-(--snippet-pad) py-4 font-mono text-[13px] leading-[1.65] focus-visible:-outline-offset-2 focus-visible:outline-white;
+    }
+
+    /*
+     * On the home page the snippets are as wide as the page, where a dark ground is too loud. Only the
+     * header has the full colour there, and the code is on paper, with its comments, strings and keywords.
+     */
+    .snippets-light .snippet {
+        @apply text-ink;
+        background: #fefbf6;
+        --tone: #3a3632;
+        --scroll-thumb: #8a847b;
+        --scroll-thumb-on: var(--color-ink);
+    }
+
+    .snippets-light .snippet[data-type='php'] {
+        --tone: var(--color-indigo);
+    }
+
+    .snippets-light .snippet[data-type='rust'] {
+        --tone: var(--color-rust);
+    }
+
+    .snippets-light .snippet[data-type='nginx'] {
+        --tone: #0b5228;
+    }
+
+    .snippets-light .snippet + .snippet {
+        @apply lg:border-l lg:border-hairline;
+    }
+
+    .snippets-light .snippet-header {
+        @apply text-white;
+        background: var(--tone);
+        border-color: var(--tone);
+    }
+
+    .snippets-light .snippet-header > svg {
+        @apply text-white;
+    }
+
+    .snippets-light .snippet pre {
+        @apply focus-visible:outline-oxide;
+    }
+
+    .snippets-light .c {
+        @apply text-grey-500 italic;
+    }
+
+    .snippets-light .s {
+        color: #6b3d00;
+    }
+
+    .snippets-light .k {
+        @apply font-medium;
+        color: var(--tone);
+    }
 }

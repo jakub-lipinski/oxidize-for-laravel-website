@@ -1,55 +1,35 @@
-@php
-    $benchmark = config('oxidize.search_benchmark');
-    $throughput = number_format($benchmark['rust']['requests_per_second'] / $benchmark['php']['requests_per_second'], 1);
-@endphp
+<section aria-labelledby="hero-title" class="night" data-ground="night">
+    <div class="wrap pt-1 pb-14 sm:pb-20">
+        <div class="part grid items-center gap-x-10 gap-y-12 pt-10 pb-14 sm:pt-16 sm:pb-20 md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_30rem] xl:gap-x-8">
+            <div>
+                <h1 id="hero-title" class="display max-w-[13em]">Run Laravel on <span class="in-php">PHP</span> and <span class="in-rust">Rust</span> side by side</h1>
 
-<section aria-labelledby="hero-title" class="rule">
-    <div class="grid grid-cols-12">
-        <div class="col-span-12 px-4 pt-12 pb-12 sm:px-8 sm:pt-16 lg:col-span-6 lg:py-14 lg:pr-8 lg:pl-12">
-            <h1 id="hero-title" class="headline">
-                Oxidize for Laravel.
-                <span class="tone">Run Laravel on PHP and Rust side by side.</span>
-            </h1>
+                <p class="lead mt-6">Move one slow route to Laravel Rust. The rest of your app stays in PHP, and users stay logged in on both.</p>
 
-            <p class="mt-5 max-w-[34rem] text-base leading-7 text-grey-600">
-                Serve selected routes with Laravel Rust next to your existing PHP app. Three commands create the Rust app, connect it to your database and sessions, and run both apps behind one URL. Users stay logged in across routes.
-            </p>
+                <x-landing.install-chip class="mt-8 max-w-[33rem]" />
 
-            <div class="mt-8 flex flex-col items-start gap-4">
-                <x-landing.install-chip />
-                <div class="flex flex-wrap gap-2">
-                    <x-landing.button :href="route('docs.show', 'quick-start', absolute: false)">Quick start</x-landing.button>
-                    <x-landing.button :href="route('demo', absolute: false)" variant="secondary">Try live search</x-landing.button>
+                <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+                    <a href="{{ route('docs.show', 'quick-start', absolute: false) }}" class="btn">Read the quick start</a>
+                    <x-landing.film name="route" title="One slow route moves from PHP to Rust" class="inline-flex min-h-12 cursor-pointer items-center gap-2.5 text-base font-medium underline-offset-[5px] hover:underline">Watch a route move to Rust <span class="font-normal text-grey-600">0:27</span></x-landing.film>
                 </div>
             </div>
 
-            <p class="mt-5 text-sm leading-6 text-grey-600">
-                <a href="{{ route('demo', absolute: false) }}" class="group inline-flex items-start gap-2 hover:text-oxide-deep">
-                    <svg viewBox="0 0 16 16" class="mt-1 size-4 shrink-0 text-grey-500 group-hover:text-oxide-deep" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
-                        <path d="M2.5 13.5h11M4.5 13.5V9M8 13.5V4M11.5 13.5V6.5" />
-                    </svg>
-                    <span class="underline decoration-grey-300 underline-offset-4">Rust demo at <strong class="font-semibold text-oxide-deep">{{ $throughput }}×</strong> PHP <span class="whitespace-nowrap">throughput <span aria-hidden="true">›</span></span></span>
-                </a>
-            </p>
-            <p class="mt-1 text-sm leading-6 text-grey-600">
-                <a href="https://www.youtube.com/watch?v=M9oJVDYPWeI" target="_blank" rel="noopener" class="group inline-flex items-start gap-2 hover:text-oxide-deep">
-                    <svg viewBox="0 0 16 16" class="mt-1 size-4 shrink-0 text-grey-500 group-hover:text-oxide-deep" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="8" cy="8" r="6.5" />
-                        <path d="M6.75 5.75v4.5L10.5 8z" />
-                    </svg>
-                    <span class="underline decoration-grey-300 underline-offset-4">Watch Povilas Korop try Oxidize on one endpoint <span class="whitespace-nowrap">(Laravel Daily, 11 min) <span aria-hidden="true">›</span></span><span class="sr-only"> (opens in a new tab)</span></span>
-                </a>
-            </p>
+            {{-- dots.js draws the two logos here in dots, one over the other. --}}
+            <div data-dots="logos" aria-hidden="true" class="relative mx-auto aspect-4/3 w-full max-w-[26rem] md:max-w-none">
+                <x-art.php class="hidden" />
+                <x-art.rust class="hidden" />
+            </div>
         </div>
 
-        {{-- The illustration gets its own cell, bounded by the frame's hairlines and grounded on an isometric dot grid. --}}
-        <figure class="iso-dots relative col-span-12 flex items-center justify-center border-t border-hairline px-2 pt-10 pb-14 sm:px-8 lg:col-span-6 lg:border-t-0 lg:border-l lg:px-8 lg:pt-8 lg:pb-12">
-            <x-art.iso-grid class="h-auto w-full max-w-[580px]" />
-            <figcaption class="absolute bottom-4 left-4 flex items-center gap-4 font-mono text-[11.5px] text-grey-500 sm:left-6">
-                <span class="sr-only">Legend:</span>
-                <span class="flex items-center gap-1.5"><span aria-hidden="true" class="size-2.5 border border-grey-500 bg-surface"></span>PHP</span>
-                <span class="flex items-center gap-1.5"><span aria-hidden="true" class="size-2.5 bg-oxide"></span>Rust</span>
-            </figcaption>
-        </figure>
+        <ul role="list" class="part grid divide-y divide-hairline p-0 text-base leading-6 text-grey-600 lg:grid-cols-2 lg:divide-x lg:divide-y-0 [&_li]:flex [&_li]:items-start [&_li]:gap-3">
+            <li class="cell py-5">
+                <img src="/mentions/youtube-icon.png" alt="" width="20" height="20" class="mt-0.5 size-5 shrink-0">
+                <span><a href="https://www.youtube.com/watch?v=M9oJVDYPWeI" target="_blank" rel="noopener" class="link text-ink">Povilas Korop tries Oxidize on one endpoint<span class="sr-only"> (opens in a new tab)</span></a> <span class="whitespace-nowrap">on Laravel Daily</span></span>
+            </li>
+            <li class="cell py-5">
+                <svg viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-orange" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h6.3l7.7 7.7-5.8 5.8L3 9.3z" /><circle cx="6.7" cy="7" r="1" fill="currentColor" stroke="none" /></svg>
+                <span><a href="{{ config('oxidize.repo') }}/releases/tag/{{ config('oxidize.version') }}" target="_blank" rel="noopener" class="link text-ink">{{ config('oxidize.version') }} is out<span class="sr-only">, release notes (opens in a new tab)</span></a> with shared AI chats and translations</span>
+            </li>
+        </ul>
     </div>
 </section>

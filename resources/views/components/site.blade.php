@@ -2,7 +2,6 @@
     'title',
     'description',
     'canonical',
-    'documentation' => false,
     'type' => 'website',
     'image' => '/og.png?v=0.7.0',
     'imageAlt' => 'Oxidize for Laravel. Run Laravel on PHP and Rust side by side.',
@@ -19,7 +18,7 @@
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
     <link rel="canonical" href="{{ $canonical }}">
-    <meta name="theme-color" content="#FBFAF7">
+    <meta name="theme-color" content="{{ request()->routeIs('docs.*') ? '#F7F1E8' : '#0B080A' }}">
     <meta name="color-scheme" content="light">
 
     <meta property="og:type" content="{{ $type }}">
@@ -47,14 +46,18 @@
 <body>
     <a href="#main" class="sr-only z-50 rounded-[3px] bg-ink px-4 py-2 text-sm text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
 
-    <x-landing.top-strip />
+    {{-- Stays on top and takes the ground of the section under it (landing.js). --}}
+    <div @class(['bar', request()->routeIs('docs.*') ? 'day' : 'night']) data-bar>
+        <div class="wrap">
+            <x-landing.nav />
+        </div>
+    </div>
+    <x-landing.menu />
 
-    <div class="px-3 sm:px-6">
-        <div class="mx-auto max-w-[1200px] border-x border-hairline">
-            <x-landing.nav :documentation="$documentation" />
+    {{ $slot }}
 
-            {{ $slot }}
-
+    <div class="night" data-ground="night">
+        <div class="wrap pt-14 sm:pt-20">
             <x-landing.footer />
         </div>
     </div>

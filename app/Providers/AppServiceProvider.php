@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer('components.landing.nav', function (ViewInstance $view): void {
+        View::composer(['components.landing.nav', 'components.landing.menu'], function (ViewInstance $view): void {
             $view->with('githubStars', $this->githubStars());
         });
     }
