@@ -3,7 +3,8 @@
     'description',
     'canonical',
     'type' => 'website',
-    'image' => '/og.png?v=0.7.0',
+    // Cloudflare and browsers keep the picture for years, so a new one needs a new address.
+    'image' => '/og.png?v='.substr(md5_file(public_path('og.png')), 0, 8),
     'imageAlt' => 'Oxidize for Laravel. Run Laravel on PHP and Rust side by side.',
 ])
 
