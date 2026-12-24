@@ -26,7 +26,7 @@ composer dev
 ## Where things live
 
 - `resources/views/landing.blade.php`: the page, composed of components in `resources/views/components/landing/`
-- `resources/views/components/art/`: the logo mark and the interactive isometric illustration
+- `resources/views/components/art/`: the logo mark and the PHP and Rust logos
 - `resources/brand/`: logo masters and usage notes
 - `resources/og/og.svg`: source of the social card
 
