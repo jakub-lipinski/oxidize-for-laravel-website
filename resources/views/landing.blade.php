@@ -23,6 +23,7 @@
                 <x-landing.commands />
                 <x-landing.mentions />
                 <x-landing.posts />
+                <x-landing.sponsor />
             </div>
         </div>
 

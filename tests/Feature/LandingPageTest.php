@@ -114,6 +114,13 @@ it('opens every external link in a new tab and says so', function (string $path)
     ),
 ]);
 
+it('invites companies to sponsor the package', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSeeText('From $25 a month, your company’s logo goes here and in the README.')
+        ->assertSee('href="https://github.com/sponsors/jakub-lipinski"', false);
+});
+
 it('links to the author’s other projects in the footer', function () {
     $this->get('/')
         ->assertOk()
