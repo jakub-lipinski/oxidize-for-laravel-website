@@ -62,7 +62,7 @@ it('opens documentation in the same tab and release notes in a new tab', functio
     $response = $this->get('/');
 
     $response->assertOk()
-        ->assertSeeText('v0.7.0')
+        ->assertSeeText('v0.7.1')
         ->assertSeeText('Skills for coding assistants')
         ->assertSeeTextInOrder(['Claude Code', 'Codex', 'Grok Build', 'Antigravity', 'OpenCode', 'T3 Code'])
         ->assertSeeText('@csrf')

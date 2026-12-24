@@ -28,7 +28,7 @@
             </li>
             <li class="cell py-5">
                 <svg viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-orange" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h6.3l7.7 7.7-5.8 5.8L3 9.3z" /><circle cx="6.7" cy="7" r="1" fill="currentColor" stroke="none" /></svg>
-                <span><a href="{{ config('oxidize.repo') }}/releases/tag/{{ config('oxidize.version') }}" target="_blank" rel="noopener" class="link text-ink">{{ config('oxidize.version') }} is out<span class="sr-only">, release notes (opens in a new tab)</span></a> with shared AI chats and translations</span>
+                <span><a href="{{ config('oxidize.repo') }}/releases/tag/{{ config('oxidize.version') }}" target="_blank" rel="noopener" class="link text-ink">{{ config('oxidize.version') }} is out<span class="sr-only">, release notes (opens in a new tab)</span></a> and fixes file uploads in local development</span>
             </li>
         </ul>
     </div>

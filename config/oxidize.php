@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'version' => 'v0.7.0',
+    'version' => 'v0.7.1',
     'repo' => 'https://github.com/jakub-lipinski/oxidize-for-laravel',
     'demo_origin' => env('OXIDIZE_DEMO_ORIGIN', 'http://127.0.0.1:18093'),
     'search_benchmark' => [
