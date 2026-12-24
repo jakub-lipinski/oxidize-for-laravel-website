@@ -1,5 +1,8 @@
 @php
     $published = \Illuminate\Support\Carbon::parse($article['published_at']);
+    $body = view('blog.posts.'.$slug)->render();
+    // 200 words a minute, an unhurried pace for text with code in it.
+    $minutes = max(1, (int) round(count(preg_split('/\s+/u', trim(strip_tags($body)))) / 200));
 @endphp
 
 <x-site
@@ -10,38 +13,47 @@
     :image="'/blog/'.$slug.'.png'"
     :image-alt="$article['title'].'. The Oxidize block drawn in ASCII, turning from PHP to Rust.'"
 >
-    <main id="main" tabindex="-1" class="rule">
-        <article class="grid grid-cols-12 gap-x-6 px-4 py-12 sm:px-8 sm:py-16 lg:px-12">
-            <div class="col-span-12 mb-5 lg:col-span-3 lg:mb-0 lg:pt-3">
-                <x-landing.label>
-                    <time datetime="{{ $published->toDateString() }}">{{ $published->format('F j, Y') }}</time>
-                </x-landing.label>
-                <p class="mt-2 pl-3 text-sm text-grey-600">
-                    <a href="{{ config('oxidize.author_url') }}" target="_blank" rel="noopener" class="underline decoration-grey-300 underline-offset-[3px] hover:text-ink hover:decoration-ink">Jakub Lipiński<span class="sr-only"> (opens in a new tab)</span></a>
-                </p>
-            </div>
-
-            <div class="col-span-12 min-w-0 lg:col-span-9">
-                <header class="max-w-[40rem]">
-                    <h1 class="headline">{{ $article['title'] }}</h1>
-                    <p class="mt-5 text-lg leading-8 text-pretty text-grey-600">{{ $article['description'] }}</p>
-                </header>
-
-                <img
-                    src="/blog/{{ $slug }}.png"
-                    alt=""
-                    width="1200"
-                    height="630"
-                    class="mt-10 h-auto w-full max-w-[52rem] rounded-[4px] border border-ink"
-                >
-
-                <div class="post docs-prose mt-10 max-w-[40rem]">
-                    @include('blog.posts.'.$slug)
+    <main id="main" tabindex="-1">
+        <article>
+            <header class="night" data-ground="night">
+                <div class="wrap pt-1 pb-14 sm:pb-20">
+                    <div class="part py-12 sm:py-20">
+                        <div class="mx-auto max-w-[43rem]">
+                            <h1 class="display">{{ $article['title'] }}</h1>
+                            <p class="lead mt-5">{{ $article['description'] }}</p>
+                            <ul role="list" class="mt-7 flex flex-wrap gap-x-7 gap-y-3 text-base text-grey-600 [&_li]:flex [&_li]:items-center [&_li]:gap-2.5 [&_li]:whitespace-nowrap [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-orange">
+                                <li>
+                                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="6.75" r="3.5" /><path d="M3.5 17c.6-3.2 3.1-4.75 6.5-4.75s5.9 1.55 6.5 4.75" /></svg>
+                                    <a href="{{ config('oxidize.author_url') }}" target="_blank" rel="noopener" class="link text-ink">Jakub Lipiński<span class="sr-only"> (opens in a new tab)</span></a>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.25" width="14" height="12.75" rx="2" /><path d="M3 8.25h14M6.75 2.5v3.25M13.25 2.5v3.25" /></svg>
+                                    <time datetime="{{ $published->toDateString() }}">{{ $published->format('F j, Y') }}</time>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25" /><path d="M10 5.75V10l2.75 1.75" /></svg>
+                                    {{ $minutes }} min read
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
+            </header>
 
-                <div class="mt-10 flex flex-wrap items-center gap-3 border-t border-hairline pt-8">
-                    <x-landing.button :href="route('docs.show', 'quick-start', absolute: false)">Read the quick start</x-landing.button>
-                    <x-landing.button :href="config('oxidize.repo')" variant="secondary">View on GitHub</x-landing.button>
+            <div class="day" data-ground="day">
+                <div class="wrap zone">
+                    <div class="part">
+                        <div class="mx-auto max-w-[43rem]">
+                            <div class="post docs-prose">
+                                {!! $body !!}
+                            </div>
+
+                            <div class="mt-14 flex flex-wrap gap-3">
+                                <a href="{{ route('docs.show', 'quick-start', absolute: false) }}" class="btn">Read the quick start</a>
+                                <a href="{{ config('oxidize.repo') }}" target="_blank" rel="noopener" class="btn btn-quiet">View on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </article>
