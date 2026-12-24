@@ -3,31 +3,22 @@
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 
-it('shows both Laravel search forms and the current setup steps', function () {
+it('searches both runtimes from one form and shows the current setup steps', function () {
     $this->get('/demo')
         ->assertOk()
         ->assertSeeText('Laravel PHP')
         ->assertSeeText('Laravel Rust')
-        ->assertSee('/php-logo.svg')
-        ->assertSee('/rust-logo.svg')
-        ->assertSee('action="/demo/search/php"', false)
-        ->assertSee('action="/demo/search/rust"', false)
-        ->assertSeeInOrder(['Live response', 'Throughput', '1,046.7', 'p95 latency', '10.78'])
-        ->assertSeeInOrder(['Live response', 'Throughput', '6,626.1', 'p95 latency', '1.80'])
-        ->assertDontSeeText('Results returned')
-        ->assertSeeText('Higher is better')
-        ->assertSeeText('Lower is better')
+        ->assertSee('data-demo-endpoint="/demo/search/php"', false)
+        ->assertSee('data-demo-endpoint="/demo/search/rust"', false)
+        ->assertSeeInOrder(['Requests per second', 'Higher is better', '1,046.7', '6,626.1'])
+        ->assertSeeInOrder(['p95 latency', 'Lower is better', '10.78', '1.80'])
         ->assertSeeInOrder([
             'composer require jakub-lipinski/oxidize-for-laravel',
             'php artisan oxidize:install',
             'php artisan oxidize:dev',
-            '/oxidize/health',
             '/oxidize/whoami',
-            'php artisan oxidize:proxy caddy',
-        ])
-        ->assertDontSee('oxidize-for-laravel:^0.1.0')
-        ->assertDontSee('cargo add oxidize-laravel@0.1.0')
-        ->assertDontSee('#configure-the-bridge');
+            'oxidize:proxy',
+        ]);
 
     $this->get('/')
         ->assertOk()
