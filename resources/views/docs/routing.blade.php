@@ -49,5 +49,4 @@
 <x-docs.section id="public-origin" :title="$article['sections']['public-origin']">
     <p>Give both apps the same public <code>APP_URL</code>. Preserve the host, path, query string, method, and cookies at the proxy, as the generated rules do. Configure your apps to trust the proxy addresses that supply forwarded headers.</p>
     <p>Keep personalized responses out of shared caches. The demo uses <code>Cache-Control: private, no-store</code> for search results because both prices and cart counts depend on the session.</p>
-    <p>Laravel Cloud gives each application its own domain and doesn’t split one domain by path. A Cloudflare Worker in front of both does the same job. See <a href="{{ route('docs.show', 'laravel-cloud') }}">Laravel Cloud</a>.</p>
 </x-docs.section>

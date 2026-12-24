@@ -146,17 +146,6 @@ return [
                 'security' => 'Security',
             ],
         ],
-        'laravel-cloud' => [
-            'title' => 'Laravel Cloud',
-            'description' => 'Run the two apps as two Cloud applications, with a Cloudflare Worker that sends the Rust paths to Rust.',
-            'sections' => [
-                'two-applications' => 'Two applications',
-                'manifest' => 'Commit the manifest',
-                'rust-environment' => 'Set up the Rust environment',
-                'worker' => 'Split the paths with a Worker',
-                'limits' => 'What to watch for',
-            ],
-        ],
         'diagnostics' => [
             'title' => 'Diagnostics',
             'description' => 'Use oxidize:doctor to check both apps, get the fix for each problem, and apply the safe ones.',
