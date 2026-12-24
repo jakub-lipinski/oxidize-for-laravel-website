@@ -19,7 +19,8 @@
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "pestphp/pest": "^4.7",
-        "phpunit/phpunit": "^12.5.12"
+        "phpunit/phpunit": "^12.5.12",
+        "webcrafts-studio/lens-for-laravel": "^3.6"
     },
     "autoload": {
         "psr-4": {
