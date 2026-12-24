@@ -39,7 +39,7 @@
         <div><dt>500 open chats</dt><dd>PHP 13.65 s, Rust 0.60 s</dd></div>
         <div><dt>2,000 open chats</dt><dd>PHP 28.11 s, with 800 chats answered within a minute. Rust 0.60 s, with all 2,000 answered.</dd></div>
     </dl>
-    <p>These are medians. Octane and FrankenPHP weren’t measured. The <a href="{{ $source }}/examples/README.md#open-chats">demo guide</a> has the full table, the hardware and the script.</p>
+    <p>These are medians. Octane and FrankenPHP weren’t measured. The <a href="{{ $source }}/examples/README.md#open-chats" target="_blank" rel="noopener">demo guide<span class="sr-only"> (opens in a new tab)</span></a> has the full table, the hardware and the script.</p>
 </x-docs.section>
 
 <x-docs.section id="continue" :title="$article['sections']['continue']">

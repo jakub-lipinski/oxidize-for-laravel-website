@@ -12,7 +12,7 @@
     <p>Register <code>OxidizeServiceProvider</code>, configure the shared database connection, and run <code>oxidize:import</code> in the PHP app. It runs the Rust app’s <code>laravel oxidize:import</code> in <code>rust/</code>, which you can also call there directly. Run PHP’s migrations first so the importer can read the tables.</p>
     <x-docs.code label="PHP app · Shell" :code="$generate" />
     <p>Oxidize writes <code>src/models/category.rs</code> and <code>src/models/product.rs</code>. Declare the generated modules and any modules they reference in <code>src/models/mod.rs</code>. Use <code>--connection=name</code> to choose a different configured connection or <code>--all</code> to inspect all tables.</p>
-    <p>Generated models map SQL names and nullable columns, and include supported <code>belongs_to</code> relationships. The importer skips tables without a supported single-column primary key. See the <a href="{{ $source }}/examples/shop-rust/src/models/product.rs">shop’s generated product model</a>.</p>
+    <p>Generated models map SQL names and nullable columns, and include supported <code>belongs_to</code> relationships. The importer skips tables without a supported single-column primary key. See the <a href="{{ $source }}/examples/shop-rust/src/models/product.rs" target="_blank" rel="noopener">shop’s generated product model<span class="sr-only"> (opens in a new tab)</span></a>.</p>
 </x-docs.section>
 
 <x-docs.section id="schema-drift" :title="$article['sections']['schema-drift']">

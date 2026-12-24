@@ -45,6 +45,11 @@ class DocumentationController extends Controller
                 $document->loadHTML('<!doctype html><meta charset="UTF-8">'.$html, LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET);
                 $xpath = new DOMXPath($document);
 
+                // Notes for screen readers, such as "(opens in a new tab)", aren't part of the article.
+                foreach ($xpath->query('//*[@class="sr-only"]') as $note) {
+                    $note->remove();
+                }
+
                 foreach ($xpath->query('//section[@data-doc-section]') as $section) {
                     $id = $section->getAttribute('id');
                     $heading = $article['sections'][$id];

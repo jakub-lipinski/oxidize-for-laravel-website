@@ -31,5 +31,5 @@
         <a href="{{ route('docs.show', 'routing') }}" class="docs-page-link"><span>Level 3</span>Production</a>
         <a href="{{ route('docs.show', 'shop-demo') }}" class="docs-page-link"><span>Example</span>Explore the workshop shop</a>
     </div>
-    <p>See the <a href="{{ $source }}/SECURITY.md">security review</a> for session limits and the behavior of invalid cookies, store outages, and key rotation.</p>
+    <p>See the <a href="{{ $source }}/SECURITY.md" target="_blank" rel="noopener">security review<span class="sr-only"> (opens in a new tab)</span></a> for session limits and the behavior of invalid cookies, store outages, and key rotation.</p>
 </x-docs.section>

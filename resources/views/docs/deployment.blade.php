@@ -37,5 +37,5 @@
 
 <x-docs.section id="security" :title="$article['sections']['security']">
     <p><code>/_oxidize/probe</code> returns session details only for requests signed with the PHP <code>APP_KEY</code> in the last 60 seconds, and only about the caller’s own session. A wrong signature gets HTTP 403.</p>
-    <p>Session reads are read-only by default, MACs are compared in constant time, and neither secrets nor session payloads are logged. A tampered cookie is a guest. A store outage is a guest too, or HTTP 503 with <code>OXIDIZE_SESSION_FAIL_CLOSED=true</code>. See the <a href="{{ $source }}/SECURITY.md">security review</a>.</p>
+    <p>Session reads are read-only by default, MACs are compared in constant time, and neither secrets nor session payloads are logged. A tampered cookie is a guest. A store outage is a guest too, or HTTP 503 with <code>OXIDIZE_SESSION_FAIL_CLOSED=true</code>. See the <a href="{{ $source }}/SECURITY.md" target="_blank" rel="noopener">security review<span class="sr-only"> (opens in a new tab)</span></a>.</p>
 </x-docs.section>

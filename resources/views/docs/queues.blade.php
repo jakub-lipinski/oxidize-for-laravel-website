@@ -70,10 +70,10 @@
     <p>Register a normal Rust job against a message name. Dispatch that name from PHP. Run <code>laravel queue:work oxidize</code> in the Rust app to process incoming messages.</p>
     <x-docs.code label="PHP · Dispatch excerpt" :code="$dispatchToRust" />
     <x-docs.code label="Rust · Register the job" :code="$registerRust" />
-    <p>See the demo’s <a href="{{ $source }}/examples/shop-rust/src/jobs/reindex_products.rs"><code>ReindexProducts</code> job</a> for how the payload is deserialized.</p>
+    <p>See the demo’s <a href="{{ $source }}/examples/shop-rust/src/jobs/reindex_products.rs" target="_blank" rel="noopener"><code>ReindexProducts</code> job<span class="sr-only"> (opens in a new tab)</span></a> for how the payload is deserialized.</p>
 </x-docs.section>
 
 <x-docs.section id="queue-storage" :title="$article['sections']['queue-storage']">
     <p>The <a href="{{ route('docs.show', 'configuration') }}">manifest</a> carries the queue settings. Rust sends to PHP’s default queue connection when it is <code>database</code> or <code>redis</code>. PHP-to-Rust messages use <code>rust_queue</code> in <code>config/oxidize.php</code>: the <code>oxidize_messages</code> table, which <code>oxidize:install</code> offers to create and <code>php artisan migrate</code> creates too, or Redis. Until the table exists, the Rust worker logs one warning and waits. <code>OXIDIZE_PHP_QUEUE_CONNECTION</code> and <code>OXIDIZE_RUST_QUEUE_DRIVER</code> still override them. <code>oxidize:dev</code> runs the Rust worker, <code>laravel queue:work oxidize</code>, for you.</p>
-    <p>Keep Rust’s native jobs and failed jobs separate from PHP’s. The demo sets <code>DB_QUEUE_FAILED_TABLE=oxidize_failed_jobs</code> on Rust. See the <a href="{{ $source }}/crates/oxidize-laravel/src/queue/mod.rs">queue configuration reference</a> for connection, queue, and table settings.</p>
+    <p>Keep Rust’s native jobs and failed jobs separate from PHP’s. The demo sets <code>DB_QUEUE_FAILED_TABLE=oxidize_failed_jobs</code> on Rust. See the <a href="{{ $source }}/crates/oxidize-laravel/src/queue/mod.rs" target="_blank" rel="noopener">queue configuration reference<span class="sr-only"> (opens in a new tab)</span></a> for connection, queue, and table settings.</p>
 </x-docs.section>

@@ -26,7 +26,7 @@
 @endphp
 
 <x-docs.section id="requirements" :title="$article['sections']['requirements']">
-    <p>You need a Laravel 11, 12 or 13 app on SQLite, MySQL, MariaDB or PostgreSQL, Rust 1.99 or later from <a href="https://rustup.rs">rustup</a>, Node.js, and the <a href="https://laravel.com/rust/docs/installation">Laravel Rust CLI</a>:</p>
+    <p>You need a Laravel 11, 12 or 13 app on SQLite, MySQL, MariaDB or PostgreSQL, Rust 1.99 or later from <a href="https://rustup.rs" target="_blank" rel="noopener">rustup<span class="sr-only"> (opens in a new tab)</span></a>, Node.js, and the <a href="https://laravel.com/rust/docs/installation" target="_blank" rel="noopener">Laravel Rust CLI<span class="sr-only"> (opens in a new tab)</span></a>:</p>
     <x-docs.code label="Shell · macOS and Linux" :code="$cli" />
     <p>Laravel Herd and the Composer installer also ship a <code>laravel</code> command. If <code>laravel --version</code> prints something else, put <code>~/.laravel/bin</code> first on your <code>PATH</code>. Oxidize never installs these tools: if one is missing, the installer stops and prints the command for your operating system.</p>
 </x-docs.section>

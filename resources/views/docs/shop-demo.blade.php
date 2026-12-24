@@ -32,7 +32,7 @@
                 </div>
                 <p>{{ $description }}</p>
                 <p class="border-t border-hairline pt-4 font-mono text-xs leading-5 text-grey-600">{{ $path }}</p>
-                <p><a href="{{ $link }}">View source</a></p>
+                <p><a href="{{ $link }}" target="_blank" rel="noopener">View source<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
         @endforeach
     </div>
@@ -42,9 +42,9 @@
     <p>Install Docker with Compose, then run these commands. On first startup, PHP creates and seeds the MySQL catalog with 50,000 products.</p>
     <x-docs.code label="Shell · Docker Compose" :code="$start" />
     <ol>
-        <li>Open <a href="http://localhost:8080">the local shop</a>. Sign in as <code>buyer@example.com</code> with <code>oxidize-demo</code>, then add a product to your cart.</li>
-        <li>Open <a href="http://localhost:8080/search?q=Bolt">Rust search for Bolt</a>. The cart count follows you and net prices include the trade discount.</li>
-        <li>Choose <strong>Ask for a quote</strong>. Open <a href="http://localhost:8025">Mailpit</a> to see the email sent by the PHP worker.</li>
+        <li>Open <a href="http://localhost:8080" target="_blank" rel="noopener">the local shop<span class="sr-only"> (opens in a new tab)</span></a>. Sign in as <code>buyer@example.com</code> with <code>oxidize-demo</code>, then add a product to your cart.</li>
+        <li>Open <a href="http://localhost:8080/search?q=Bolt" target="_blank" rel="noopener">Rust search for Bolt<span class="sr-only"> (opens in a new tab)</span></a>. The cart count follows you and net prices include the trade discount.</li>
+        <li>Choose <strong>Ask for a quote</strong>. Open <a href="http://localhost:8025" target="_blank" rel="noopener">Mailpit<span class="sr-only"> (opens in a new tab)</span></a> to see the email sent by the PHP worker.</li>
         <li>Open <strong>Assistant</strong> and ask “Do you have bolts?”. Then choose <strong>Rust</strong> under the conversation and ask “Which one is the cheapest?”. The demo’s model is a small stand-in, so it needs no API key.</li>
     </ol>
     <p>For the retail view, sign in as <code>retail@example.com</code> with the same demo password. If port 8080 is busy, start with <code>SHOP_PORT=18082 docker compose up</code> and use port 18082.</p>
@@ -53,5 +53,5 @@
 <x-docs.section id="compare-responses" :title="$article['sections']['compare-responses']">
     <p>The PHP and Rust endpoints return the same catalog results for a guest. With the local stack running, use curl and jq to compare the JSON values. jq prints true when they match.</p>
     <x-docs.code label="Shell · Guest search" :code="$compare" />
-    <p>The <a href="{{ $source }}/README.md#search-benchmark">benchmark guide</a> includes the measured results, hardware, and commands for reproducing them.</p>
+    <p>The <a href="{{ $source }}/README.md#search-benchmark" target="_blank" rel="noopener">benchmark guide<span class="sr-only"> (opens in a new tab)</span></a> includes the measured results, hardware, and commands for reproducing them.</p>
 </x-docs.section>

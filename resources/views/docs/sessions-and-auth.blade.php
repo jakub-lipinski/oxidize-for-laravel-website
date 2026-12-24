@@ -71,7 +71,7 @@
 <x-docs.section id="read-sessions" :title="$article['sections']['read-sessions']">
     <p>Use the <code>PhpSession</code> extractor in a Rust handler. <code>get</code> supports dot notation and returns <code>None</code> for a missing key. The <code>cart.items</code> key below belongs to the workshop shop. Use the keys your PHP app stores.</p>
     <x-docs.code label="Rust · Session handler" :code="$read" />
-    <p>Sessions are read-only by default. To update an existing session, set <code>OXIDIZE_SESSION_WRITES=true</code>. Concurrent PHP and Rust writes to the same session can race. Review the <a href="{{ $source }}/crates/oxidize-laravel/src/session/mod.rs">session configuration reference</a> before enabling writes.</p>
+    <p>Sessions are read-only by default. To update an existing session, set <code>OXIDIZE_SESSION_WRITES=true</code>. Concurrent PHP and Rust writes to the same session can race. Review the <a href="{{ $source }}/crates/oxidize-laravel/src/session/mod.rs" target="_blank" rel="noopener">session configuration reference<span class="sr-only"> (opens in a new tab)</span></a> before enabling writes.</p>
 </x-docs.section>
 
 <x-docs.section id="authenticate" :title="$article['sections']['authenticate']">
@@ -98,5 +98,5 @@
 
 <x-docs.section id="failure-and-rotation" :title="$article['sections']['failure-and-rotation']">
     <p>A tampered session cookie is handled as a guest. When the PHP session store is unreachable, Oxidize logs a warning and defaults to guest mode. Set <code>OXIDIZE_SESSION_FAIL_CLOSED=true</code> to return HTTP 503 on a store read failure.</p>
-    <p>Keep the current key and previous keys in sync during rotation. Give the Rust process the same <code>APP_PREVIOUS_KEYS</code> as PHP. Some users may have to sign in again after rotating the current key. See the <a href="{{ $source }}/SECURITY.md">security review</a>.</p>
+    <p>Keep the current key and previous keys in sync during rotation. Give the Rust process the same <code>APP_PREVIOUS_KEYS</code> as PHP. Some users may have to sign in again after rotating the current key. See the <a href="{{ $source }}/SECURITY.md" target="_blank" rel="noopener">security review<span class="sr-only"> (opens in a new tab)</span></a>.</p>
 </x-docs.section>
