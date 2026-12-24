@@ -48,7 +48,9 @@ it('calls the selected runtime, forwards the search query, and reports a measure
         ->assertJsonPath('products', $products)
         ->assertHeaderContains('Cache-Control', 'no-store');
 
-    expect($response->json('response_ms'))->toBeGreaterThanOrEqual(0);
+    expect($response->json('response_ms'))->toBeGreaterThanOrEqual(0)
+        ->and($response->json('answers'))->toBeInt()->toBeGreaterThan(1)
+        ->and($response->json('slowest_ms'))->toBeGreaterThanOrEqual(0);
 
     Http::assertSent(fn (Request $request) => $request->method() === 'GET'
         && str_starts_with($request->url(), "{$origin}{$endpoint}?")
@@ -57,6 +59,27 @@ it('calls the selected runtime, forwards the search query, and reports a measure
     ['php', '/catalog/api'],
     ['rust', '/search/api'],
 ]);
+
+it('counts the answers that arrived before the search backend went away', function () {
+    Http::fake(['*' => Http::sequence()
+        ->push(['products' => []])
+        ->push(['products' => []])
+        ->push(['products' => []])
+        ->pushFailedConnection()]);
+
+    $this->getJson('/demo/search/rust?q=Bolt')
+        ->assertOk()
+        ->assertJsonPath('answers', 2);
+});
+
+it('has no slowest answer when the search backend goes away after the first one', function () {
+    Http::fake(['*' => Http::sequence()->push(['products' => []])->pushFailedConnection()]);
+
+    $this->getJson('/demo/search/rust?q=Bolt')
+        ->assertOk()
+        ->assertJsonPath('answers', 0)
+        ->assertJsonPath('slowest_ms', null);
+});
 
 it('rejects unknown runtimes or invalid queries without calling the demo origin', function () {
     Http::fake();
