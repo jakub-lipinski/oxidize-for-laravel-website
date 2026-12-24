@@ -15,7 +15,7 @@
 @endphp
 
 <x-docs.section id="skills" :title="$article['sections']['skills']">
-    <p>Oxidize ships a guideline and nine <a href="https://agentskills.io">Agent Skills</a> for Claude Code, Codex, Cursor, OpenCode and other assistants. They tell an assistant which app owns what, which Oxidize API fits a task, and which commands check the result, so it doesn’t guess from Laravel PHP habits.</p>
+    <p>Oxidize ships a guideline and nine <a href="https://agentskills.io">Agent Skills</a> for Claude Code, Codex, Grok Build, Antigravity, OpenCode and other assistants. They tell an assistant which app owns what, which Oxidize API fits a task, and which commands check the result, so it doesn’t guess from Laravel PHP habits.</p>
     <dl class="docs-facts">
         <div><dt><code>oxidize-moving-routes-to-rust</code></dt><dd>Port a route from PHP to Rust step by step, compare both answers with <code>oxidize.shadow</code>, and move it back.</dd></div>
         <div><dt><code>oxidize-php-auth-and-csrf</code></dt><dd><code>PhpAuth</code>, Sanctum tokens with <code>PhpSanctum</code>, guest redirects to the PHP login, optional users, and <code>PhpCsrf</code>.</dd></div>

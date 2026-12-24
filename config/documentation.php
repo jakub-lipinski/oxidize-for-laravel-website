@@ -24,7 +24,7 @@ return [
         ],
         'coding-assistants' => [
             'title' => 'Coding assistants',
-            'description' => 'Skills and a guideline that teach Claude Code, Codex, Cursor and other assistants how the two apps work together.',
+            'description' => 'Skills and a guideline that teach Claude Code, Codex, Grok Build and other assistants how the two apps work together.',
             'sections' => [
                 'skills' => 'The skills',
                 'boost' => 'In the PHP app, with Laravel Boost',

@@ -32,6 +32,6 @@
 
 <p>Laravel Rust gives teams that can’t run PHP at work a way to use Laravel. I wanted the same thing for teams that already run Laravel PHP: a way to try Laravel Rust on a route their users actually visit, without a rewrite.</p>
 
-<p>Oxidize also ships skills for Claude Code, Codex and Cursor, so your coding assistant knows which app owns the schema and the sessions.</p>
+<p>Oxidize also ships skills for Claude Code, Codex and Grok Build, so your coding assistant knows which app owns the schema and the sessions.</p>
 
 <p>It’s MIT licensed and isn’t an official Laravel project. Version {{ ltrim(config('oxidize.version'), 'v') }} supports Laravel Rust 0.5. If you try it, <a href="mailto:kontakt@lipinskijakub.pl">tell me</a> which route you moved first.</p>
