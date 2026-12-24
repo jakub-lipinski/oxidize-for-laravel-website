@@ -48,8 +48,8 @@
 
 <x-docs.section id="rust-to-php" :title="$article['sections']['rust-to-php']">
     <p>Dispatch a named message from Rust. In PHP, register a handler with a <code>handle(array $payload)</code> method. The PHP worker runs the bridge job and passes the payload to that handler. In the shop, the handler looks up the buyer and product and sends a quote.</p>
-    <x-docs.code label="Rust · Dispatch excerpt" :code="$dispatchToPhp" />
-    <x-docs.code label="PHP · Register the handler" :code="$registerPhp" />
+    <x-docs.code type="rust" label="Rust · Dispatch excerpt" :code="$dispatchToPhp" />
+    <x-docs.code type="php" label="PHP · Register the handler" :code="$registerPhp" />
     <p>Run a PHP worker on the selected connection and queue. For the demo’s Redis configuration, the worker command is <code>php artisan queue:work redis</code>.</p>
 </x-docs.section>
 
@@ -57,7 +57,7 @@
     <p>A route you move to Rust often dispatches jobs or broadcasts events your PHP app already has. Generate a Rust builder for each class, and PHP’s worker runs them as if PHP had dispatched them, with no handler in between.</p>
     <x-docs.code label="Terminal · In the PHP app" :code="$generateJobs" />
     <p>The command writes <code>src/php_jobs/</code> in the Rust app. Add <code>mod php_jobs;</code> to <code>src/main.rs</code> once.</p>
-    <x-docs.code label="Rust · Dispatch excerpt" :code="$dispatchExisting" />
+    <x-docs.code type="rust" label="Rust · Dispatch excerpt" :code="$dispatchExisting" />
     <p>While generating, the command runs the class through Laravel’s own dispatcher, so <code>$tries</code>, <code>$backoff</code>, <code>$timeout</code>, the queue and <code>broadcastQueue</code> all come from PHP. Model parameters take the model’s key. Run the command again after you change a class. With <code>--check</code> in CI, it fails when a class changed since its builder was generated.</p>
     <p>Classes whose dispatch runs PHP code are refused with the reason, such as a constructor with code, a <code>tries()</code> method, or a unique or encrypted job. Queued mail and notifications aren’t supported yet. Dispatch those from PHP through a handler.</p>
 </x-docs.section>
@@ -68,8 +68,8 @@
 
 <x-docs.section id="php-to-rust" :title="$article['sections']['php-to-rust']">
     <p>Register a normal Rust job against a message name. Dispatch that name from PHP. Run <code>laravel queue:work oxidize</code> in the Rust app to process incoming messages.</p>
-    <x-docs.code label="PHP · Dispatch excerpt" :code="$dispatchToRust" />
-    <x-docs.code label="Rust · Register the job" :code="$registerRust" />
+    <x-docs.code type="php" label="PHP · Dispatch excerpt" :code="$dispatchToRust" />
+    <x-docs.code type="rust" label="Rust · Register the job" :code="$registerRust" />
     <p>See the demo’s <a href="{{ $source }}/examples/shop-rust/src/jobs/reindex_products.rs" target="_blank" rel="noopener"><code>ReindexProducts</code> job<span class="sr-only"> (opens in a new tab)</span></a> for how the payload is deserialized.</p>
 </x-docs.section>
 

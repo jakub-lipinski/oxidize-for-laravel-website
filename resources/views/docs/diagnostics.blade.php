@@ -33,6 +33,6 @@
 
 <x-docs.section id="rust-doctor" :title="$article['sections']['rust-doctor']">
     <p>The Rust app has a doctor too, <code>laravel oxidize:doctor</code>. It compares its configuration with the PHP app through a signed handshake that answers only loopback requests in <code>local</code> or <code>testing</code>. Set the same secret of at least 32 characters in both apps:</p>
-    <x-docs.code label="PHP and Rust · Local environment" :code="$environment" />
+    <x-docs.code type="env" label="PHP and Rust · Local environment" :code="$environment" />
     <p>It reports the key and cipher, the session store and cookie, Redis prefixes, both queue directions, the migration history table, and a stale manifest.</p>
 </x-docs.section>

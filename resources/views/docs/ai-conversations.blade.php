@@ -44,9 +44,9 @@
 
 <x-docs.section id="continue" :title="$article['sections']['continue']">
     <p>Turn on the <code>ai</code> feature of both crates:</p>
-    <x-docs.code label="rust/Cargo.toml" :code="$features" />
+    <x-docs.code type="rust" label="rust/Cargo.toml" :code="$features" />
     <p><code>PhpConversations</code> then reads the conversations your PHP app stores with <code>laravel/ai</code> and gives them to a Rust agent, with their tool calls and results:</p>
-    <x-docs.code label="Rust · Handler" :code="$handler" />
+    <x-docs.code type="rust" label="Rust · Handler" :code="$handler" />
     <p><code>find</code> answers 404 for a conversation of another user. <code>latest(user_id, class)</code> finds a user’s last conversation with an agent, and <code>start(user_id, title)</code> begins a new one. The agent gets the last 100 messages, as PHP’s would.</p>
 </x-docs.section>
 

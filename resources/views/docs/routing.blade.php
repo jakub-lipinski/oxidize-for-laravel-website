@@ -23,7 +23,7 @@
     <p>The Rust app’s routes decide what goes to Rust. <code>oxidize:proxy</code> reads them with <code>laravel route:list --json</code> and writes the matching rules for Nginx, Caddy or Traefik:</p>
     <x-docs.code label="PHP app · Shell" :code="$generate" />
     <p>The command prints the configuration. With <code>--output=&lt;file&gt;</code> it writes the file, and when the file exists it shows a diff first. <code>--dry-run</code> shows only the diff. It never changes a server file you didn’t name.</p>
-    <x-docs.code label="Nginx · Generated excerpt" :code="$output" />
+    <x-docs.code type="nginx" label="Nginx · Generated excerpt" :code="$output" />
     <p>To move a route, add it in Rust, regenerate, review the diff and reload the proxy. In CI, run the command with <code>--dry-run</code> against the committed file to catch a forgotten regeneration.</p>
     <p>PHP upstreams can be <code>http://host:port</code> (FrankenPHP, Octane or another web server), <code>fastcgi://host:port</code> or <code>unix:/path/to/php-fpm.sock</code> for PHP-FPM, which also needs <code>--root</code>. Traefik only proxies HTTP.</p>
     <p>The Caddy and Traefik rules close idle connections to Rust after 60 seconds. Laravel Rust closes them after 75 (<code>SERVER_IDLE_TIMEOUT</code>), and a proxy that keeps them longer, as Caddy and Traefik do by default, can send a request on a connection Rust is closing and answer 502. Nginx already closes them after 60. If you lower <code>SERVER_IDLE_TIMEOUT</code>, keep it above 60.</p>

@@ -88,6 +88,32 @@ it('opens documentation in the same tab and release notes in a new tab', functio
     expect($releaseNotes->getAttribute('rel'))->toBe('noopener');
 });
 
+it('opens every external link in a new tab and says so', function (string $path) {
+    $document = new DOMDocument;
+    $document->loadHTML($this->get($path)->assertOk()->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+
+    foreach ((new DOMXPath($document))->query('//a[starts-with(@href, "http")]') as $link) {
+        $url = $link->getAttribute('href');
+
+        if (parse_url($url, PHP_URL_HOST) === parse_url(url('/'), PHP_URL_HOST)) {
+            continue;
+        }
+
+        expect($link->getAttribute('target'))->toBe('_blank', $url)
+            ->and($link->getAttribute('rel'))->toContain('noopener')
+            ->and($link->textContent)->toContain('(opens in a new tab)');
+    }
+})->with(fn () => [
+    '/',
+    '/demo',
+    '/blog/laravel-rust-one-route-at-a-time',
+    '/docs/search?q=redis',
+    ...array_map(
+        fn (string $page) => "/docs/{$page}",
+        array_keys(array_merge(...array_values(require __DIR__.'/../../config/documentation.php'))),
+    ),
+]);
+
 it('links to the author’s other projects in the footer', function () {
     $this->get('/')
         ->assertOk()
@@ -128,6 +154,23 @@ it('draws one dot for each of the 2,000 chats', function () {
     // Each row holds 80 dots. Every picture has them twice, unlit and lit.
     expect(substr_count(Str::betweenFirst($page, '<path d="M.5 0.5', '"'), 'h79.01'))->toBe(25)
         ->and($page)->toContain('--open: 60%', '--open: 0%');
+});
+
+it('gives the documentation the same frame as the rest of the site', function () {
+    foreach (['/', '/docs/quick-start', '/docs/search'] as $path) {
+        $this->get($path)
+            ->assertOk()
+            ->assertSee('data-bar', false)
+            ->assertSee('<dialog id="menu"', false)
+            ->assertSee('data-ground="day"', false);
+    }
+});
+
+it('marks the open docs page in the navigation and the menu', function () {
+    $page = $this->get('/docs/quick-start')->assertOk()->getContent();
+
+    // The menu, the folded navigation and the sidebar.
+    expect(preg_match_all('~docs/quick-start"\s+aria-current="page"~', $page))->toBe(3);
 });
 
 it('lists every docs page in the small-screen menu', function () {

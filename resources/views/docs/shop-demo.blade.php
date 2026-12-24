@@ -19,19 +19,24 @@
 <x-docs.section id="request-walkthrough" :title="$article['sections']['request-walkthrough']">
     <p>Try the <a href="{{ route('demo') }}">live PHP and Rust search comparison</a>, then follow how the bundled shop handles login, search, quotes and an AI chat.</p>
     <div class="docs-trace">
-        <div role="tablist" aria-label="Shop request steps" data-tabs class="flex border-b border-hairline bg-grey-50">
+        <div role="tablist" aria-label="Shop request steps" data-tabs class="tabs">
             @foreach ($steps as $key => [$name])
                 <button type="button" role="tab" id="trace-tab-{{ $key }}" aria-controls="trace-{{ $key }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? '0' : '-1' }}">{{ $name }}</button>
             @endforeach
+            <div class="tabs-on" aria-hidden="true">
+                @foreach ($steps as [$name])
+                    <span>{{ $name }}</span>
+                @endforeach
+            </div>
         </div>
         @foreach ($steps as $key => [$name, $request, $runtime, $description, $path, $link])
             <div role="tabpanel" tabindex="0" id="trace-{{ $key }}" aria-labelledby="trace-tab-{{ $key }}" @unless ($loop->first) hidden @endunless>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <code>{{ $request }}</code>
-                    <span class="rounded-[2px] bg-oxide-light px-2 py-1 font-mono text-xs text-oxide-deep">{{ $runtime }}</span>
+                    <span class="font-medium text-ink">{{ $runtime }}</span>
                 </div>
                 <p>{{ $description }}</p>
-                <p class="border-t border-hairline pt-4 font-mono text-xs leading-5 text-grey-600">{{ $path }}</p>
+                <p class="border-t border-hairline pt-4 font-mono text-sm leading-6">{{ $path }}</p>
                 <p><a href="{{ $link }}" target="_blank" rel="noopener">View source<span class="sr-only"> (opens in a new tab)</span></a></p>
             </div>
         @endforeach

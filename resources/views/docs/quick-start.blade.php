@@ -55,15 +55,15 @@
 
 <x-docs.section id="check" :title="$article['sections']['check']">
     <p>Open <code>/oxidize/health</code> on that URL:</p>
-    <x-docs.code label="GET /oxidize/health" :code="$health" />
+    <x-docs.code type="json" label="GET /oxidize/health" :code="$health" />
     <p>Log in through your PHP app on the same URL, then open <code>/oxidize/whoami</code>:</p>
-    <x-docs.code label="GET /oxidize/whoami" :code="$whoami" />
+    <x-docs.code type="json" label="GET /oxidize/whoami" :code="$whoami" />
     <p>Rust read the PHP session and found the same user. Log out in PHP and <code>user</code> becomes <code>null</code>.</p>
 </x-docs.section>
 
 <x-docs.section id="first-route" :title="$article['sections']['first-route']">
     <p>The two routes are in <code>rust/src/routes/web.rs</code>. Add one next to them:</p>
-    <x-docs.code label="Rust · Web routes" :code="$route" />
+    <x-docs.code type="rust" label="Rust · Web routes" :code="$route" />
     <p><code>laravel dev</code> rebuilds when you save. Open <code>/hello</code> on the same URL and Rust answers it. Remove the route and PHP serves <code>/hello</code> again. There is nothing to register on the PHP side.</p>
     <p>To read the session, protect routes with <code>PhpAuth</code> or accept PHP form tokens, continue with <a href="{{ route('docs.show', 'sessions-and-auth') }}">sessions and auth</a>. If something doesn’t work, run <code>php artisan oxidize:doctor</code>.</p>
 </x-docs.section>

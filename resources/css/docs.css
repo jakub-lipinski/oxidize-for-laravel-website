@@ -1,99 +1,134 @@
+/* The docs. Light from top to bottom, small around the article, and wider than the other pages. */
+
+@media (width >= 75rem) {
+    :root:has(.docs-grid) {
+        --frame: min(80rem, 100% - 3rem);
+    }
+}
+
 @layer components {
-    .docs-toolbar {
-        @apply flex flex-wrap items-center justify-between gap-3 bg-surface px-4 py-3 text-sm sm:px-8 lg:px-6;
-    }
-
-    .docs-search-trigger {
-        @apply flex min-h-11 lg:min-h-9 items-center gap-2 rounded-[4px] border border-grey-300 bg-paper px-3 text-sm text-grey-600 hover:border-oxide hover:text-ink;
-    }
-
     .docs-grid {
-        @apply grid grid-cols-[minmax(0,1fr)] bg-surface;
+        @apply grid grid-cols-[minmax(0,1fr)];
     }
 
-    @media (min-width: 64rem) {
+    @media (width >= 64rem) {
         .docs-grid {
-            grid-template-columns: 15rem minmax(0, 1fr) 11rem;
+            grid-template-columns: 13rem minmax(0, 1fr) 11.5rem;
         }
     }
 
-    @media (min-width: 75rem) {
+    @media (width >= 75rem) {
         .docs-grid {
-            grid-template-columns: 16.5rem minmax(0, 1fr) 13.5rem;
+            grid-template-columns: 14.5rem minmax(0, 1fr) 12rem;
         }
+    }
+
+    .docs-side {
+        @apply max-lg:pt-3 lg:border-r lg:border-hairline;
+    }
+
+    /* Under the top bar, and as tall as what's left of the window. */
+    .docs-sticky {
+        @apply lg:sticky lg:top-16 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:overscroll-contain lg:py-5 lg:pr-5 lg:pl-1;
     }
 
     .docs-main {
-        @apply mx-auto w-full max-w-[50rem] px-4 pt-7 pb-14 sm:px-8 lg:pt-10 lg:pb-20 xl:px-12;
+        @apply min-w-0 outline-none lg:px-8 xl:px-12;
     }
 
-    .docs-sidebar {
-        @apply sticky top-6 max-h-[calc(100dvh-3rem)] overflow-y-auto p-1 pr-2;
+    .docs-search-trigger {
+        @apply mt-1.5 flex min-h-11 items-center gap-2.5 border border-grey-500/60 px-3 text-[15px] text-grey-600 transition-colors hover:border-ink hover:text-ink lg:min-h-9 lg:text-sm;
+    }
+
+    /* On small screens the navigation and the table of contents fold into rows. */
+    .docs-fold {
+        @apply border-b border-hairline lg:hidden;
+    }
+
+    .docs-fold > summary {
+        @apply flex min-h-11 cursor-pointer list-none items-center justify-between text-[15px] font-medium [&::-webkit-details-marker]:hidden;
+    }
+
+    .docs-fold > summary::after {
+        content: '›' / '';
+        @apply font-mono text-xl leading-none transition-transform duration-200;
+    }
+
+    .docs-fold[open] > summary::after {
+        @apply rotate-90;
+    }
+
+    .docs-fold[open] {
+        @apply pb-4;
     }
 
     .docs-navigation {
-        @apply grid gap-7;
+        @apply grid gap-4;
     }
 
     .docs-navigation p {
-        @apply mb-2 text-[13px] leading-5 font-medium text-ink;
+        @apply mb-1 text-[13px] leading-5 font-medium text-ink;
     }
 
-    .docs-navigation ul {
-        @apply grid border-l border-hairline;
+    .docs-list {
+        @apply border-l border-hairline;
     }
 
-    .docs-navigation a {
-        @apply -ml-px flex min-h-11 items-center border-l border-transparent pl-3.5 text-sm text-grey-600 hover:border-grey-400 hover:text-ink lg:min-h-0 lg:py-[5px] lg:text-[13.5px] lg:leading-5;
+    .docs-list a {
+        @apply -ml-px flex min-h-11 items-center border-l-2 border-transparent py-1 pl-3 text-[15px] leading-5 text-grey-600 hover:border-grey-500 hover:text-ink focus-visible:-outline-offset-2 lg:min-h-0 lg:text-[13.5px];
     }
 
-    .docs-navigation a[aria-current='page'] {
+    .docs-list a[aria-current='page'] {
         @apply border-oxide font-medium text-oxide-deep;
     }
 
     .docs-heading {
-        @apply mb-8 border-b border-hairline pb-7;
+        @apply pt-6 pb-7 lg:pt-7;
     }
 
     .docs-heading h1 {
-        @apply text-[2rem] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[2.375rem];
+        @apply text-[2rem] leading-[1.15] font-medium tracking-[-0.035em] text-balance sm:text-[2.25rem];
     }
 
     .docs-heading p {
-        @apply mt-3 max-w-[38rem] text-base leading-7 text-grey-600 sm:text-[17px];
+        @apply mt-2 max-w-[44rem] text-base leading-[1.65] text-pretty text-grey-600 sm:text-[17px];
     }
 
     .docs-prose {
-        @apply text-[15px] leading-7 text-grey-700 wrap-anywhere sm:text-base;
+        @apply text-base leading-[1.65] text-grey-700 wrap-anywhere;
     }
 
     .docs-section {
-        @apply scroll-mt-6 space-y-4;
+        @apply space-y-4;
     }
 
     .docs-section + .docs-section {
-        @apply mt-12 sm:mt-14;
+        @apply mt-10;
     }
 
     .docs-section h2 {
-        @apply text-[1.375rem] leading-tight font-medium tracking-[-0.02em] text-balance text-ink sm:text-2xl;
+        @apply text-[1.375rem] leading-tight font-medium tracking-[-0.025em] text-balance text-ink sm:text-2xl;
     }
 
     .docs-section h3 {
-        @apply mt-7 text-lg leading-6 font-medium tracking-[-0.015em] text-ink;
+        @apply mt-6 text-lg leading-6 font-medium tracking-[-0.015em] text-ink;
+    }
+
+    .docs-section :is(p, li) {
+        @apply max-w-[46rem];
     }
 
     .docs-prose a:not(.docs-page-link) {
-        @apply text-oxide-deep underline decoration-oxide/35 underline-offset-4 hover:decoration-oxide-deep;
+        @apply font-medium text-oxide-deep underline decoration-oxide/50 underline-offset-4 transition-colors hover:text-ink hover:decoration-current;
     }
 
     /* Plain lists in prose. Lists with their own class (navigation, request map) keep their layout. */
     .docs-prose :is(ul, ol):not([class]) {
-        @apply space-y-2 pl-5;
+        @apply space-y-1.5 pl-5;
     }
 
     .docs-prose ul:not([class]) {
-        @apply list-disc;
+        @apply list-[square];
     }
 
     .docs-prose ol:not([class]) {
@@ -101,11 +136,7 @@
     }
 
     .docs-prose :is(ul, ol):not([class]) > li {
-        @apply pl-1 marker:text-grey-400;
-    }
-
-    .docs-prose ol:not([class]) > li {
-        @apply marker:font-mono marker:text-[0.86em] marker:text-grey-500;
+        @apply pl-1 marker:text-grey-500;
     }
 
     /*
@@ -114,87 +145,7 @@
      * the line still wrap inside.
      */
     .docs-prose :not(pre) > code {
-        @apply inline-block max-w-full rounded-[3px] bg-grey-100 px-1.5 py-0.5 align-baseline font-mono text-[0.86em] leading-[1.45] text-ink;
-    }
-
-    .docs-code,
-    .docs-trace {
-        @apply min-w-0 rounded-[4px] border border-hairline bg-paper;
-    }
-
-    .docs-code pre {
-        @apply overflow-x-auto px-4 py-4 font-mono text-[13px] leading-6 text-grey-800 sm:px-5;
-    }
-
-    .docs-note {
-        @apply rounded-r-[3px] border-l-2 border-oxide bg-oxide-light/35 px-4 py-3 text-grey-800;
-    }
-
-    .docs-request-map {
-        @apply grid gap-px rounded-[4px] border border-hairline bg-hairline sm:grid-cols-3;
-    }
-
-    .docs-request-map li {
-        @apply grid gap-1 bg-paper p-4;
-    }
-
-    .docs-request-map span,
-    .docs-page-link span,
-    .docs-result span {
-        @apply block font-mono text-xs font-normal text-grey-500;
-    }
-
-    .docs-request-map strong,
-    .docs-result strong {
-        @apply text-sm font-medium text-ink;
-    }
-
-    .docs-facts {
-        @apply divide-y divide-hairline border-y border-hairline;
-    }
-
-    .docs-facts div {
-        @apply grid gap-x-4 gap-y-1 py-3 text-sm leading-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)];
-    }
-
-    .docs-facts dt {
-        @apply font-medium text-ink;
-    }
-
-    .docs-page-link {
-        @apply block rounded-[4px] border border-hairline bg-paper px-4 py-3 text-sm leading-6 font-medium text-ink hover:border-oxide hover:text-oxide-deep;
-    }
-
-    .docs-trace [role='tab'] {
-        @apply min-h-11 min-w-0 flex-1 cursor-pointer border-b-2 border-transparent px-2 text-sm text-grey-600 hover:bg-paper hover:text-ink sm:px-4;
-    }
-
-    .docs-trace [role='tab'][aria-selected='true'] {
-        @apply border-oxide bg-surface font-medium text-oxide-deep;
-    }
-
-    .docs-trace [role='tabpanel'] {
-        @apply space-y-4 px-4 py-5 sm:px-5;
-    }
-
-    .docs-dialog {
-        @apply fixed inset-x-0 top-[min(10vh,5rem)] mx-auto max-h-[80dvh] w-[calc(100%-2rem)] max-w-[35rem] overflow-auto overscroll-contain rounded-[5px] border border-grey-300 bg-surface text-ink shadow-xl;
-    }
-
-    .docs-dialog::backdrop {
-        @apply bg-ink/45;
-    }
-
-    .docs-search-input {
-        @apply min-h-11 w-full rounded-[3px] border border-grey-300 bg-paper px-3 text-base text-ink placeholder:text-grey-500 hover:border-grey-500;
-    }
-
-    .docs-search-suggestion {
-        @apply flex min-h-11 items-center rounded-[3px] border border-hairline px-3 hover:border-oxide hover:text-oxide-deep;
-    }
-
-    .docs-result {
-        @apply grid gap-1 rounded-[4px] border border-transparent bg-paper px-3 py-2.5 text-sm wrap-anywhere text-grey-600 hover:border-oxide;
+        @apply inline-block max-w-full bg-[rgb(30_26_22/0.07)] px-1.5 align-baseline font-mono text-[0.86em] leading-[1.5] text-ink;
     }
 
     /* A code snippet: one dark ground for all, and a header lightly in the colour of its type. */
@@ -298,5 +249,90 @@
     .snippets-light .k {
         @apply font-medium;
         color: var(--tone);
+    }
+
+    /* Blog post body, on top of the prose above. */
+    .post {
+        @apply space-y-6 text-[17px] sm:text-lg;
+    }
+
+    .post h2 {
+        @apply pt-6 text-[1.625rem] leading-tight font-semibold tracking-[-0.03em] sm:text-[1.875rem];
+    }
+
+    .docs-note {
+        @apply border border-oxide/40 bg-oxide-light/60 px-4 py-3 text-ink;
+    }
+
+    .docs-request-map {
+        @apply grid divide-y divide-hairline border border-hairline sm:grid-cols-3 sm:divide-x sm:divide-y-0;
+    }
+
+    .docs-request-map li {
+        @apply px-4 py-2.5;
+    }
+
+    .docs-request-map span,
+    .docs-page-link span,
+    .docs-result span {
+        @apply block text-sm leading-5 font-normal text-grey-600;
+    }
+
+    .docs-request-map strong,
+    .docs-result strong {
+        @apply font-medium text-ink;
+    }
+
+    .docs-facts {
+        @apply divide-y divide-hairline border-y border-hairline;
+    }
+
+    .docs-facts div {
+        @apply grid gap-x-6 gap-y-0.5 py-2 text-[15px] leading-6 sm:grid-cols-[15.5rem_minmax(0,1fr)];
+    }
+
+    .docs-facts dt {
+        @apply font-medium text-ink;
+    }
+
+    .docs-links {
+        @apply grid border border-hairline sm:grid-cols-2;
+    }
+
+    .docs-page-link {
+        @apply block border-hairline px-4 py-2.5 leading-6 font-medium text-ink transition-colors not-first:border-t hover:bg-white hover:text-oxide-deep focus-visible:-outline-offset-2 sm:even:border-l sm:nth-2:border-t-0;
+    }
+
+    .docs-trace {
+        @apply border-x border-b border-hairline;
+    }
+
+    .docs-trace .tabs > button,
+    .docs-trace .tabs-on > span {
+        @apply sm:min-h-11 sm:px-5;
+    }
+
+    .docs-trace [role='tabpanel'] {
+        @apply space-y-3 px-4 py-4;
+    }
+
+    .docs-dialog {
+        @apply fixed inset-x-0 top-[min(10vh,5rem)] mx-auto max-h-[80dvh] w-[calc(100%-2rem)] max-w-[38rem] overflow-auto overscroll-contain bg-day text-ink;
+    }
+
+    .docs-dialog::backdrop {
+        background: rgb(11 8 10 / 0.7);
+    }
+
+    .docs-search-input {
+        @apply min-h-12 w-full border border-grey-500 bg-white px-4 text-base text-ink placeholder:text-grey-600;
+    }
+
+    .docs-results {
+        @apply divide-y divide-hairline border-y border-hairline;
+    }
+
+    .docs-result {
+        @apply block py-3 text-[15px] leading-6 wrap-anywhere text-grey-600 transition-colors hover:bg-white focus-visible:-outline-offset-2;
     }
 }

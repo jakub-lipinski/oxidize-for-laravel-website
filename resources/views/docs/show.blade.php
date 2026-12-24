@@ -8,7 +8,7 @@
         @include('docs.'.$page)
     </article>
 
-    <nav aria-label="Adjacent documentation pages" class="mt-12 grid gap-3 border-t border-hairline pt-5 sm:grid-cols-2">
+    <nav aria-label="Adjacent documentation pages" class="docs-links mt-10">
         @if ($previous)
             <a href="{{ route('docs.show', $previous) }}" class="docs-page-link">
                 <span>Previous</span>{{ $pages[$previous]['title'] }}

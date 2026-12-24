@@ -20,7 +20,7 @@
 
 <x-docs.section id="add" :title="$article['sections']['add']">
     <p>Before the proxy sends a route to Rust, let PHP keep answering it and copy its traffic to Rust. Add the <code>oxidize.shadow</code> middleware to the PHP route:</p>
-    <x-docs.code label="PHP · routes/web.php" :code="$route" />
+    <x-docs.code type="php" label="PHP · routes/web.php" :code="$route" />
     <p>After PHP sends its response, the middleware sends the same <code>GET</code> request to the Rust app with the client’s cookies and <code>Authorization</code> header, so Rust sees the same user. It compares the status, a redirect’s target, JSON value by value, or else the whole body. The client only sees PHP’s response. Only <code>GET</code> and <code>HEAD</code> requests are copied. With PHP-FPM or FrankenPHP the copy happens after the client got its response.</p>
 </x-docs.section>
 
@@ -32,7 +32,7 @@
 
 <x-docs.section id="ignore" :title="$article['sections']['ignore']">
     <p>Fields that legitimately differ, such as timestamps, go in <code>oxidize.shadow.ignore</code> as dot paths with <code>*</code> for any segment. Values aren’t logged unless you set <code>OXIDIZE_SHADOW_LOG_VALUES=true</code>, since responses can hold personal data.</p>
-    <x-docs.code label="PHP · config/oxidize.php" :code="$ignore" />
+    <x-docs.code type="php" label="PHP · config/oxidize.php" :code="$ignore" />
 </x-docs.section>
 
 <x-docs.section id="side-effects" :title="$article['sections']['side-effects']">

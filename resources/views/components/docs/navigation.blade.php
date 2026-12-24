@@ -1,10 +1,10 @@
 @props(['groups', 'page' => null])
 
-<nav aria-label="Documentation" class="docs-navigation">
+<nav aria-label="Documentation" {{ $attributes->class('docs-navigation') }}>
     @foreach ($groups as $group => $articles)
         <div>
             <p>{{ $group }}</p>
-            <ul>
+            <ul class="docs-list">
                 @foreach ($articles as $slug => $article)
                     <li>
                         <a href="{{ route('docs.show', $slug) }}" @if ($page === $slug) aria-current="page" @endif>

@@ -34,12 +34,12 @@
 
 <x-docs.section id="keys" :title="$article['sections']['keys']">
     <p>A line from <code>lang/pl.json</code> keeps its key. A line from a file such as <code>lang/pl/messages.php</code> gets the English line with the same key instead:</p>
-    <x-docs.code label="Rust · The same line" :code="$example" />
+    <x-docs.code type="rust" label="Rust · The same line" :code="$example" />
     <p>Laravel’s validation messages come along the same way. The command lists what it couldn’t convert, such as a line without an English counterpart.</p>
     <p><code>trans_choice()</code> lines such as <code>:count file|:count files</code> become Laravel Rust’s plural forms, checked against what PHP shows for each count. This part needs PHP’s <code>intl</code> extension.</p>
 </x-docs.section>
 
 <x-docs.section id="locale" :title="$article['sections']['locale']">
     <p>When PHP keeps the visitor’s language in the session, read it in a middleware:</p>
-    <x-docs.code label="Rust · Middleware" :code="$middleware" />
+    <x-docs.code type="rust" label="Rust · Middleware" :code="$middleware" />
 </x-docs.section>

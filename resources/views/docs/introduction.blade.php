@@ -25,7 +25,7 @@
 </x-docs.section>
 
 <x-docs.section id="where-to-start" :title="$article['sections']['where-to-start']">
-    <div class="grid gap-3 sm:grid-cols-2">
+    <div class="docs-links">
         <a href="{{ route('docs.show', 'quick-start') }}" class="docs-page-link"><span>Level 1</span>Your first Rust endpoint</a>
         <a href="{{ route('docs.show', 'configuration') }}" class="docs-page-link"><span>Level 2</span>Integration</a>
         <a href="{{ route('docs.show', 'routing') }}" class="docs-page-link"><span>Level 3</span>Production</a>
