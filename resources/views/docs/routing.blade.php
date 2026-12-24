@@ -41,7 +41,7 @@
 </x-docs.section>
 
 <x-docs.section id="front-door" :title="$article['sections']['front-door']">
-    <p><code>oxidize:dev</code> puts the Rust app in front: it serves its own routes and streams every other request to PHP, with redirects, cookies and WebSocket upgrades passed through. That keeps development to one URL.</p>
+    <p><code>oxidize:dev</code> puts the Rust app in front: it serves its own routes and streams every other request to PHP, with uploaded files, redirects, cookies and WebSocket upgrades passed through. That keeps development to one URL. Herd sites on HTTPS work too, without <code>trustProxies</code>.</p>
     <p>Two things differ from a proxy. A <code>POST</code>, <code>PUT</code> or <code>DELETE</code> to <code>/</code> itself gets a 404 from Rust, because Laravel Rust fallbacks answer only <code>GET</code> and <code>HEAD</code> and the front door’s catch-all route can’t match <code>/</code>. Forms posted to any other path reach PHP. Files in the Rust app’s <code>public/</code> directory are served by PHP, and Vite serves the Rust app’s assets during development.</p>
     <div class="docs-note"><strong>Don’t use front-door mode in production.</strong> It makes the Rust process a single point of failure for the whole site and adds a hop to every PHP request. Put Nginx, Caddy or Traefik in front of both apps instead. Front-door mode only runs when <code>OXIDIZE_FRONT_DOOR</code> is set.</div>
 </x-docs.section>
