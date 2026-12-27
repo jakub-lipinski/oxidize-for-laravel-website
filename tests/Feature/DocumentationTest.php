@@ -107,10 +107,10 @@ it('documents the Sanctum guard token of v0.6.1', function () {
         ->assertSeeText('use what the guard authenticated the request with');
 });
 
-it('documents Laravel Rust 0.5, AI conversations and translations of v0.7.0', function () {
+it('documents Laravel Rust 0.7, AI conversations and translations of v0.7.0', function () {
     $this->get('/docs/introduction')
         ->assertOk()
-        ->assertSeeText('Laravel Rust 0.5.x');
+        ->assertSeeText('Laravel Rust 0.7.x');
 
     $this->get('/docs/ai-conversations')
         ->assertOk()
@@ -124,6 +124,17 @@ it('documents Laravel Rust 0.5, AI conversations and translations of v0.7.0', fu
     $this->get('/docs/coding-assistants')
         ->assertOk()
         ->assertSee('oxidize-ai');
+});
+
+it('documents password confirmation of v0.8.0', function () {
+    $this->get('/docs/sessions-and-auth')
+        ->assertOk()
+        ->assertSee('PhpRequirePassword::new()')
+        ->assertSee('auth::tokens_table!()');
+
+    $this->get('/docs/configuration')
+        ->assertOk()
+        ->assertSee('OXIDIZE_CONFIRM_PASSWORD_URL');
 });
 
 it('documents optional logins of v0.6.0', function () {

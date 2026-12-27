@@ -7,7 +7,7 @@
 
 <x-docs.section id="manifest" :title="$article['sections']['manifest']">
     <p><code>php artisan oxidize:manifest</code> writes <code>rust/oxidize.json</code> with your PHP app’s resolved settings. They come from <code>config()</code>, so cached config, config files and <code>env()</code> defaults all count. The Rust app reads the file at boot.</p>
-    <p>It holds the app name and cipher, the session driver, cookie, table, connection, lifetime, encryption, domain and SameSite setting, the Redis connections and prefixes, the cache stores and prefix, the app timezone, the default auth guard and users table, Sanctum’s and <code>laravel/ai</code>’s settings when they’re installed, the queue connections, the Laravel version, and a hash of all of it.</p>
+    <p>It holds the app name and cipher, the session driver, cookie, table, connection, lifetime, encryption, domain and SameSite setting, the Redis connections and prefixes, the cache stores and prefix, the app timezone, the default auth guard and users table, how long a password confirmation lasts, Sanctum’s and <code>laravel/ai</code>’s settings when they’re installed, the queue connections, the Laravel version, and a hash of all of it.</p>
     <x-docs.code label="PHP app · Shell" :code="$manifest" />
     <p><code>oxidize:install</code> adds a Composer hook that rewrites the manifest after every <code>composer install</code>, <code>update</code> and <code>dump-autoload</code>, and <code>oxidize:dev</code> rewrites it on start. When you change a PHP setting yourself, run the command and restart the Rust app. Git ignores <code>rust/oxidize.json</code> because it holds paths for one environment, so generate it during each deploy.</p>
 </x-docs.section>
@@ -29,6 +29,7 @@
         <div><dt><code>OXIDIZE_AI_WRITES</code></dt><dd>Lets Rust store its turns in the <a href="{{ route('docs.show', 'ai-conversations') }}">AI conversations</a> PHP keeps. Off by default.</dd></div>
         <div><dt><code>OXIDIZE_SESSION_FAIL_CLOSED</code></dt><dd>Answers 503 when the session store is unreachable, instead of treating the visitor as a guest.</dd></div>
         <div><dt><code>OXIDIZE_LOGIN_URL</code></dt><dd>Sends browsers that <code>Authenticate</code> turns away on Rust routes to the PHP login page.</dd></div>
+        <div><dt><code>OXIDIZE_CONFIRM_PASSWORD_URL</code></dt><dd>Sends browsers that <code>PhpRequirePassword</code> turns away to the PHP page that asks for the password.</dd></div>
         <div><dt><code>OXIDIZE_AUTHENTICATE_SESSION</code></dt><dd>Logs users out of Rust when their password changes, as PHP’s <code>AuthenticateSession</code> does. On by default.</dd></div>
         <div><dt><code>OXIDIZE_FRONT_DOOR</code></dt><dd>Front-door mode: unmatched requests go to the PHP app at this URL. <code>oxidize:dev</code> sets it.</dd></div>
         <div><dt><code>OXIDIZE_REDIS_HOST</code> and friends</dt><dd>Where the Rust process reaches PHP’s Redis or session files when that differs from the PHP process, for example in containers. Also <code>_PORT</code>, <code>_URL</code>, <code>_DB</code> and <code>OXIDIZE_SESSION_FILES</code>.</dd></div>

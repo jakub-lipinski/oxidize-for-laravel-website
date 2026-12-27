@@ -48,6 +48,14 @@
             }
         }
         CODE;
+    $confirm = <<<'CODE'
+        use oxidize_laravel::PhpRequirePassword;
+
+        route
+            .get("/billing", billing::show)
+            .middleware(Authenticate::via::<PhpAuth<User>>())
+            .middleware(PhpRequirePassword::new());
+        CODE;
     $csrfDirective = '@'.'csrf';
     $form = <<<CODE
         <form method="POST" action="/search/42/quote">
@@ -82,6 +90,13 @@
     <x-docs.code type="rust" label="Rust · Optional login" :code="$optional" />
 </x-docs.section>
 
+<x-docs.section id="confirm-password" :title="$article['sections']['confirm-password']">
+    <p><code>PhpRequirePassword</code> is PHP’s <code>password.confirm</code> middleware. It lets a request through when the user confirmed their password in the PHP app within <code>auth.password_timeout</code>. Add it after <code>PhpAuth</code>:</p>
+    <x-docs.code type="rust" label="Rust · Confirmed password" :code="$confirm" />
+    <p>Set <code>OXIDIZE_CONFIRM_PASSWORD_URL</code> to the PHP page that asks for the password, <code>/user/confirm-password</code> with Fortify, to send browsers there. JSON requests get PHP’s 423, and so does everyone without that setting. <code>.timeout(Duration::from_secs(900))</code> sets another limit for one route.</p>
+    <p>Two-factor login stays in PHP. With Fortify, a user who has entered only their password isn’t logged in yet, so Rust sees a guest until PHP accepts the code.</p>
+</x-docs.section>
+
 <x-docs.section id="csrf" :title="$article['sections']['csrf']">
     <p>Render <code>&#64;csrf</code> in a PHP Blade form. On that Rust route, replace the native <code>PreventRequestForgery</code> middleware with <code>PhpCsrf</code>, which verifies the token against the PHP session.</p>
     <x-docs.code type="php" label="PHP · Blade form" :code="$form" />
@@ -94,6 +109,7 @@
     <x-docs.code type="rust" label="Rust · Token routes" :code="$sanctum" />
     <p><code>PhpSanctum</code> follows Sanctum’s guard: a user logged in to the PHP session through <code>sanctum.guard</code> comes first and may do everything, then the bearer token is looked up in <code>personal_access_tokens</code>. A token must belong to your user model, be inside <code>sanctum.expiration</code> and before its own <code>expires_at</code>. <code>PhpAbilities::all</code> and <code>PhpAbilities::any</code> are Sanctum’s <code>abilities</code> and <code>ability</code> middleware, with the same 403. Both they and <code>PhpAccessToken</code> use what the guard authenticated the request with, so a logged-in user whose request also carries a bearer token gets the transient token, as in PHP.</p>
     <p>Rust leaves <code>last_used_at</code> alone unless you set <code>OXIDIZE_SANCTUM_LAST_USED=true</code>. Issue and revoke tokens in PHP. Callbacks set with <code>Sanctum::authenticateAccessTokensUsing()</code> and custom token models don’t apply to Rust routes.</p>
+    <p>Laravel Rust has API tokens of its own. Their table is also named <code>personal_access_tokens</code>, with other columns, so leave <code>auth.tokens()</code> and <code>auth::tokens_table!()</code> out of the Rust app. <a href="{{ route('docs.show', 'diagnostics') }}"><code>php artisan oxidize:doctor</code></a> reports a clash.</p>
 </x-docs.section>
 
 <x-docs.section id="failure-and-rotation" :title="$article['sections']['failure-and-rotation']">

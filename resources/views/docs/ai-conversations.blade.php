@@ -26,8 +26,8 @@
         CODE;
     $features = <<<'CODE'
         # Keep the features you already have, and add "ai" to both.
-        laravel-rust = { version = "0.5", features = ["ai", "database-mysql"] }
-        oxidize-laravel = { version = "0.7", features = ["ai", "database-mysql"] }
+        laravel-rust = { version = "0.7", features = ["ai", "database-mysql"] }
+        oxidize-laravel = { version = "0.8", features = ["ai", "database-mysql"] }
         CODE;
     $source = config('oxidize.repo').'/blob/'.config('oxidize.version');
 @endphp
@@ -52,7 +52,7 @@
 
 <x-docs.section id="record" :title="$article['sections']['record']">
     <p>Set <code>OXIDIZE_AI_WRITES=true</code> in the Rust app and <code>record</code> stores the turn in PHP’s format, under the PHP agent’s class name. <code>continueLastConversation()</code> and <code>continue($id)</code> in PHP go on from it. Without the variable, Rust only reads.</p>
-    <p>Rust stores finished turns. A turn that failed, or whose visitor closed the page, isn’t kept.</p>
+    <p>Rust stores finished turns. A turn that failed, or whose visitor closed the page, isn’t kept, and <code>on_finish</code> doesn’t run for it. Add <code>.on_error(..)</code> to log the failure.</p>
 </x-docs.section>
 
 <x-docs.section id="tables" :title="$article['sections']['tables']">

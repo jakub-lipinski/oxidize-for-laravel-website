@@ -59,6 +59,7 @@ return [
             'sections' => [
                 'read-sessions' => 'Read PHP sessions',
                 'authenticate' => 'Authenticate a user',
+                'confirm-password' => 'Password confirmation and two-factor login',
                 'csrf' => 'Verify PHP CSRF tokens',
                 'sanctum' => 'Sanctum API tokens',
                 'failure-and-rotation' => 'Store outages and key rotation',
