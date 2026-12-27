@@ -28,7 +28,7 @@
                 </blockquote>
                 <figcaption class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
                     <span class="flex items-center gap-3.5 leading-6">
-                        <img src="/mentions/povilas-korop.webp" alt="" width="48" height="48" class="size-12 shrink-0">
+                        <img src="/mentions/povilas-korop-portrait.webp" alt="" width="48" height="48" class="size-12 shrink-0">
                         <span><span class="block font-medium">Povilas Korop</span> <span class="block text-grey-600">Laravel Daily</span></span>
                     </span>
                     <a href="https://www.youtube.com/watch?v=M9oJVDYPWeI" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2.5 font-medium">
