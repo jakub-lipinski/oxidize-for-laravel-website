@@ -21,15 +21,34 @@
             </div>
         </div>
 
-        <ul role="list" class="part grid divide-y divide-hairline p-0 text-base leading-6 text-grey-600 lg:grid-cols-2 lg:divide-x lg:divide-y-0 [&_li]:flex [&_li]:items-start [&_li]:gap-3">
-            <li class="cell py-5">
-                <img src="/mentions/youtube-icon.png" alt="" width="20" height="20" class="mt-0.5 size-5 shrink-0">
-                <span><a href="https://www.youtube.com/watch?v=M9oJVDYPWeI" target="_blank" rel="noopener" class="link text-ink">Povilas Korop tries Oxidize on one endpoint<span class="sr-only"> (opens in a new tab)</span></a> <span class="whitespace-nowrap">on Laravel Daily</span></span>
-            </li>
-            <li class="cell py-5">
-                <svg viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-orange" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.5h6.3l7.7 7.7-5.8 5.8L3 9.3z" /><circle cx="6.7" cy="7" r="1" fill="currentColor" stroke="none" /></svg>
-                <span><a href="{{ config('oxidize.repo') }}/releases/tag/{{ config('oxidize.version') }}" target="_blank" rel="noopener" class="link text-ink">{{ config('oxidize.version') }} is out<span class="sr-only">, release notes (opens in a new tab)</span></a> and fixes file uploads in local development</span>
-            </li>
-        </ul>
+        <div class="part grid divide-y divide-hairline p-0 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:divide-x lg:divide-y-0">
+            <figure class="cell flex flex-col justify-between gap-8 sm:py-10">
+                <blockquote cite="https://www.youtube.com/watch?v=M9oJVDYPWeI" class="max-w-[24em] text-2xl leading-[1.25] font-medium tracking-[-0.03em] text-pretty sm:text-[1.75rem]">
+                    <p class="-indent-[0.42em]">“One useful package if you want to try out Laravel Rust in your Laravel PHP project without moving the full project.”</p>
+                </blockquote>
+                <figcaption class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+                    <span class="flex items-center gap-3.5 leading-6">
+                        <img src="/mentions/povilas-korop.webp" alt="" width="48" height="48" class="size-12 shrink-0">
+                        <span><span class="block font-medium">Povilas Korop</span> <span class="block text-grey-600">Laravel Daily</span></span>
+                    </span>
+                    <a href="https://www.youtube.com/watch?v=M9oJVDYPWeI" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2.5 font-medium">
+                        <img src="/mentions/youtube-icon.png" alt="" width="20" height="20" class="size-5 shrink-0">
+                        <span class="link">Watch his video<span class="sr-only"> (opens in a new tab)</span></span>
+                        <span class="text-grey-600"><span class="sr-only">Duration </span>11:34</span>
+                    </a>
+                </figcaption>
+            </figure>
+
+            <div class="cell flex flex-col justify-between gap-8 sm:py-10">
+                <div>
+                    <h2 class="text-xl leading-[1.25] font-medium tracking-[-0.03em] text-balance">Featured in the Laravel&nbsp;News newsletter, week 647</h2>
+                    <p class="mt-3 max-w-[34rem] leading-7 text-pretty text-grey-600">My article on moving one slow route was among the week’s 20 most popular community links.</p>
+                </div>
+                <a href="https://laravel-news.com/community/got-one-slow-route-move-just-that-one-to-laravel-rust-20654" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2.5 self-start font-medium">
+                    <img src="/mentions/laravel-news-icon.png" alt="" width="20" height="20" class="size-5 shrink-0">
+                    <span class="link">Read it on Laravel News<span class="sr-only"> (opens in a new tab)</span></span>
+                </a>
+            </div>
+        </div>
     </div>
 </section>

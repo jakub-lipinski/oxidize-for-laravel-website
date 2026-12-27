@@ -23,14 +23,16 @@ it('opens the film from the hero in the player', function () {
         ->and($xpath->query('//dialog[@id="player"]//video[not(@src)]')->length)->toBe(1);
 });
 
-it('links the Laravel Daily video and the release notes from the hero', function () {
+it('shows the quote and the newsletter in the hero', function () {
+    $response = $this->get('/')->assertSeeTextInOrder(['Povilas Korop', 'newsletter, week 647']);
+
     $document = new DOMDocument;
-    $document->loadHTML($this->get('/')->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
-    $links = (new DOMXPath($document))->query('//section[@aria-labelledby="hero-title"]//ul//a');
+    $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+    $links = (new DOMXPath($document))->query('//section[@aria-labelledby="hero-title"]//a[starts-with(@href, "http")]');
 
     expect($links->length)->toBe(2)
         ->and($links->item(0)->getAttribute('href'))->toBe('https://www.youtube.com/watch?v=M9oJVDYPWeI')
-        ->and($links->item(1)->getAttribute('href'))->toEndWith('/releases/tag/'.config('oxidize.version'));
+        ->and($links->item(1)->getAttribute('href'))->toStartWith('https://laravel-news.com/community/');
 });
 
 it('shows the code of both runtimes right after the hero', function () {
